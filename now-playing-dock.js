@@ -918,6 +918,8 @@
       persistentIframe.dataset.castSuspendedSrc = persistentIframe.src;
       persistentIframe.src = "about:blank";
     }
+    if (iframeMountEl) iframeMountEl.style.display = "none";
+    if (idlePromptEl) idlePromptEl.style.display = "none";
   }
 
   function resumeEmbedFromCast() {
@@ -927,6 +929,11 @@
       if (persistentIframe.src === "about:blank" && targetSrc) {
         persistentIframe.src = targetSrc;
       }
+    }
+    if (state.playing && iframeMountEl) {
+      iframeMountEl.style.display = "block";
+    } else if (!state.playing && idlePromptEl) {
+      idlePromptEl.style.display = "flex";
     }
   }
 
@@ -985,7 +992,11 @@
       iframeMountEl.appendChild(persistentIframe);
     }
 
-    iframeMountEl.style.display = "block";
+    if (window.__BC_CAST_AUDIO_ACTIVE__) {
+      iframeMountEl.style.display = "none";
+    } else {
+      iframeMountEl.style.display = "block";
+    }
     idlePromptEl.style.display = "none";
 
     if (item.isTrack) {
@@ -1003,6 +1014,7 @@
   }
 
   function stopAndUnload() {
+    window.dispatchEvent(new CustomEvent("bc-dock-stopped"));
     state.playing = null;
     state.playbackActive = false;
     state.manualLock = false;

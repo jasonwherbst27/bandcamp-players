@@ -2259,7 +2259,7 @@
         bcIframeEl.src = embedSrc;
       }
       els.dockIframeMount.appendChild(bcIframeEl);
-      els.dockIframeMount.style.display = "block";
+      els.dockIframeMount.style.display = window.__BC_CAST_AUDIO_ACTIVE__ ? "none" : "block";
       els.dockIdle.style.display = "none";
       renderDockMeta(camp);
     }
@@ -2269,6 +2269,8 @@
         bcIframeEl.dataset.castSuspendedSrc = bcIframeEl.src;
         bcIframeEl.src = "about:blank";
       }
+      if (els.dockIframeMount) els.dockIframeMount.style.display = "none";
+      if (els.dockIdle) els.dockIdle.style.display = "none";
     };
     window.__BC_RESUME_EMBED__ = function () {
       if (bcIframeEl && bcIframeEl.dataset.castSuspendedSrc) {
@@ -2276,6 +2278,8 @@
         delete bcIframeEl.dataset.castSuspendedSrc;
         if (bcIframeEl.src === "about:blank" && src) bcIframeEl.src = src;
       }
+      if (bcIframeEl && els.dockIframeMount) els.dockIframeMount.style.display = "block";
+      else if (els.dockIdle) els.dockIdle.style.display = "flex";
     };
 
     function renderDockMeta(camp) {
