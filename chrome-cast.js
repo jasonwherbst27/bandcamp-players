@@ -1,8 +1,9 @@
-/* Shared Desktop Chrome Cast Tab Guide, Built-In Player Volume Control & Living-Room TV Stage
+/* Shared Desktop Chrome Cast Tab Guide, Built-In Volume-Controlled Player Deck & Living-Room TV Stage
  * - Keeps Chrome's native "Cast tab" completely intact (no cast_sender.js override).
- * - Embeds the Volume & Mute control directly inside every player's bottom bar (no floating pill).
- * - Replaces the iframe space inline with a native-themed transport/seek/tracklist deck when
- *   Volume Control is active, and syncs live with the Cast modal and fullscreen TV Stage.
+ * - Automatically upgrades the bottom player bar into a native-themed, volume-controlled audio deck
+ *   backed by the same-origin /api/bc-cast-audio proxy so 0-100% volume & mute work IMMEDIATELY
+ *   locally and while casting — with a 1-click switch to the original Bandcamp iframe anytime.
+ * - Falls back gracefully to Bandcamp's embed for streaming-disabled releases or offline viewing.
  */
 (function () {
   "use strict";
@@ -74,6 +75,9 @@
     /(?:^|\/)index\.html$/i.test(window.location.pathname) ||
     window.location.pathname === "/" ||
     Boolean(document.getElementById("player-grid"));
+
+  const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent || "") ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 
   function loadSavedVolume() {
     try {
@@ -224,10 +228,12 @@
   }
 
   /* =========================================================================
-   * BUILT-IN CAST AUDIO & VOLUME ENGINE (Same-Origin Stream Proxy -> HTML5 Audio)
+   * BUILT-IN VOLUME-CONTROLLED AUDIO DECK (Same-Origin Stream Proxy)
    * ========================================================================= */
   const castState = {
-    active: false,
+    deckEnabled: false,       // True when built-in Volume Deck is active in the player bar
+    preferBandcamp: false,    // User explicitly toggled back to Bandcamp iframe
+    available: true,          // False if release has no streams or server proxy unavailable
     volume: loadSavedVolume(),
     muted: loadSavedMuted(),
     activeKey: "",
@@ -242,42 +248,75 @@
 
   let loadSeq = 0;
   let isSeeking = false;
+  let iosAudioCtx = null;
+  let iosGainNode = null;
 
   const audioEl = new Audio();
-  audioEl.preload = "auto";
+  audioEl.preload = "metadata";
   audioEl.volume = castState.muted ? 0 : castState.volume;
   audioEl.muted = castState.muted;
 
+  function ensureIosGainGraph() {
+    if (!isIOS) return;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    try {
+      if (!iosAudioCtx) {
+        iosAudioCtx = new AC();
+        const src = iosAudioCtx.createMediaElementSource(audioEl);
+        iosGainNode = iosAudioCtx.createGain();
+        src.connect(iosGainNode);
+        iosGainNode.connect(iosAudioCtx.destination);
+      }
+      if (iosAudioCtx.state === "suspended") {
+        iosAudioCtx.resume().catch(() => {});
+      }
+      if (iosGainNode) {
+        iosGainNode.gain.setTargetAtTime(castState.muted ? 0 : castState.volume, iosAudioCtx.currentTime, 0.015);
+      }
+    } catch (_) {}
+  }
+
   audioEl.addEventListener("playing", () => {
-    castState.active = true;
     castState.isPlaying = true;
     castState.isLoading = false;
     castState.error = "";
-    window.__BC_CAST_AUDIO_ACTIVE__ = true;
-    if (typeof window.__BC_SUSPEND_EMBED__ === "function") {
-      window.__BC_SUSPEND_EMBED__();
+    if (typeof window.__BC_MARK_PLAYING__ === "function") {
+      window.__BC_MARK_PLAYING__();
     }
     renderCastControls();
   });
 
-  audioEl.addEventListener("pause", () => {
-    if (castState.active) {
-      castState.isPlaying = false;
+  audioEl.addEventListener("waiting", () => {
+    if (castState.deckEnabled && !audioEl.paused) {
+      castState.isLoading = true;
       renderCastControls();
     }
   });
 
+  audioEl.addEventListener("canplay", () => {
+    if (castState.deckEnabled) {
+      castState.isLoading = false;
+      renderCastControls();
+    }
+  });
+
+  audioEl.addEventListener("pause", () => {
+    castState.isPlaying = false;
+    renderCastControls();
+  });
+
   audioEl.addEventListener("timeupdate", () => {
-    if (!castState.active) return;
+    if (!castState.deckEnabled) return;
     castState.currentTime = audioEl.currentTime || 0;
     castState.duration = Number.isFinite(audioEl.duration) ? audioEl.duration : (getCurrentTrack()?.duration || 0);
     updateTimeDisplays();
   });
 
   audioEl.addEventListener("ended", () => {
-    if (!castState.active) return;
+    if (!castState.deckEnabled) return;
     if (castState.trackIndex + 1 < castState.tracks.length) {
-      playTrackAt(castState.trackIndex + 1);
+      playTrackAt(castState.trackIndex + 1, true);
     } else {
       castState.isPlaying = false;
       renderCastControls();
@@ -285,13 +324,10 @@
   });
 
   audioEl.addEventListener("error", () => {
-    if (!castState.isLoading && !castState.active) return;
+    if (!castState.deckEnabled) return;
     castState.isLoading = false;
     castState.isPlaying = false;
-    if (!window.__BC_CAST_AUDIO_ACTIVE__) {
-      castState.active = false;
-    }
-    castState.error = "Could not stream track. Bandcamp bar remains active.";
+    castState.error = "Stream hiccup — click Play to retry or use Bandcamp Embed.";
     renderCastControls();
   });
 
@@ -302,7 +338,7 @@
   function updateMediaSession(info) {
     if (!("mediaSession" in navigator) || typeof MediaMetadata === "undefined") return;
     try {
-      const trk = castState.active ? getCurrentTrack() : null;
+      const trk = castState.deckEnabled ? getCurrentTrack() : null;
       const artwork = [];
       if (info.thumb) artwork.push({ src: info.thumb, sizes: "350x350", type: "image/jpeg" });
       if (info.cover) artwork.push({ src: info.cover, sizes: "1200x1200", type: "image/jpeg" });
@@ -312,7 +348,7 @@
         album: info.title || info.collection,
         artwork
       });
-      if (castState.active) {
+      if (castState.deckEnabled) {
         navigator.mediaSession.setActionHandler("play", () => toggleCastPlayPause());
         navigator.mediaSession.setActionHandler("pause", () => toggleCastPlayPause());
         navigator.mediaSession.setActionHandler("previoustrack", () => stepTrack(-1));
@@ -329,14 +365,11 @@
       res = await fetch("/api/bc-cast-media" + query, { cache: "no-store" });
     }
     if (!res.ok) {
-      if (res.status === 404) {
-        throw new Error("Volume audio endpoint not active on this host (404) — refresh or use the live app server.");
-      }
-      throw new Error("Could not load album tracks (" + res.status + ")");
+      throw new Error("HTTP " + res.status);
     }
     const data = await res.json();
     if (!data || !data.ok || !Array.isArray(data.tracks) || !data.tracks.length) {
-      throw new Error("No streamable tracks found for this release.");
+      throw new Error("No streamable tracks");
     }
     return data;
   }
@@ -345,8 +378,17 @@
     const v = Math.max(0, Math.min(1, Number(castState.volume) || 0));
     castState.volume = v;
     persistVolume(v, castState.muted);
-    audioEl.muted = castState.muted;
-    audioEl.volume = castState.muted ? 0 : v;
+
+    if (isIOS && iosGainNode && iosAudioCtx) {
+      audioEl.muted = castState.muted;
+      audioEl.volume = 1;
+      try {
+        iosGainNode.gain.setTargetAtTime(castState.muted ? 0 : v, iosAudioCtx.currentTime, 0.015);
+      } catch (_) {}
+    } else {
+      audioEl.muted = castState.muted;
+      audioEl.volume = castState.muted ? 0 : v;
+    }
     renderVolumeDisplays();
   }
 
@@ -359,8 +401,8 @@
     }
     applyAudioGain();
 
-    if (options.autoStart && !isIndexPage && !castState.active && !castState.isLoading) {
-      startCastAudio();
+    if (castState.preferBandcamp && options.fromUser && !isIndexPage) {
+      enableVolumeDeck(true);
     }
     if (options.showOsd) {
       showTvVolumeOsd();
@@ -371,13 +413,13 @@
     const options = opts || {};
     castState.muted = !castState.muted;
     applyAudioGain();
-    if (options.autoStart && !isIndexPage && !castState.active && !castState.isLoading) {
-      startCastAudio();
+    if (castState.preferBandcamp && options.fromUser && !isIndexPage) {
+      enableVolumeDeck(true);
     }
     if (options.showOsd) showTvVolumeOsd();
   }
 
-  function playTrackAt(idx) {
+  function playTrackAt(idx, shouldPlay) {
     if (!castState.tracks.length) return;
     const clamped = Math.max(0, Math.min(castState.tracks.length - 1, idx));
     castState.trackIndex = clamped;
@@ -386,78 +428,123 @@
 
     castState.currentTime = 0;
     castState.duration = trk.duration || 0;
-    castState.isLoading = true;
     castState.error = "";
 
-    audioEl.src = trk.streamUrl;
-    audioEl.muted = castState.muted;
-    audioEl.volume = castState.muted ? 0 : castState.volume;
-    const p = audioEl.play();
-    if (p && typeof p.catch === "function") {
-      p.catch(() => {
-        castState.isLoading = false;
-        castState.isPlaying = false;
-        castState.error = "Click Play to start volume-controlled audio.";
-        renderCastControls();
-      });
+    const resolvedUrl = new URL(trk.streamUrl, window.location.href).href;
+    if (audioEl.src !== resolvedUrl) {
+      audioEl.src = resolvedUrl;
+    }
+    applyAudioGain();
+
+    if (shouldPlay) {
+      castState.isLoading = true;
+      ensureIosGainGraph();
+      const p = audioEl.play();
+      if (p && typeof p.catch === "function") {
+        p.catch(() => {
+          castState.isLoading = false;
+          castState.isPlaying = false;
+          castState.error = "Click Play to start audio.";
+          renderCastControls();
+        });
+      }
+    } else {
+      castState.isLoading = false;
+      castState.isPlaying = false;
     }
     updateMediaSession(readNowPlaying());
     renderCastControls();
   }
 
-  async function startCastAudio(opts) {
-    if (isIndexPage) return;
-    const options = opts || {};
-    const info = readNowPlaying();
-    const parsed = parseBandcampKey(info.key || info.embedSrc || "");
-    if (!parsed) {
-      castState.error = "Select an album first to use Volume Control.";
-      renderCastControls();
-      return;
-    }
-
-    if (castState.active && castState.activeKey === parsed.key && castState.tracks.length) {
-      if (!castState.isPlaying && !options.noPlay) {
-        audioEl.play().catch(() => {});
-      }
-      renderCastControls();
-      return;
-    }
-
+  async function prepareReleaseInDeck(parsed, autoPlay) {
+    if (isIndexPage || !parsed) return;
     const mySeq = ++loadSeq;
+    const wasPlaying = castState.isPlaying;
+    const shouldAutoPlay = Boolean(autoPlay || wasPlaying);
+
+    castState.activeKey = parsed.key;
     castState.isLoading = true;
     castState.error = "";
-    castState.activeKey = parsed.key;
     renderCastControls();
 
     try {
       const data = await fetchTracksForRelease(parsed);
       if (mySeq !== loadSeq) return;
+      if (castState.preferBandcamp) return;
+
+      castState.available = true;
+      castState.deckEnabled = true;
       castState.tracks = data.tracks;
       castState.trackIndex = 0;
-      castState.active = true;
+      window.__BC_CAST_AUDIO_ACTIVE__ = true;
+      if (typeof window.__BC_SUSPEND_EMBED__ === "function") {
+        window.__BC_SUSPEND_EMBED__();
+      }
       renderTrackLists();
-      playTrackAt(0);
-    } catch (err) {
+      playTrackAt(0, shouldAutoPlay);
+    } catch (_) {
       if (mySeq !== loadSeq) return;
+      // Release not streamable or server endpoint offline -> stay on Bandcamp embed cleanly
+      castState.available = false;
+      castState.deckEnabled = false;
       castState.isLoading = false;
       castState.isPlaying = false;
-      if (!window.__BC_CAST_AUDIO_ACTIVE__) castState.active = false;
-      castState.error = (err && err.message) || "Audio stream unavailable; Bandcamp player remains active.";
+      castState.tracks = [];
+      window.__BC_CAST_AUDIO_ACTIVE__ = false;
+      if (typeof window.__BC_RESUME_EMBED__ === "function") {
+        window.__BC_RESUME_EMBED__();
+      }
       renderCastControls();
     }
   }
 
-  function stopCastAudio(opts) {
+  function enableVolumeDeck(autoPlay) {
+    if (isIndexPage) return;
+    castState.preferBandcamp = false;
+    const info = readNowPlaying();
+    const parsed = parseBandcampKey(info.key || info.embedSrc || "");
+    if (!parsed) return;
+    if (castState.tracks.length && castState.activeKey === parsed.key) {
+      castState.deckEnabled = true;
+      castState.available = true;
+      window.__BC_CAST_AUDIO_ACTIVE__ = true;
+      if (typeof window.__BC_SUSPEND_EMBED__ === "function") {
+        window.__BC_SUSPEND_EMBED__();
+      }
+      playTrackAt(castState.trackIndex, Boolean(autoPlay));
+      return;
+    }
+    prepareReleaseInDeck(parsed, Boolean(autoPlay));
+  }
+
+  function switchToBandcampEmbed(opts) {
     const options = opts || {};
+    ++loadSeq;
+    try {
+      audioEl.pause();
+    } catch (_) {}
+
+    castState.preferBandcamp = !options.resetPreference;
+    castState.deckEnabled = false;
+    castState.isPlaying = false;
+    castState.isLoading = false;
+    castState.error = "";
+    window.__BC_CAST_AUDIO_ACTIVE__ = false;
+
+    if (!options.skipResumeEmbed && typeof window.__BC_RESUME_EMBED__ === "function") {
+      window.__BC_RESUME_EMBED__();
+    }
+    renderCastControls();
+  }
+
+  function stopCompletely() {
     ++loadSeq;
     try {
       audioEl.pause();
       audioEl.removeAttribute("src");
       audioEl.load();
     } catch (_) {}
-
-    castState.active = false;
+    castState.deckEnabled = false;
     castState.isPlaying = false;
     castState.isLoading = false;
     castState.activeKey = "";
@@ -467,24 +554,31 @@
     castState.duration = 0;
     castState.error = "";
     window.__BC_CAST_AUDIO_ACTIVE__ = false;
-
-    if (!options.skipResumeEmbed && typeof window.__BC_RESUME_EMBED__ === "function") {
-      window.__BC_RESUME_EMBED__();
-    }
     renderTrackLists();
     renderCastControls();
   }
 
   function toggleCastPlayPause() {
-    if (!castState.active) {
-      startCastAudio();
+    if (!castState.deckEnabled) {
+      enableVolumeDeck(true);
+      return;
+    }
+    if (!castState.tracks.length) {
+      const info = readNowPlaying();
+      const parsed = parseBandcampKey(info.key || info.embedSrc || "");
+      if (parsed) prepareReleaseInDeck(parsed, true);
       return;
     }
     if (audioEl.paused) {
-      if (!audioEl.src && castState.tracks.length) {
-        playTrackAt(castState.trackIndex);
+      ensureIosGainGraph();
+      applyAudioGain();
+      if (!audioEl.src) {
+        playTrackAt(castState.trackIndex, true);
       } else {
-        audioEl.play().catch(() => {});
+        audioEl.play().catch(() => {
+          castState.error = "Click Play again to start audio.";
+          renderCastControls();
+        });
       }
     } else {
       audioEl.pause();
@@ -492,13 +586,12 @@
   }
 
   function stepTrack(delta) {
-    if (!castState.active) {
-      startCastAudio();
+    if (!castState.deckEnabled || !castState.tracks.length) {
+      enableVolumeDeck(true);
       return;
     }
-    if (!castState.tracks.length) return;
     const next = (castState.trackIndex + delta + castState.tracks.length) % castState.tracks.length;
-    playTrackAt(next);
+    playTrackAt(next, true);
   }
 
   /* =========================================================================
@@ -516,9 +609,6 @@
         cursor: pointer;
       }
       .bc-cast-trigger svg { flex-shrink: 0; }
-      .bc-cast-trigger.is-casting {
-        box-shadow: inset 0 0 0 1px var(--bc-np-accent, #f5b942);
-      }
 
       /* BUILT-IN VOLUME ROW INSIDE THE PLAYER BAR ITSELF (ALL 19 PLAYERS) */
       .bc-dock-vol-row {
@@ -529,6 +619,9 @@
         padding-top: 4px;
         border-top: 1px solid var(--bc-np-border, rgba(255, 255, 255, 0.12));
         min-width: 0;
+      }
+      .bc-dock-vol-row.is-embed-only {
+        opacity: 0.72;
       }
       .bc-dock-vol-btn {
         width: 24px;
@@ -572,8 +665,8 @@
       .bc-dock-vol-slider::-webkit-slider-thumb {
         -webkit-appearance: none;
         appearance: none;
-        width: 13px;
-        height: 13px;
+        width: 14px;
+        height: 14px;
         border-radius: 50%;
         background: var(--bc-np-ink, #ffffff);
         border: 2px solid var(--bc-np-accent, #e0b254);
@@ -581,8 +674,8 @@
         cursor: pointer;
       }
       .bc-dock-vol-slider::-moz-range-thumb {
-        width: 13px;
-        height: 13px;
+        width: 14px;
+        height: 14px;
         border-radius: 50%;
         background: var(--bc-np-ink, #ffffff);
         border: 2px solid var(--bc-np-accent, #e0b254);
@@ -595,16 +688,20 @@
         font-weight: 600;
         font-variant-numeric: tabular-nums;
         color: var(--bc-np-ink-mid, #c7c0b0);
-        min-width: 32px;
+        min-width: 34px;
         text-align: right;
         flex-shrink: 0;
       }
-      .bc-dock-vol-badge {
-        font-family: var(--bc-np-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
-        font-size: 9.5px;
-        letter-spacing: 0.04em;
-        text-transform: uppercase;
+      .bc-dock-vol-enable {
+        padding: 2px 7px;
+        border-radius: 2px;
+        border: 1px solid var(--bc-np-accent, #e0b254);
+        background: transparent;
         color: var(--bc-np-accent, #e0b254);
+        font-family: var(--bc-np-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+        font-size: 10px;
+        font-weight: 600;
+        cursor: pointer;
         flex-shrink: 0;
       }
 
@@ -614,7 +711,7 @@
         display: none;
       }
 
-      /* INLINE VOLUME AUDIO DECK INSIDE THE PLAYER BOX (REPLACES BLANK IFRAME WHEN ACTIVE) */
+      /* INLINE VOLUME AUDIO DECK INSIDE THE PLAYER BOX */
       .bc-dock-cast-deck {
         display: none;
         flex-direction: column;
@@ -644,8 +741,8 @@
         flex-shrink: 0;
       }
       .bc-dock-deck-btn {
-        width: 30px;
-        height: 30px;
+        width: 32px;
+        height: 32px;
         border-radius: 2px;
         border: 1px solid var(--bc-np-border-strong, rgba(255, 255, 255, 0.24));
         background: var(--bc-np-btn-bg, rgba(255, 255, 255, 0.07));
@@ -662,6 +759,8 @@
         border-color: var(--bc-np-accent, #e0b254);
       }
       .bc-dock-deck-btn.primary {
+        width: 36px;
+        height: 36px;
         background: var(--bc-np-accent, #e0b254);
         border-color: var(--bc-np-accent, #e0b254);
         color: var(--bc-np-accent-ink, #090c0e);
@@ -674,7 +773,7 @@
         gap: 2px;
       }
       .bc-dock-deck-track-title {
-        font-size: 13px;
+        font-size: 13.5px;
         font-weight: 600;
         color: var(--bc-np-ink, #f2ede2);
         white-space: nowrap;
@@ -695,9 +794,9 @@
         border-radius: 2px;
         border: 1px solid var(--bc-np-border-strong, rgba(255, 255, 255, 0.24));
         background: var(--bc-np-btn-bg, rgba(255, 255, 255, 0.06));
-        color: var(--bc-np-ink, #f2ede2);
+        color: var(--bc-np-ink-mid, #c7c0b0);
         font-size: 11px;
-        font-weight: 600;
+        font-weight: 500;
         cursor: pointer;
         white-space: nowrap;
         flex-shrink: 0;
@@ -705,6 +804,7 @@
       .bc-dock-deck-back:hover {
         background: var(--bc-np-btn-hover, rgba(255, 255, 255, 0.14));
         border-color: var(--bc-np-accent, #e0b254);
+        color: var(--bc-np-ink, #ffffff);
       }
       .bc-dock-seek-row {
         display: flex;
@@ -1126,14 +1226,6 @@
         font-weight: 600;
       }
       .bc-cast-btn.primary:hover { background: #ffca5c; border-color: #ffca5c; }
-      .bc-cast-btn.danger {
-        border-color: rgba(255, 107, 107, 0.42);
-        color: #ffb3b3;
-      }
-      .bc-cast-btn.danger:hover {
-        background: rgba(255, 107, 107, 0.16);
-        border-color: rgba(255, 107, 107, 0.72);
-      }
 
       /* Living-Room TV / Cast Stage Overlay */
       .bc-tv-stage {
@@ -1347,19 +1439,22 @@
       dockVolRowEl.setAttribute("role", "group");
       dockVolRowEl.setAttribute("aria-label", "Player Volume Control");
       dockVolRowEl.innerHTML =
-        '<button type="button" class="bc-dock-vol-btn" id="bcDockMuteBtn" title="Mute / Unmute Volume" aria-label="Mute or unmute">' +
+        '<button type="button" class="bc-dock-vol-btn" id="bcDockMuteBtn" title="Mute / Unmute" aria-label="Mute or unmute">' +
           speakerSvg(castState.volume, castState.muted) +
         '</button>' +
-        '<input type="range" class="bc-dock-vol-slider" id="bcDockVolSlider" min="0" max="100" step="1" value="' + Math.round(castState.volume * 100) + '" title="Drag to control volume (works when casting)" aria-label="Volume">' +
+        '<input type="range" class="bc-dock-vol-slider" id="bcDockVolSlider" min="0" max="100" step="1" value="' + Math.round(castState.volume * 100) + '" title="Volume (works locally and while casting)" aria-label="Volume">' +
         '<span class="bc-dock-vol-pct" id="bcDockVolPct">' + Math.round(castState.volume * 100) + '%</span>' +
-        '<span class="bc-dock-vol-badge" id="bcDockVolBadge" style="display:none;">VOL</span>';
+        '<button type="button" class="bc-dock-vol-enable" id="bcDockEnableVolBtn" style="display:none;" title="Switch to built-in volume-controlled player">Enable</button>';
       infoCol.appendChild(dockVolRowEl);
 
       dockVolRowEl.querySelector("#bcDockMuteBtn").addEventListener("click", () => {
-        toggleCastMute({ autoStart: true });
+        toggleCastMute({ fromUser: true });
       });
       dockVolRowEl.querySelector("#bcDockVolSlider").addEventListener("input", e => {
-        setCastVolume(Number(e.target.value) / 100, { autoStart: true });
+        setCastVolume(Number(e.target.value) / 100, { fromUser: true });
+      });
+      dockVolRowEl.querySelector("#bcDockEnableVolBtn").addEventListener("click", () => {
+        enableVolumeDeck(true);
       });
     } else {
       dockVolRowEl = document.getElementById("bcDockVolRow");
@@ -1377,10 +1472,10 @@
             '<button type="button" class="bc-dock-deck-btn" id="bcDockNextBtn" title="Next track" aria-label="Next track">' + NEXT_SVG + '</button>' +
           '</div>' +
           '<div class="bc-dock-deck-track-meta">' +
-            '<div class="bc-dock-deck-track-title" id="bcDockDeckTrack">Loading…</div>' +
-            '<div class="bc-dock-deck-sub" id="bcDockDeckSub">Built-in Volume Control · Cast Ready</div>' +
+            '<div class="bc-dock-deck-track-title" id="bcDockDeckTrack">Ready</div>' +
+            '<div class="bc-dock-deck-sub" id="bcDockDeckSub">Press Play · Volume Slider Active</div>' +
           '</div>' +
-          '<button type="button" class="bc-dock-deck-back" id="bcDockReturnBtn" title="Switch back to Bandcamp embed">Bandcamp Bar</button>' +
+          '<button type="button" class="bc-dock-deck-back" id="bcDockReturnBtn" title="Switch to original Bandcamp embed">Bandcamp Embed</button>' +
         '</div>' +
         '<div class="bc-dock-seek-row">' +
           '<span class="bc-dock-seek-time" id="bcDockCurTime">0:00</span>' +
@@ -1393,7 +1488,7 @@
       dockCastDeckEl.querySelector("#bcDockPlayBtn").addEventListener("click", toggleCastPlayPause);
       dockCastDeckEl.querySelector("#bcDockPrevBtn").addEventListener("click", () => stepTrack(-1));
       dockCastDeckEl.querySelector("#bcDockNextBtn").addEventListener("click", () => stepTrack(1));
-      dockCastDeckEl.querySelector("#bcDockReturnBtn").addEventListener("click", () => stopCastAudio());
+      dockCastDeckEl.querySelector("#bcDockReturnBtn").addEventListener("click", () => switchToBandcampEmbed());
 
       const seekEl = dockCastDeckEl.querySelector("#bcDockSeekSlider");
       seekEl.addEventListener("pointerdown", () => { isSeeking = true; });
@@ -1415,7 +1510,6 @@
         }
       });
 
-      // Keep tall tracklist flag synced when dock is resized (especially Vol. 17)
       if (typeof ResizeObserver !== "undefined") {
         const ro = new ResizeObserver(entries => {
           for (const ent of entries) {
@@ -1440,7 +1534,7 @@
     if (!osd) return;
     const pct = Math.round(castState.volume * 100);
     osd.innerHTML = speakerSvg(castState.volume, castState.muted) +
-      "<span>" + (castState.muted ? "Muted" : ("Cast Volume · " + pct + "%")) + "</span>";
+      "<span>" + (castState.muted ? "Muted" : ("Volume · " + pct + "%")) + "</span>";
     osd.classList.add("show");
     clearTimeout(tvOsdTimer);
     tvOsdTimer = setTimeout(() => osd.classList.remove("show"), 1600);
@@ -1482,7 +1576,7 @@
           durSpan.textContent = t.duration ? fmtDur(t.duration) : "";
           btn.appendChild(nameSpan);
           btn.appendChild(durSpan);
-          btn.addEventListener("click", () => playTrackAt(idx));
+          btn.addEventListener("click", () => playTrackAt(idx, true));
           list.appendChild(btn);
         });
       }
@@ -1495,9 +1589,9 @@
 
     const browser = detectBrowser();
     const statusHtml = browser.isChrome
-      ? '<div class="bc-cast-browser-note ok"><strong>Google Chrome detected.</strong> Use Chrome\'s built-in <strong>Cast tab</strong> to stream audio + screen to any Chromecast TV, Google TV, or Nest speaker. The volume slider built into the player bar below controls cast volume live.</div>'
+      ? '<div class="bc-cast-browser-note ok"><strong>Google Chrome detected.</strong> Use Chrome\'s built-in <strong>Cast tab</strong> to stream audio + screen to any Chromecast TV, Google TV, or Nest speaker. The built-in volume slider controls cast audio volume live.</div>'
       : browser.isEdge
-        ? '<div class="bc-cast-browser-note ok"><strong>Microsoft Edge detected.</strong> Right-click anywhere → <strong>Cast media to device</strong>, and use the player bar volume slider to control audio level.</div>'
+        ? '<div class="bc-cast-browser-note ok"><strong>Microsoft Edge detected.</strong> Right-click anywhere → <strong>Cast media to device</strong>, and adjust volume using the built-in player slider.</div>'
         : '<div class="bc-cast-browser-note"><strong>Open in Desktop Google Chrome</strong> to cast tab audio and visuals directly to Chromecast, Google TV, or Nest speakers.</div>';
 
     modalEl = document.createElement("div");
@@ -1518,11 +1612,11 @@
                 '<div class="bc-cast-vol-top">' +
                   '<div class="bc-cast-vol-meta">' +
                     '<div class="bc-cast-vol-kicker" id="bcModalVolKicker">Player Volume · Ready</div>' +
-                    '<div class="bc-cast-vol-track" id="bcModalVolTrack">Select any release to cast with volume control</div>' +
+                    '<div class="bc-cast-vol-track" id="bcModalVolTrack">Select any release</div>' +
                   '</div>' +
                   '<div class="bc-cast-transport">' +
                     '<button type="button" class="bc-cast-icon-btn" id="bcModalPrevBtn" title="Previous track" aria-label="Previous track">' + PREV_SVG + '</button>' +
-                    '<button type="button" class="bc-cast-icon-btn primary" id="bcModalPlayBtn" title="Play or pause Cast Audio" aria-label="Play or pause Cast Audio">' + PLAY_SVG + '</button>' +
+                    '<button type="button" class="bc-cast-icon-btn primary" id="bcModalPlayBtn" title="Play or pause" aria-label="Play or pause">' + PLAY_SVG + '</button>' +
                     '<button type="button" class="bc-cast-icon-btn" id="bcModalNextBtn" title="Next track" aria-label="Next track">' + NEXT_SVG + '</button>' +
                   '</div>' +
                 '</div>' +
@@ -1530,12 +1624,12 @@
                 '<div class="bc-cast-vol-row">' +
                   '<button type="button" class="bc-cast-icon-btn" id="bcModalMuteBtn" title="Mute / Unmute" aria-label="Mute or unmute">' + speakerSvg(castState.volume, castState.muted) + '</button>' +
                   '<button type="button" class="bc-cast-step-btn" id="bcModalVolDown" title="Volume down 10%" aria-label="Decrease volume">−</button>' +
-                  '<input type="range" class="bc-cast-vol-slider" id="bcModalVolSlider" min="0" max="100" step="1" value="' + Math.round(castState.volume * 100) + '" aria-label="Cast Volume">' +
+                  '<input type="range" class="bc-cast-vol-slider" id="bcModalVolSlider" min="0" max="100" step="1" value="' + Math.round(castState.volume * 100) + '" aria-label="Volume">' +
                   '<button type="button" class="bc-cast-step-btn" id="bcModalVolUp" title="Volume up 10%" aria-label="Increase volume">+</button>' +
                   '<span class="bc-cast-vol-pct" id="bcModalVolPct">' + Math.round(castState.volume * 100) + '%</span>' +
                 '</div>' +
                 '<div class="bc-cast-vol-hint" id="bcModalVolHint">' +
-                  '<span>Synced with the volume slider built into the bottom player bar.</span>' +
+                  '<span>Synced with the built-in volume slider on the bottom player bar.</span>' +
                   '<span id="bcModalTime"></span>' +
                 '</div>' +
               '</div>'
@@ -1549,7 +1643,7 @@
                 '<div class="bc-cast-vol-row">' +
                   '<button type="button" class="bc-cast-icon-btn" id="bcModalMuteBtn" title="Mute / Unmute" aria-label="Mute or unmute">' + speakerSvg(castState.volume, castState.muted) + '</button>' +
                   '<button type="button" class="bc-cast-step-btn" id="bcModalVolDown" aria-label="Decrease volume">−</button>' +
-                  '<input type="range" class="bc-cast-vol-slider" id="bcModalVolSlider" min="0" max="100" step="1" value="' + Math.round(castState.volume * 100) + '" aria-label="Cast Volume">' +
+                  '<input type="range" class="bc-cast-vol-slider" id="bcModalVolSlider" min="0" max="100" step="1" value="' + Math.round(castState.volume * 100) + '" aria-label="Volume">' +
                   '<button type="button" class="bc-cast-step-btn" id="bcModalVolUp" aria-label="Increase volume">+</button>' +
                   '<span class="bc-cast-vol-pct" id="bcModalVolPct">' + Math.round(castState.volume * 100) + '%</span>' +
                 '</div>' +
@@ -1557,14 +1651,13 @@
           statusHtml +
           '<ol class="bc-cast-steps">' +
             '<li><span class="bc-cast-step-num">1</span><div><strong>Right-click anywhere on this page → Cast…</strong> (or Chrome <span class="bc-cast-kbd">⋮</span> → <strong>Cast, save, and share → Cast…</strong>) and choose your TV or speaker.</div></li>' +
-            '<li><span class="bc-cast-step-num">2</span><div>Adjust the <strong>Volume</strong> slider built right into the bottom player bar (or above) for live 0–100% volume and mute while casting.</div></li>' +
+            '<li><span class="bc-cast-step-num">2</span><div>Hit <strong>Play</strong> on the bottom player bar and drag the built-in <strong>Volume</strong> slider anytime for live 0–100% volume and mute.</div></li>' +
             '<li><span class="bc-cast-step-num">3</span><div>Launch <strong>TV Stage</strong> for full-screen cover art with on-screen volume (<span class="bc-cast-kbd">↑</span>/<span class="bc-cast-kbd">↓</span>, <span class="bc-cast-kbd">M</span> to mute).</div></li>' +
           '</ol>' +
           '<div class="bc-cast-actions">' +
             (!isIndexPage
               ? '<button type="button" class="bc-cast-btn primary" id="bcLaunchTvFsBtn">' + CAST_ICON_SVG + '<span>TV Stage + Fullscreen</span></button>' +
-                '<button type="button" class="bc-cast-btn" id="bcLaunchTvBtn">TV Stage (Window)</button>' +
-                '<button type="button" class="bc-cast-btn danger" id="bcStopCastBtn" style="display:none;">Return to Bandcamp Bar</button>'
+                '<button type="button" class="bc-cast-btn" id="bcLaunchTvBtn">TV Stage (Window)</button>'
               : '<button type="button" class="bc-cast-btn primary" id="bcFsIndexBtn">Fullscreen Shelf</button>') +
             '<button type="button" class="bc-cast-btn" id="bcCopyCastUrlBtn">Copy Link</button>' +
             '<button type="button" class="bc-cast-btn" id="bcCastDoneBtn">Close</button>' +
@@ -1580,11 +1673,11 @@
     modalEl.querySelector("#bcCastCloseX").addEventListener("click", closeCastModal);
     modalEl.querySelector("#bcCastDoneBtn").addEventListener("click", closeCastModal);
 
-    modalEl.querySelector("#bcModalMuteBtn").addEventListener("click", () => toggleCastMute({ autoStart: true }));
-    modalEl.querySelector("#bcModalVolDown").addEventListener("click", () => setCastVolume(castState.volume - 0.1, { autoStart: true }));
-    modalEl.querySelector("#bcModalVolUp").addEventListener("click", () => setCastVolume(castState.volume + 0.1, { autoStart: true }));
+    modalEl.querySelector("#bcModalMuteBtn").addEventListener("click", () => toggleCastMute({ fromUser: true }));
+    modalEl.querySelector("#bcModalVolDown").addEventListener("click", () => setCastVolume(castState.volume - 0.1, { fromUser: true }));
+    modalEl.querySelector("#bcModalVolUp").addEventListener("click", () => setCastVolume(castState.volume + 0.1, { fromUser: true }));
     modalEl.querySelector("#bcModalVolSlider").addEventListener("input", e => {
-      setCastVolume(Number(e.target.value) / 100, { autoStart: true });
+      setCastVolume(Number(e.target.value) / 100, { fromUser: true });
     });
 
     modalEl.querySelector("#bcCopyCastUrlBtn").addEventListener("click", () => {
@@ -1602,9 +1695,8 @@
       modalEl.querySelector("#bcModalPrevBtn").addEventListener("click", () => stepTrack(-1));
       modalEl.querySelector("#bcModalNextBtn").addEventListener("click", () => stepTrack(1));
       modalEl.querySelector("#bcModalTrackSelect").addEventListener("change", e => {
-        playTrackAt(parseInt(e.target.value, 10) || 0);
+        playTrackAt(parseInt(e.target.value, 10) || 0, true);
       });
-      modalEl.querySelector("#bcStopCastBtn").addEventListener("click", () => stopCastAudio());
 
       modalEl.querySelector("#bcLaunchTvBtn").addEventListener("click", () => {
         closeCastModal();
@@ -1644,7 +1736,7 @@
           '<div class="bc-tv-vol-group">' +
             '<button type="button" class="bc-cast-icon-btn" id="bcTvMuteBtn" title="Mute / Unmute (M)" aria-label="Mute or unmute">' + speakerSvg(castState.volume, castState.muted) + '</button>' +
             '<button type="button" class="bc-cast-step-btn" id="bcTvVolDown" title="Volume down (↓)" aria-label="Decrease volume">−</button>' +
-            '<input type="range" class="bc-cast-vol-slider" id="bcTvVolSlider" min="0" max="100" step="1" value="' + Math.round(castState.volume * 100) + '" aria-label="Cast Volume">' +
+            '<input type="range" class="bc-cast-vol-slider" id="bcTvVolSlider" min="0" max="100" step="1" value="' + Math.round(castState.volume * 100) + '" aria-label="Volume">' +
             '<button type="button" class="bc-cast-step-btn" id="bcTvVolUp" title="Volume up (↑)" aria-label="Increase volume">+</button>' +
             '<span class="bc-cast-vol-pct" id="bcTvVolPct">' + Math.round(castState.volume * 100) + '%</span>' +
           '</div>' +
@@ -1661,11 +1753,11 @@
       tvEl.querySelector("#bcTvPlayBtn").addEventListener("click", toggleCastPlayPause);
       tvEl.querySelector("#bcTvPrevBtn").addEventListener("click", () => stepTrack(-1));
       tvEl.querySelector("#bcTvNextBtn").addEventListener("click", () => stepTrack(1));
-      tvEl.querySelector("#bcTvMuteBtn").addEventListener("click", () => toggleCastMute({ autoStart: true, showOsd: true }));
-      tvEl.querySelector("#bcTvVolDown").addEventListener("click", () => setCastVolume(castState.volume - 0.1, { autoStart: true, showOsd: true }));
-      tvEl.querySelector("#bcTvVolUp").addEventListener("click", () => setCastVolume(castState.volume + 0.1, { autoStart: true, showOsd: true }));
+      tvEl.querySelector("#bcTvMuteBtn").addEventListener("click", () => toggleCastMute({ fromUser: true, showOsd: true }));
+      tvEl.querySelector("#bcTvVolDown").addEventListener("click", () => setCastVolume(castState.volume - 0.1, { fromUser: true, showOsd: true }));
+      tvEl.querySelector("#bcTvVolUp").addEventListener("click", () => setCastVolume(castState.volume + 0.1, { fromUser: true, showOsd: true }));
       tvEl.querySelector("#bcTvVolSlider").addEventListener("input", e => {
-        setCastVolume(Number(e.target.value) / 100, { autoStart: true });
+        setCastVolume(Number(e.target.value) / 100, { fromUser: true });
       });
       tvEl.querySelector("#bcTvExitBtn").addEventListener("click", closeTvStage);
       tvEl.querySelector("#bcTvFsBtn").addEventListener("click", toggleFullscreen);
@@ -1688,7 +1780,7 @@
   function updateTimeDisplays() {
     const cur = castState.currentTime || 0;
     const dur = castState.duration || 0;
-    const timeText = castState.active && dur > 0 ? (fmtDur(cur) + " / " + fmtDur(dur)) : "";
+    const timeText = castState.deckEnabled && dur > 0 ? (fmtDur(cur) + " / " + fmtDur(dur)) : "";
 
     if (modalEl) {
       const el = modalEl.querySelector("#bcModalTime");
@@ -1711,7 +1803,7 @@
     if (tvEl) {
       const tl = tvEl.querySelector("#bcTvTrackline");
       const trk = getCurrentTrack();
-      if (tl && trk && castState.active) {
+      if (tl && trk && castState.deckEnabled) {
         const numStr = String(castState.trackIndex + 1).padStart(2, "0") + "/" + String(castState.tracks.length).padStart(2, "0");
         tl.textContent = "Track " + numStr + " · " + trk.title + (timeText ? "  [" + timeText + "]" : "");
       }
@@ -1755,26 +1847,23 @@
     });
 
     if (dockVolRowEl) {
-      const badge = dockVolRowEl.querySelector("#bcDockVolBadge");
-      if (badge) badge.style.display = castState.active ? "inline" : "none";
+      const embedOnly = castState.preferBandcamp || !castState.available;
+      dockVolRowEl.classList.toggle("is-embed-only", embedOnly);
+      const enBtn = dockVolRowEl.querySelector("#bcDockEnableVolBtn");
+      if (enBtn) {
+        enBtn.style.display = castState.preferBandcamp ? "inline-block" : "none";
+      }
     }
   }
 
   function renderCastControls() {
-    const headerBtn = document.getElementById("bcCastHeaderBtn");
-    const isActive = castState.active;
-    if (headerBtn) {
-      headerBtn.classList.toggle("is-casting", isActive);
-    }
-
     const info = readNowPlaying();
     const trk = getCurrentTrack();
     const playIcon = castState.isPlaying ? PAUSE_SVG : PLAY_SVG;
 
-    /* Built-in inline audio deck inside the bottom player bar */
     if (dockCastDeckEl) {
-      dockCastDeckEl.classList.toggle("active", isActive);
-      if (isActive) {
+      dockCastDeckEl.classList.toggle("active", castState.deckEnabled);
+      if (castState.deckEnabled) {
         const playBtn = dockCastDeckEl.querySelector("#bcDockPlayBtn");
         const titleEl = dockCastDeckEl.querySelector("#bcDockDeckTrack");
         const subEl = dockCastDeckEl.querySelector("#bcDockDeckSub");
@@ -1790,8 +1879,9 @@
         if (subEl) {
           subEl.classList.toggle("err", Boolean(castState.error));
           if (castState.error) subEl.textContent = castState.error;
-          else if (castState.isLoading) subEl.textContent = "Loading track stream…";
-          else subEl.textContent = (castState.isPlaying ? "Playing" : "Paused") + " · Volume & Cast Ready";
+          else if (castState.isLoading) subEl.textContent = "Buffering track…";
+          else if (castState.isPlaying) subEl.textContent = "Playing · Live Volume & Cast Ready";
+          else subEl.textContent = "Ready · Press Play (Volume Slider Active)";
         }
         const items = dockCastDeckEl.querySelectorAll(".bc-dock-trk-item");
         items.forEach((el, idx) => el.classList.toggle("current", idx === castState.trackIndex));
@@ -1802,7 +1892,6 @@
       const kicker = modalEl.querySelector("#bcModalVolKicker");
       const trackEl = modalEl.querySelector("#bcModalVolTrack");
       const playBtn = modalEl.querySelector("#bcModalPlayBtn");
-      const stopBtn = modalEl.querySelector("#bcStopCastBtn");
       const hintEl = modalEl.querySelector("#bcModalVolHint");
       const sel = modalEl.querySelector("#bcModalTrackSelect");
 
@@ -1811,14 +1900,14 @@
       }
 
       if (kicker && !isIndexPage) {
-        if (castState.isLoading) kicker.textContent = "Player Volume · Loading…";
-        else if (isActive && castState.isPlaying) kicker.textContent = "Player Volume · Playing";
-        else if (isActive) kicker.textContent = "Player Volume · Paused";
-        else kicker.textContent = "Player Volume · Ready";
+        if (castState.isLoading) kicker.textContent = "Player Volume · Buffering…";
+        else if (castState.deckEnabled && castState.isPlaying) kicker.textContent = "Player Volume · Playing";
+        else if (castState.deckEnabled) kicker.textContent = "Player Volume · Ready";
+        else kicker.textContent = "Bandcamp Embed Active";
       }
 
       if (trackEl && !isIndexPage) {
-        if (trk && isActive) {
+        if (trk && castState.deckEnabled) {
           trackEl.textContent = (castState.trackIndex + 1) + ". " + trk.title + " — " + info.title;
         } else {
           trackEl.textContent = info.artist && info.title && info.artist !== info.title
@@ -1828,15 +1917,14 @@
       }
 
       if (playBtn) playBtn.innerHTML = playIcon;
-      if (stopBtn) stopBtn.style.display = isActive ? "inline-flex" : "none";
 
       if (hintEl) {
         const span = hintEl.querySelector("span");
         hintEl.classList.toggle("err", Boolean(castState.error));
         if (span) {
           if (castState.error) span.textContent = castState.error;
-          else if (isActive) span.textContent = "Built-in volume control active inside the bottom player bar.";
-          else span.textContent = "Synced with the volume slider built into the bottom player bar.";
+          else if (castState.deckEnabled) span.textContent = "Synced with the built-in volume slider on the bottom player bar.";
+          else span.textContent = "Click Play above to switch from Bandcamp Embed to Volume Control.";
         }
       }
     }
@@ -1849,12 +1937,12 @@
         if (castState.error) {
           tl.textContent = castState.error;
         } else if (castState.isLoading) {
-          tl.textContent = "Loading album stream for volume control…";
-        } else if (trk && isActive) {
+          tl.textContent = "Buffering track…";
+        } else if (trk && castState.deckEnabled) {
           const numStr = String(castState.trackIndex + 1).padStart(2, "0") + "/" + String(castState.tracks.length).padStart(2, "0");
           tl.textContent = "Track " + numStr + " · " + trk.title;
         } else {
-          tl.textContent = "Press Play or adjust Volume below";
+          tl.textContent = "Press Play below for Volume-Controlled Cast Audio";
         }
       }
     }
@@ -1891,8 +1979,8 @@
     updateMediaSession(info);
 
     const parsed = parseBandcampKey(info.key || info.embedSrc || "");
-    if (castState.active && parsed && parsed.key && parsed.key !== castState.activeKey) {
-      startCastAudio();
+    if (!castState.preferBandcamp && parsed && parsed.key && parsed.key !== castState.activeKey) {
+      prepareReleaseInDeck(parsed, false);
     }
 
     if (tvEl) {
@@ -2030,7 +2118,7 @@
         obs.observe(target, { childList: true, subtree: true });
       }
       window.addEventListener("bc-now-playing-changed", () => syncNowPlaying());
-      window.addEventListener("bc-dock-stopped", () => stopCastAudio({ skipResumeEmbed: true }));
+      window.addEventListener("bc-dock-stopped", () => stopCompletely());
     }
 
     document.addEventListener("keydown", e => {
@@ -2056,19 +2144,19 @@
         if (e.key === "ArrowUp") {
           e.preventDefault();
           wakeTvControls();
-          setCastVolume(castState.volume + 0.05, { autoStart: true, showOsd: true });
+          setCastVolume(castState.volume + 0.05, { fromUser: true, showOsd: true });
           return;
         }
         if (e.key === "ArrowDown") {
           e.preventDefault();
           wakeTvControls();
-          setCastVolume(castState.volume - 0.05, { autoStart: true, showOsd: true });
+          setCastVolume(castState.volume - 0.05, { fromUser: true, showOsd: true });
           return;
         }
         if (e.key === "m" || e.key === "M") {
           e.preventDefault();
           wakeTvControls();
-          toggleCastMute({ autoStart: true, showOsd: true });
+          toggleCastMute({ fromUser: true, showOsd: true });
           return;
         }
         if (e.key === " ") {

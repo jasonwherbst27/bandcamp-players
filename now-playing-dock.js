@@ -939,6 +939,13 @@
 
   window.__BC_SUSPEND_EMBED__ = suspendEmbedForCast;
   window.__BC_RESUME_EMBED__ = resumeEmbedFromCast;
+  window.__BC_MARK_PLAYING__ = function () {
+    if (state.playing && !state.playbackActive) {
+      state.playbackActive = true;
+      renderBarMeta();
+      refreshInlineCard();
+    }
+  };
 
   function setExpanded(exp) {
     if (!state.playing || state.playing.isTrack) {
