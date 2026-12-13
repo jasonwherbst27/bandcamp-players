@@ -896,6 +896,10 @@
   function broadcastNowPlaying() {
     if (state.playing) {
       window.__BC_NOW_PLAYING__ = {
+        key: state.playing.key,
+        isTrack: state.playing.isTrack,
+        embedSrc: state.playing.embedSrc,
+        url: state.playing.url,
         collection: state.playing.collection,
         artist: state.playing.artist,
         title: state.playing.title,
@@ -908,6 +912,26 @@
     }
     window.dispatchEvent(new CustomEvent("bc-now-playing-changed", { detail: state.playing }));
   }
+
+  function suspendEmbedForCast() {
+    if (persistentIframe && persistentIframe.src && persistentIframe.src !== "about:blank") {
+      persistentIframe.dataset.castSuspendedSrc = persistentIframe.src;
+      persistentIframe.src = "about:blank";
+    }
+  }
+
+  function resumeEmbedFromCast() {
+    if (persistentIframe && state.playing && persistentIframe.dataset.castSuspendedSrc) {
+      const targetSrc = state.playing.embedSrc || persistentIframe.dataset.castSuspendedSrc;
+      delete persistentIframe.dataset.castSuspendedSrc;
+      if (persistentIframe.src === "about:blank" && targetSrc) {
+        persistentIframe.src = targetSrc;
+      }
+    }
+  }
+
+  window.__BC_SUSPEND_EMBED__ = suspendEmbedForCast;
+  window.__BC_RESUME_EMBED__ = resumeEmbedFromCast;
 
   function setExpanded(exp) {
     if (!state.playing || state.playing.isTrack) {
@@ -952,7 +976,12 @@
       persistentIframe.setAttribute("seamless", "");
       persistentIframe.setAttribute("allow", "autoplay");
       persistentIframe.title = item.artist + " — " + item.title + " Bandcamp Player";
-      persistentIframe.src = item.embedSrc;
+      if (window.__BC_CAST_AUDIO_ACTIVE__) {
+        persistentIframe.dataset.castSuspendedSrc = item.embedSrc;
+        persistentIframe.src = "about:blank";
+      } else {
+        persistentIframe.src = item.embedSrc;
+      }
       iframeMountEl.appendChild(persistentIframe);
     }
 

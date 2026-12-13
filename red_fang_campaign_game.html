@@ -2227,12 +2227,24 @@
 
     function loadBandcampCampaign(camp) {
       if (!camp) return;
+      const embedSrc = `https://bandcamp.com/EmbeddedPlayer/album=${camp.bcId}/size=large/bgcol=14110e/linkcol=e0b254/tracklist=true/artwork=none/transparent=true/`;
+      window.__BC_NOW_PLAYING__ = {
+        key: "album=" + camp.bcId,
+        embedSrc,
+        collection: "Red Fang: Riff & Ruin",
+        artist: "Red Fang",
+        title: camp.title,
+        meta: `${camp.catLabel} · ${camp.year} · ${camp.tracks.length} Tracks`,
+        cover: artUrl(camp.artId, 10),
+        thumb: artUrl(camp.artId, 9)
+      };
+      window.dispatchEvent(new CustomEvent("bc-now-playing-changed", { detail: window.__BC_NOW_PLAYING__ }));
+
       if (state.dockCampaignId === camp.id && bcIframeEl) {
         renderDockMeta(camp);
         return;
       }
       state.dockCampaignId = camp.id;
-      const embedSrc = `https://bandcamp.com/EmbeddedPlayer/album=${camp.bcId}/size=large/bgcol=14110e/linkcol=e0b254/tracklist=true/artwork=none/transparent=true/`;
 
       els.dockIframeMount.innerHTML = "";
       bcIframeEl = document.createElement("iframe");
@@ -2240,12 +2252,31 @@
       bcIframeEl.setAttribute("seamless", "");
       bcIframeEl.setAttribute("allow", "autoplay");
       bcIframeEl.title = `Red Fang — ${camp.title} Bandcamp Player`;
-      bcIframeEl.src = embedSrc;
+      if (window.__BC_CAST_AUDIO_ACTIVE__) {
+        bcIframeEl.dataset.castSuspendedSrc = embedSrc;
+        bcIframeEl.src = "about:blank";
+      } else {
+        bcIframeEl.src = embedSrc;
+      }
       els.dockIframeMount.appendChild(bcIframeEl);
       els.dockIframeMount.style.display = "block";
       els.dockIdle.style.display = "none";
       renderDockMeta(camp);
     }
+
+    window.__BC_SUSPEND_EMBED__ = function () {
+      if (bcIframeEl && bcIframeEl.src && bcIframeEl.src !== "about:blank") {
+        bcIframeEl.dataset.castSuspendedSrc = bcIframeEl.src;
+        bcIframeEl.src = "about:blank";
+      }
+    };
+    window.__BC_RESUME_EMBED__ = function () {
+      if (bcIframeEl && bcIframeEl.dataset.castSuspendedSrc) {
+        const src = bcIframeEl.dataset.castSuspendedSrc;
+        delete bcIframeEl.dataset.castSuspendedSrc;
+        if (bcIframeEl.src === "about:blank" && src) bcIframeEl.src = src;
+      }
+    };
 
     function renderDockMeta(camp) {
       if (!camp) return;
@@ -3683,5 +3714,6 @@
     requestAnimationFrame(renderCanvasFrame);
   })();
   </script>
+  <script src="./chrome-cast.js" defer></script>
 </body>
 </html>

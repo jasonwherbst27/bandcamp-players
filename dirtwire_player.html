@@ -1,0 +1,1885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Dirtwire · Calligraphic Influence Atlas &amp; Discography</title>
+  <meta name="description" content="Ornamental calligraphic influence diagram and complete 73-release Bandcamp player for Dirtwire (2012–2026), featuring an inlaid album spine, interactive crimson teardrop branches, undulating era waves, Cover Wall, and persistent Now-Playing Bar." />
+  <meta property="og:title" content="Dirtwire · Calligraphic Influence Atlas" />
+  <meta property="og:description" content="Complete 73-release Dirtwire Bandcamp player styled as an ornamental pen-and-ink calligraphic infographic." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --canvas: #fcfbf8;
+      --paper: #f6f4ee;
+      --paper-hi: #ffffff;
+      --ink: #0f0e0e;
+      --ink-mid: #3a3735;
+      --ink-dim: #736e69;
+      --accent: #d61f2c;
+      --crimson: #d61f2c;
+      --crimson-hi: #eb2a38;
+      --blush: rgba(214, 31, 44, 0.22);
+      --blush-soft: rgba(214, 31, 44, 0.08);
+      --rule: rgba(15, 14, 14, 0.16);
+      --rule-strong: rgba(15, 14, 14, 0.48);
+      --rule-soft: rgba(15, 14, 14, 0.08);
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      min-height: 100vh;
+      background-color: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 14.5px;
+      line-height: 1.55;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, a, input, select { font-family: inherit; color: inherit; }
+
+    :focus-visible {
+      outline: 2px solid var(--crimson);
+      outline-offset: 2px;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Subtle blush-red whisper filigree backdrop across gallery ivory paper */
+    .filigree-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      opacity: 0.9;
+    }
+    .filigree-bg svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    /* =========================================================================
+     * HEADER — CALLIGRAPHIC EXHIBITION MASTHEAD
+     * ========================================================================= */
+    .header {
+      position: relative;
+      z-index: 20;
+      background: rgba(252, 251, 248, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1.5px solid var(--ink);
+      padding: 13px 26px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    /* Scalloped Rosette Emblem (inspired by upper-left sunburst wheel in reference) */
+    .rosette-mark {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 0;
+      transition: transform 0.35s var(--ease);
+    }
+    .rosette-mark:hover { transform: rotate(22deg) scale(1.05); }
+
+    .brand {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .brand em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--crimson);
+      font-size: 21px;
+      letter-spacing: 0.01em;
+    }
+
+    .subbrand {
+      margin-top: 3px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-dim);
+      letter-spacing: 0.03em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 6px 13px;
+      background: var(--paper-hi);
+      border: 1px solid var(--ink);
+      border-radius: 1px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--ink);
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease, transform 0.12s ease;
+    }
+    .btn:hover {
+      background: var(--ink);
+      color: var(--canvas);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn.active,
+    .btn.primary {
+      background: var(--ink);
+      color: var(--canvas);
+      border-color: var(--ink);
+    }
+    .btn.crimson {
+      background: var(--crimson);
+      border-color: var(--crimson);
+      color: #ffffff;
+    }
+    .btn.crimson:hover {
+      background: var(--ink);
+      border-color: var(--ink);
+    }
+    .btn.sm {
+      min-height: 30px;
+      padding: 4px 10px;
+      font-size: 11px;
+    }
+
+    .view-toggle {
+      display: inline-flex;
+      border: 1px solid var(--ink);
+      border-radius: 1px;
+      overflow: hidden;
+    }
+    .view-toggle button {
+      background: var(--paper-hi);
+      border: none;
+      border-right: 1px solid var(--rule-strong);
+      min-height: 34px;
+      padding: 5px 11px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-mid);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+    .view-toggle button:last-child { border-right: none; }
+    .view-toggle button.active {
+      background: var(--ink);
+      color: var(--canvas);
+      font-weight: 600;
+    }
+
+    /* =========================================================================
+     * MAIN SPLIT WORKSPACE (CALLIGRAPHIC DIAGRAM / INDEX + LISTENING DESK)
+     * ========================================================================= */
+    .app {
+      position: relative;
+      z-index: 5;
+      display: grid;
+      grid-template-columns: minmax(520px, 1.12fr) minmax(420px, 0.88fr);
+      min-height: calc(100vh - 82px);
+    }
+
+    /* LEFT ZONE: INTERACTIVE CALLIGRAPHIC INFLUENCE DIAGRAM + LEDGER */
+    .sidebar {
+      border-right: 1.5px solid var(--ink);
+      background: rgba(252, 251, 248, 0.82);
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .sidebar-controls {
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      background: rgba(246, 244, 238, 0.7);
+    }
+
+    .search-input {
+      flex: 1 1 200px;
+      min-height: 36px;
+      padding: 6px 11px;
+      background: var(--paper-hi);
+      border: 1px solid var(--rule-strong);
+      border-radius: 1px;
+      font-size: 13px;
+      color: var(--ink);
+    }
+    .search-input::placeholder { color: var(--ink-dim); }
+
+    .select-ctrl {
+      min-height: 36px;
+      padding: 5px 9px;
+      background: var(--paper-hi);
+      border: 1px solid var(--rule-strong);
+      border-radius: 1px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .active-filter-strip {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-dim);
+      font-variant-numeric: tabular-nums;
+    }
+    .active-filter-strip b { color: var(--ink); }
+
+    /* =========================================================================
+     * THE ORNAMENTAL CALLIGRAPHIC DIAGRAM (MARIAN BANTJES INSPIRED)
+     * ========================================================================= */
+    .diagram-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 18px 28px;
+    }
+
+    .diagram-canvas {
+      position: relative;
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--paper-hi);
+      border: 1px solid var(--rule);
+      padding: 16px 14px 22px;
+      overflow: hidden;
+    }
+
+    /* Decorative SVG Calligraphic Ribbons, Spirals & Blush Flourishes */
+    .diagram-ornament-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Crown: 5-Ribbon Sweep + Rosette Wheel + Crimson Heart Seal */
+    .diagram-crown {
+      position: relative;
+      z-index: 3;
+      display: grid;
+      grid-template-columns: 1fr 122px 1fr;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+      padding-top: 8px;
+    }
+
+    .crown-rosette-box {
+      display: flex;
+      justify-content: flex-end;
+      padding-right: 4px;
+    }
+
+    .crown-rosette-btn {
+      width: 98px;
+      height: 98px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      position: relative;
+      display: grid;
+      place-items: center;
+      transition: transform 0.35s var(--ease);
+    }
+    .crown-rosette-btn:hover { transform: rotate(15deg) scale(1.04); }
+    .crown-rosette-label {
+      position: absolute;
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--ink);
+      text-align: center;
+      line-height: 1.1;
+      pointer-events: none;
+    }
+
+    /* Central Black Spine Head with Signature Red Heart */
+    .spine-cap {
+      background: var(--ink);
+      color: var(--canvas);
+      padding: 12px 10px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      position: relative;
+    }
+    .spine-cap-kicker {
+      font-family: var(--font-mono);
+      font-size: 8.5px;
+      letter-spacing: 0.16em;
+      color: rgba(252, 251, 248, 0.72);
+    }
+    .heart-seal-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      position: relative;
+      padding: 2px;
+      transition: transform 0.18s var(--ease);
+    }
+    .heart-seal-btn:hover { transform: scale(1.1); }
+    .heart-seal-text {
+      position: absolute;
+      top: 14px;
+      font-family: var(--font-mono);
+      font-size: 8px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: #ffffff;
+      pointer-events: none;
+    }
+
+    /* Right Crown: Themes / Swamptronica Banner */
+    .crown-themes {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-left: 6px;
+    }
+    .ribbon-bar {
+      background: var(--ink);
+      color: var(--canvas);
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.09em;
+      padding: 4px 10px;
+      display: inline-block;
+      width: fit-content;
+    }
+    .ribbon-bar.crimson-tip {
+      background: linear-gradient(90deg, var(--ink) 78%, var(--crimson) 100%);
+    }
+    .themes-sub {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 13px;
+      color: var(--ink-mid);
+      line-height: 1.25;
+      max-width: 22ch;
+    }
+
+    /* Core 3-Column Calligraphic Body: Left Botanical Branches | Center Black Inlaid Album Spine | Right Teardrop Forms & Waves */
+    .diagram-body {
+      position: relative;
+      z-index: 3;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 122px minmax(0, 1fr);
+      gap: 0;
+      align-items: start;
+    }
+
+    /* CENTRAL VERTICAL BLACK INK SPINE (Inlaid with 12 Square Full-Color Studio Albums) */
+    .album-spine {
+      background: var(--ink);
+      padding: 6px 8px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      position: relative;
+    }
+
+    .spine-side-label {
+      position: absolute;
+      top: 14px;
+      font-family: var(--font-mono);
+      font-size: 8.5px;
+      letter-spacing: 0.22em;
+      color: var(--ink-dim);
+      writing-mode: vertical-rl;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+    .spine-side-label.left { left: -17px; transform: rotate(180deg); }
+    .spine-side-label.right { right: -17px; }
+
+    .spine-tile {
+      width: 102px;
+      height: 102px;
+      padding: 0;
+      border: 2px solid transparent;
+      background: #1a1818;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+      transition: transform 0.18s var(--ease), border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .spine-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .spine-tile:hover {
+      transform: scale(1.06);
+      border-color: #ffffff;
+      z-index: 4;
+    }
+    .spine-tile.active {
+      border-color: var(--crimson);
+      box-shadow: 0 0 0 2px var(--crimson);
+      transform: scale(1.05);
+      z-index: 5;
+    }
+    .spine-tile-cap {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 3px 5px;
+      background: linear-gradient(180deg, transparent, rgba(15, 14, 14, 0.92));
+      font-family: var(--font-mono);
+      font-size: 8.5px;
+      color: #fcfbf8;
+      text-align: left;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* LEFT & RIGHT CALLIGRAPHIC BRANCH COLUMNS */
+    .branch-col {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      padding: 12px 14px 12px 6px;
+      min-width: 0;
+    }
+    .branch-col.right {
+      padding: 10px 6px 12px 16px;
+    }
+
+    .branch-group {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .branch-header {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+    .branch-col.left .branch-header { justify-content: flex-end; }
+
+    .branch-tag {
+      background: var(--ink);
+      color: var(--canvas);
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.12em;
+      padding: 3px 8px;
+      white-space: nowrap;
+    }
+
+    /* Crimson Teardrop Node Items (Signature Marian Bantjes Motif!) */
+    .teardrop-list {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      position: relative;
+    }
+    .branch-col.right .teardrop-list {
+      border-left: 1.2px solid var(--ink);
+      padding-left: 10px;
+    }
+    .branch-col.left .teardrop-list {
+      border-right: 1.2px solid var(--ink);
+      padding-right: 10px;
+      align-items: flex-end;
+    }
+
+    .drop-node {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      max-width: 100%;
+      padding: 3px 6px;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 1px;
+      cursor: pointer;
+      text-align: left;
+      transition: background-color 0.13s ease, border-color 0.13s ease, color 0.13s ease;
+    }
+    .branch-col.left .drop-node {
+      flex-direction: row-reverse;
+      text-align: right;
+    }
+    .drop-node:hover {
+      background: var(--blush-soft);
+      border-color: var(--blush);
+    }
+    .drop-node.active {
+      background: var(--ink);
+      color: var(--canvas);
+    }
+
+    /* Iconic Black-Tipped Crimson Teardrop Pin */
+    .teardrop-svg {
+      width: 14px;
+      height: 11px;
+      flex-shrink: 0;
+      display: block;
+    }
+    .branch-col.left .teardrop-svg { transform: scaleX(-1); }
+
+    .drop-label {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 14.5px;
+      line-height: 1.18;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .drop-year {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      color: var(--ink-dim);
+      flex-shrink: 0;
+    }
+    .drop-node.active .drop-year { color: rgba(252, 251, 248, 0.72); }
+
+    /* Concentric Spiral Divider Ornament */
+    .spiral-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 0;
+      color: var(--ink);
+    }
+
+    /* Undulating Sine-Wave Year Ribbons (Inspired by "FORMS & MOVEMENTS" wavy ribbons!) */
+    .wave-organ {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 2.5px solid var(--ink);
+    }
+    .wave-organ-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.12em;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+    .wave-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(26px, 1fr));
+      gap: 4px;
+      align-items: end;
+    }
+    .wave-ribbon-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      padding: 2px 1px 4px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: transform 0.16s var(--ease), border-color 0.14s ease;
+    }
+    .wave-ribbon-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--blush);
+    }
+    .wave-ribbon-btn.active {
+      border-color: var(--crimson);
+      background: var(--blush-soft);
+    }
+    .wave-ribbon-btn svg { display: block; color: var(--ink); }
+    .wave-ribbon-btn.active svg { color: var(--crimson); }
+    .wave-year-txt {
+      font-family: var(--font-mono);
+      font-size: 8.5px;
+      color: var(--ink-dim);
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+    }
+    .wave-ribbon-btn.active .wave-year-txt {
+      color: var(--crimson);
+      font-weight: 700;
+    }
+
+    /* =========================================================================
+     * CATALOGUE LEDGER LIST VIEW (All 73 Releases)
+     * ========================================================================= */
+    .list {
+      flex: 1;
+      overflow-y: auto;
+      max-height: calc(100vh - 180px);
+    }
+    .list.hidden,
+    .diagram-scroll.hidden { display: none; }
+
+    .row {
+      display: grid;
+      grid-template-columns: 46px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 12px;
+      padding: 9px 16px;
+      border-bottom: 1px solid var(--rule-soft);
+      cursor: pointer;
+      transition: background-color 0.13s ease;
+    }
+    .row:hover { background: var(--paper); }
+    .row.active {
+      background: var(--paper);
+      box-shadow: inset 0 1px 0 var(--ink), inset 0 -1px 0 var(--ink);
+    }
+
+    .row-thumb {
+      width: 46px;
+      height: 46px;
+      border: 1px solid var(--rule-strong);
+      overflow: hidden;
+      background: var(--paper);
+    }
+    .row-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .row-title {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .row.active .row-title { color: var(--crimson); }
+    .row-meta {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ink-dim);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .fav-star {
+      width: 30px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      background: transparent;
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-size: 14px;
+      color: var(--ink-dim);
+    }
+    .fav-star:hover { color: var(--ink); border-color: var(--rule); }
+    .fav-star.saved { color: var(--crimson); }
+
+    /* =========================================================================
+     * RIGHT LISTENING DESK (main.detail#detail)
+     * ========================================================================= */
+    .detail {
+      padding: 26px 32px 40px;
+      min-width: 0;
+      background: rgba(252, 251, 248, 0.92);
+    }
+
+    .detail-sheet {
+      max-width: 680px;
+      margin: 0 auto;
+      animation: fadePlate 0.22s var(--ease);
+    }
+
+    @keyframes fadePlate {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .detail-kicker {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--ink);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-dim);
+      font-variant-numeric: tabular-nums;
+    }
+    .detail-kicker b { color: var(--crimson); }
+
+    .detail-hero {
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      gap: 24px;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--rule);
+      align-items: start;
+    }
+
+    .detail-cover {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      padding: 7px;
+      background: var(--paper-hi);
+      border: 1.5px solid var(--ink);
+      cursor: zoom-in;
+      position: relative;
+      transition: transform 0.18s var(--ease);
+    }
+    .detail-cover:hover { transform: translateY(-2px); }
+    .detail-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .cover-flourish {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      pointer-events: none;
+      color: var(--crimson);
+    }
+    .cover-flourish.tl { top: -7px; left: -7px; }
+    .cover-flourish.br { bottom: -7px; right: -7px; transform: rotate(180deg); }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 3vw, 2.7rem);
+      font-weight: 700;
+      line-height: 1.06;
+      color: var(--ink);
+      text-wrap: balance;
+    }
+
+    .hero-artist {
+      margin-top: 4px;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 19px;
+      color: var(--crimson);
+    }
+
+    .hero-meta-line {
+      margin-top: 10px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-mid);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tags-inline {
+      margin-top: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-dim);
+      line-height: 1.5;
+    }
+
+    .detail-actions {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .embed-slot {
+      margin: 18px 0;
+    }
+
+    .section-rule {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+      color: var(--ink-dim);
+      padding-bottom: 7px;
+      border-bottom: 1px solid var(--rule-strong);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .tracklist-ol {
+      list-style: none;
+      margin-bottom: 22px;
+    }
+    .track-li {
+      display: grid;
+      grid-template-columns: 28px minmax(0, 1fr) auto;
+      gap: 8px;
+      align-items: baseline;
+      padding: 6px 0;
+      border-bottom: 1px solid var(--rule-soft);
+      font-size: 13.5px;
+    }
+    .track-li:last-child { border-bottom: none; }
+    .track-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--crimson);
+    }
+    .track-dur {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-dim);
+    }
+
+    .liner-prose {
+      font-size: 14.5px;
+      line-height: 1.68;
+      color: var(--ink-mid);
+      white-space: pre-line;
+      margin-bottom: 20px;
+      max-width: 65ch;
+    }
+
+    .recent-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+      gap: 9px;
+    }
+    .recent-card {
+      text-align: left;
+      background: var(--paper-hi);
+      border: 1px solid var(--rule);
+      padding: 5px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      transition: border-color 0.14s ease, transform 0.14s var(--ease);
+    }
+    .recent-card:hover { border-color: var(--ink); transform: translateY(-2px); }
+    .recent-card img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      display: block;
+    }
+    .recent-card-title {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* =========================================================================
+     * FULLSCREEN COVER WALL & MUSEUM LIGHTBOX
+     * ========================================================================= */
+    .wall-view {
+      position: relative;
+      z-index: 15;
+      padding: 22px 28px 180px;
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+    .wall-view.hidden { display: none; }
+
+    .wall-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1.5px solid var(--ink);
+      margin-bottom: 20px;
+    }
+    .wall-title {
+      font-family: var(--font-display);
+      font-size: 30px;
+      font-weight: 700;
+    }
+    .wall-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 14px;
+    }
+    .wall-card {
+      text-align: left;
+      background: var(--paper-hi);
+      border: 1px solid var(--rule-strong);
+      padding: 8px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: transform 0.16s var(--ease), border-color 0.14s ease;
+    }
+    .wall-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--crimson);
+    }
+    .wall-card img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      display: block;
+    }
+    .wall-card-meta {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--crimson);
+    }
+    .wall-card-title {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 220;
+      background: rgba(15, 14, 14, 0.86);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-inner {
+      max-width: 660px;
+      width: 100%;
+      background: var(--canvas);
+      border: 1.5px solid var(--ink);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .lightbox-inner img {
+      width: 100%;
+      max-height: 70vh;
+      object-fit: contain;
+      display: block;
+      border: 1px solid var(--rule-strong);
+    }
+    .lightbox-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink);
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 154px;
+      transform: translateX(-50%) translateY(10px);
+      z-index: 260;
+      background: var(--ink);
+      color: var(--canvas);
+      padding: 8px 16px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s var(--ease);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 1080px) {
+      .app { grid-template-columns: 1fr; }
+      .sidebar { border-right: none; border-bottom: 1.5px solid var(--ink); }
+      .detail { padding: 20px 18px 36px; }
+      .detail-hero { grid-template-columns: 170px minmax(0, 1fr); gap: 18px; }
+    }
+
+    @media (max-width: 680px) {
+      .diagram-crown { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+      .crown-rosette-box { justify-content: center; padding-right: 0; }
+      .crown-themes { align-items: center; padding-left: 0; }
+      .diagram-body { grid-template-columns: 1fr; gap: 14px; }
+      .album-spine { flex-direction: row; overflow-x: auto; justify-content: flex-start; padding: 10px; width: 100%; }
+      .spine-side-label { display: none; }
+      .spine-tile { width: 78px; height: 78px; }
+      .branch-col, .branch-col.right { padding: 6px 4px; }
+      .branch-col.left .branch-header { justify-content: flex-start; }
+      .branch-col.left .teardrop-list { border-right: none; border-left: 1.2px solid var(--ink); padding-right: 0; padding-left: 10px; align-items: flex-start; }
+      .branch-col.left .drop-node { flex-direction: row; text-align: left; }
+      .branch-col.left .teardrop-svg { transform: none; }
+      .detail-hero { grid-template-columns: 1fr; }
+      .detail-cover { max-width: 240px; margin: 0 auto; }
+      .wall-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Delicate Blush-Red & Ink Whisper Filigree Backdrop -->
+  <div class="filigree-bg" aria-hidden="true">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none">
+      <path d="M-40 160 C 180 40, 290 290, 140 440 C -10 590, 210 770, 420 680" stroke="rgba(214,31,44,0.13)" stroke-width="1.2"/>
+      <path d="M1480 120 C 1220 20, 1140 240, 1300 390 C 1460 540, 1180 760, 940 720" stroke="rgba(214,31,44,0.12)" stroke-width="1.2"/>
+      <path d="M620 -20 C 780 110, 990 40, 1080 190 C 1150 310, 920 390, 990 520" stroke="rgba(15,14,14,0.06)" stroke-width="1"/>
+      <circle cx="1290" cy="180" r="54" stroke="rgba(15,14,14,0.06)" stroke-width="1"/>
+      <circle cx="1290" cy="180" r="38" stroke="rgba(214,31,44,0.10)" stroke-width="0.9"/>
+      <circle cx="1290" cy="180" r="22" stroke="rgba(15,14,14,0.06)" stroke-width="0.9"/>
+    </svg>
+  </div>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="brand-wrap">
+      <button type="button" class="rosette-mark" id="headerRosetteBtn" title="Spin the Rosette — Random Dirtwire Release (R)" aria-label="Pick a random Dirtwire release">
+        <svg width="46" height="46" viewBox="0 0 64 64" fill="none">
+          <g fill="#0f0e0e">
+            <path d="M32 2 L35 12 L42 4 L41 14 L51 9 L46 18 L57 17 L49 24 L61 26 L51 31 L62 36 L51 37 L59 45 L48 43 L53 53 L43 48 L45 59 L37 51 L35 62 L30 52 L25 62 L25 51 L16 58 L20 48 L9 51 L16 42 L5 42 L14 36 L3 32 L14 29 L5 22 L16 23 L10 13 L20 17 L18 6 L26 14 L27 3 L32 12 Z"/>
+          </g>
+          <circle cx="32" cy="32" r="15.5" fill="#fcfbf8" stroke="#0f0e0e" stroke-width="1.2"/>
+          <path d="M32 24 C29 21 24 22 24 26 C24 30 32 37 32 37 C32 37 40 30 40 26 C40 22 35 21 32 24 Z" fill="#d61f2c"/>
+        </svg>
+      </button>
+      <div>
+        <div class="brand">DIRTWIRE <em>Calligraphic Atlas</em></div>
+        <div class="subbrand" id="subbrandLine">Vol. 19 · Oakland, California · 73 Releases (2012–2026) · Swamptronica Electro-Twang</div>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <a href="./index.html" class="btn">← All Crates</a>
+      <div class="view-toggle" id="modeToggle" role="group" aria-label="Switch between Calligraphic Diagram and Catalogue Ledger">
+        <button type="button" class="active" data-mode="diagram">Influence Diagram</button>
+        <button type="button" data-mode="ledger">All 73 Ledger</button>
+      </div>
+      <button type="button" class="btn" id="randomBtn" title="Pick a random release (R)">Random</button>
+      <button type="button" class="btn" id="wallToggleBtn" title="Open 73-Cover Gallery Wall (W)">Cover Wall</button>
+    </div>
+  </header>
+
+  <!-- MAIN SPLIT WORKSPACE -->
+  <div id="splitApp" class="app">
+    <aside class="sidebar" aria-label="Dirtwire Calligraphic Diagram and Release Index">
+      <div class="sidebar-controls">
+        <input type="search" id="searchInput" class="search-input" placeholder="Search 73 releases, tracks, collaborators, instruments…" aria-label="Search Dirtwire discography" />
+        <select id="formSelect" class="select-ctrl" aria-label="Filter by release form">
+          <option value="">All Forms (73)</option>
+          <option value="Album">Full Albums (12)</option>
+          <option value="EP">EPs (6)</option>
+          <option value="Single">Singles (40)</option>
+          <option value="Remix">Remixes &amp; Dubs (13)</option>
+          <option value="Live">Live Cuts (2)</option>
+          <option value="Collab">Collaborations</option>
+          <option value="Saved">Saved Favorites</option>
+        </select>
+        <select id="yearSelect" class="select-ctrl" aria-label="Filter by year">
+          <option value="">All Years (2012–2026)</option>
+        </select>
+        <div class="active-filter-strip">
+          <span id="filterReadout">Showing <b>73</b> of 73 releases</span>
+          <button type="button" class="btn sm" id="resetFilterBtn" style="display:none;">Clear Filter</button>
+        </div>
+      </div>
+
+      <!-- MODE A: MARIAN BANTJES-INSPIRED CALLIGRAPHIC INFLUENCE DIAGRAM -->
+      <div class="diagram-scroll" id="diagramView">
+        <div class="diagram-canvas">
+          <!-- Ornate Calligraphic Ribbons, Spirals & Blush Filigree SVG Layer -->
+          <svg class="diagram-ornament-svg" viewBox="0 0 720 1320" preserveAspectRatio="none" fill="none" aria-hidden="true">
+            <!-- Top-Left Sweeping 5-Line Calligraphic Ribbon Staff curving into the central trunk -->
+            <g stroke="#0f0e0e" stroke-linecap="round">
+              <path d="M 30 168 C 12 48, 128 8, 240 24 C 318 35, 344 72, 344 134" stroke-width="2.2"/>
+              <path d="M 42 178 C 28 62, 138 22, 248 36 C 322 46, 352 78, 352 134" stroke-width="1.6"/>
+              <path d="M 55 188 C 46 76, 148 36, 256 48 C 326 56, 360 84, 360 134" stroke-width="1.2"/>
+              <path d="M 68 196 C 64 90, 158 50, 264 60 C 330 66, 368 90, 368 134" stroke-width="0.9"/>
+              <path d="M 80 202 C 80 104, 168 64, 272 72 C 334 77, 376 96, 376 134" stroke-width="0.7"/>
+            </g>
+            <!-- Delicate Blush-Pink Flowing Tendrils wrapping left & right -->
+            <path d="M 420 42 C 510 -10, 680 35, 650 138 C 618 240, 710 420, 650 670 C 598 880, 685 1120, 480 1245" stroke="rgba(214,31,44,0.22)" stroke-width="1.2"/>
+            <path d="M 110 310 C 18 410, 96 580, 28 740 C -18 855, 86 1050, 225 1190" stroke="rgba(214,31,44,0.20)" stroke-width="1.1"/>
+            <!-- Sweeping Lower Calligraphic Root Flourishes -->
+            <path d="M 358 1220 C 358 1295, 220 1305, 118 1252 C 62 1222, 24 1272, 60 1304" stroke="#0f0e0e" stroke-width="1.4" stroke-opacity="0.4"/>
+            <path d="M 374 1220 C 392 1288, 520 1305, 622 1250 C 668 1224, 694 1270, 655 1298" stroke="#0f0e0e" stroke-width="1.6" stroke-opacity="0.45"/>
+          </svg>
+
+          <!-- CROWN: Scalloped Rosette | Black Spine Cap & Red Heart | Themes Ribbon -->
+          <div class="diagram-crown">
+            <div class="crown-rosette-box">
+              <button type="button" class="crown-rosette-btn" id="diagramRosetteBtn" title="Click the Rosette for a Random Dirtwire Release">
+                <svg width="96" height="96" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+                  <g fill="#0f0e0e">
+                    <path d="M50 3 L54 17 L64 6 L63 20 L76 12 L71 25 L86 22 L76 32 L92 34 L79 41 L95 47 L81 50 L94 60 L80 59 L89 72 L75 67 L81 82 L68 73 L70 89 L60 77 L58 94 L50 80 L43 95 L41 79 L30 90 L33 75 L19 82 L26 69 L11 72 L21 61 L6 60 L19 52 L5 46 L19 43 L8 33 L23 34 L15 21 L29 26 L25 11 L37 20 L37 5 L46 17 Z"/>
+                  </g>
+                  <circle cx="50" cy="50" r="27" fill="#ffffff" stroke="#0f0e0e" stroke-width="1.2"/>
+                  <circle cx="50" cy="50" r="23" fill="none" stroke="rgba(15,14,14,0.3)" stroke-width="0.8" stroke-dasharray="2 2"/>
+                </svg>
+                <span class="crown-rosette-label">RANDOM<br/>SPIN</span>
+              </button>
+            </div>
+
+            <div class="spine-cap">
+              <div class="spine-cap-kicker">ALBUMS · 12</div>
+              <button type="button" class="heart-seal-btn" id="heartResetBtn" title="Show All 73 Releases">
+                <svg width="56" height="50" viewBox="0 0 64 58" fill="none" aria-hidden="true">
+                  <path d="M32 13 C25 2 8 4 8 19 C8 33 24 44 32 54 C40 44 56 33 56 19 C56 4 39 2 32 13 Z" fill="#d61f2c"/>
+                </svg>
+                <span class="heart-seal-text">LOVE</span>
+              </button>
+            </div>
+
+            <div class="crown-themes">
+              <span class="ribbon-bar">THEMES · ELECTRO-TWANG</span>
+              <span class="ribbon-bar crimson-tip">SWAMPTRONICA &amp; WORLD</span>
+              <p class="themes-sub">banjo, kamale n’goni, jaw harp, didgeridoo, violin, analog bass &amp; desert dust</p>
+            </div>
+          </div>
+
+          <!-- BODY: Left Botanical Canopy | Center 12-Album Black Inlaid Spine | Right Forms & Era Waves -->
+          <div class="diagram-body">
+            <!-- LEFT COLUMN: Singles, Remixes & Collaborations with Crimson Teardrop Buds -->
+            <div class="branch-col left">
+              <div class="branch-group">
+                <div class="branch-header">
+                  <span class="branch-tag" id="leftSinglesTag">SINGLES &amp; EPs</span>
+                </div>
+                <div class="teardrop-list" id="leftBranchTop"></div>
+              </div>
+
+              <!-- Concentric Spiral Whorl (direct nod to reference diagram!) -->
+              <div class="spiral-divider" aria-hidden="true">
+                <svg width="68" height="68" viewBox="0 0 76 76" fill="none" stroke="currentColor" stroke-width="1.3">
+                  <path d="M38 38 m0 -4 a4 4 0 1 1 -4 4 a8 8 0 1 1 8 8 a13 13 0 1 1 -13 -13 a18 18 0 1 1 18 18 a24 24 0 1 1 -24 -24 a30 30 0 0 1 30 30"/>
+                </svg>
+              </div>
+
+              <div class="branch-group">
+                <div class="branch-header">
+                  <span class="branch-tag">REMIXES &amp; COLLABS</span>
+                </div>
+                <div class="teardrop-list" id="leftBranchBottom"></div>
+              </div>
+            </div>
+
+            <!-- CENTER VERTICAL BLACK SPINE: ALL 12 STUDIO ALBUMS INLAID AS SQUARE PLATES -->
+            <div class="album-spine" id="albumSpine" aria-label="12 Full-Length Studio Albums">
+              <span class="spine-side-label left">TWELVE FULL-LENGTH STUDIO ALBUMS · 2012–2026</span>
+              <span class="spine-side-label right">EVAN FRASER · MARK REVELEY · DAVID SATORI</span>
+            </div>
+
+            <!-- RIGHT COLUMN: Materials/Forms Teardrops + Undulating Era Wave Organ + Extended Singles -->
+            <div class="branch-col right">
+              <div class="branch-group">
+                <div class="branch-header">
+                  <span class="branch-tag">MATERIALS &amp; FORMS</span>
+                </div>
+                <div class="teardrop-list" id="rightFormList"></div>
+              </div>
+
+              <!-- Concentric Calligraphic Flourish -->
+              <div class="spiral-divider" aria-hidden="true">
+                <svg width="74" height="54" viewBox="0 0 90 60" fill="none" stroke="currentColor" stroke-width="1.2">
+                  <path d="M6 30 C24 6, 62 6, 70 28 C76 44, 54 54, 44 42 C37 33, 47 22, 55 28 C60 32, 56 40, 50 37"/>
+                  <path d="M10 34 C28 54, 68 54, 84 30" stroke="rgba(214,31,44,0.38)" stroke-width="1"/>
+                </svg>
+              </div>
+
+              <!-- UNDULATING ERA WAVE RIBBONS (Inspired by "FORMS & MOVEMENTS" wavy ribbons!) -->
+              <div class="wave-organ" aria-label="Filter releases by year">
+                <div class="wave-organ-head">
+                  <span>ERAS &amp; YEARS</span>
+                  <span>2012–2026</span>
+                </div>
+                <div class="wave-grid" id="yearWaves"></div>
+              </div>
+
+              <div class="branch-group" style="margin-top:8px;">
+                <div class="branch-header">
+                  <span class="branch-tag">MORE SINGLES &amp; LIVE</span>
+                </div>
+                <div class="teardrop-list" id="rightBranchBottom"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODE B: COMPLETE 73-RELEASE CATALOGUE LEDGER -->
+      <div class="list hidden" id="list" role="listbox" aria-label="All 73 Dirtwire releases"></div>
+    </aside>
+
+    <!-- RIGHT LISTENING DESK -->
+    <main class="detail" id="detail" aria-label="Selected Dirtwire release"></main>
+  </div>
+
+  <!-- FULLSCREEN 73-COVER WALL -->
+  <section class="wall-view hidden" id="wallView" aria-label="Dirtwire Cover Wall">
+    <div class="wall-header">
+      <div>
+        <h2 class="wall-title">Dirtwire · Complete Artwork Gallery</h2>
+        <div class="mono" style="font-size:11px;color:var(--ink-dim);">73 releases (2012–2026) · Click any cover to open and listen</div>
+      </div>
+      <button type="button" class="btn primary" id="closeWallBtn">Close Wall (Esc)</button>
+    </div>
+    <div class="wall-grid" id="wallGrid"></div>
+  </section>
+
+  <!-- HIGH-RES COVER LIGHTBOX -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged album artwork">
+    <div class="lightbox-inner">
+      <img id="lightboxImg" src="" alt="" referrerpolicy="no-referrer" />
+      <div class="lightbox-foot">
+        <span id="lightboxCaption"></span>
+        <button type="button" class="btn sm primary" id="closeLightboxBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+  (function () {
+    "use strict";
+
+    const RELEASES = [{"idx":1,"id":4107413746,"bcType":"album","title":"Zodiac","artist":"Dirtwire","artId":"2174170225","year":2026,"form":"Album","isCollab":false,"isRemix":false,"url":"https://music.dirtwire.net/album/zodiac-2","about":"","credits":"","tags":["Americana","World","bluegrass","blues","electro-acoustic","swamptronica","Oakland"],"tracks":[["Capricorn",283],["Aquarius",247],["Pisces",287],["Aries",198],["Taurus",295],["Gemini",182],["Cancer",240],["Leo",217],["Virgo",242],["Libra",144],["Scorpio",262],["Sagittarius",219],["Ophiuchus",488]],"totalSec":3304},{"idx":2,"id":586097364,"bcType":"track","title":"Midnight Sihr","artist":"Dirtwire, Flamingosis","artId":"3800167899","year":2026,"form":"Single","isCollab":false,"isRemix":false,"url":"https://music.dirtwire.net/track/midnight-sihr","about":"","credits":"","tags":["Americana","World","bluegrass","blues","electro-acoustic","swamptronica","Oakland"],"tracks":[["Midnight Sihr",264]],"totalSec":264},{"idx":3,"id":2624691756,"bcType":"track","title":"The Howl (Cualli Remix)","artist":"Dirtwire x Cualli","artId":"58792119","year":2026,"form":"Remix","isCollab":false,"isRemix":true,"url":"https://music.dirtwire.net/track/the-howl-cualli-remix","about":"","credits":"","tags":["Americana","World","bluegrass","blues","electro-acoustic","swamptronica","Oakland"],"tracks":[["The Howl (Cualli Remix)",237]],"totalSec":237},{"idx":4,"id":2375421727,"bcType":"track","title":"No Farewell (Remix)","artist":"Dirtwire x KR3TURE","artId":"2295687875","year":2026,"form":"Remix","isCollab":false,"isRemix":true,"url":"https://music.dirtwire.net/track/no-farewell-remix","about":"","credits":"","tags":["Americana","World","bluegrass","blues","electro-acoustic","swamptronica","Oakland"],"tracks":[["No Farewell (Remix)",219]],"totalSec":219},{"idx":5,"id":2873332933,"bcType":"track","title":"Mesmerized (Monolink) [Dirtwire Remix]","artist":"Monolink, Dirtwire","artId":"3166714364","year":2026,"form":"Remix","isCollab":false,"isRemix":true,"url":"https://music.dirtwire.net/track/mesmerized-monolink-dirtwire-remix","about":"","credits":"","tags":["Americana","World","bluegrass","blues","electro-acoustic","swamptronica","Oakland"],"tracks":[["Mesmerized (Monolink) [Dirtwire Remix]",344]],"totalSec":344},{"idx":6,"id":3565765915,"bcType":"track","title":"Sailing the Solar Flares (Remix)","artist":"Dirtwire, Liquid Bloom, Bloomurian","artId":"3820425936","year":2026,"form":"Remix","isCollab":false,"isRemix":true,"url":"https://music.dirtwire.net/track/sailing-the-solar-flares-remix","about":"","credits":"","tags":["Americana","World","bluegrass","blues","electro-acoustic","swamptronica","Oakland"],"tracks":[["Sailing the Solar Flares (Remix)",267]],"totalSec":267},{"idx":7,"id":3509503676,"bcType":"track","title":"Aries (Live)","artist":"Dirtwire","artId":"2916028354","year":2026,"form":"Live","isCollab":false,"isRemix":false,"url":"https://music.dirtwire.net/track/aries-live","about":"","credits":"","tags":["Americana","World","bluegrass","blues","electro-acoustic","swamptronica","Oakland"],"tracks":[["Aries (Live)",215]],"totalSec":215},{"idx":8,"id":2987161947,"bcType":"track","title":"Ashes","artist":"Dirtwire, Moontricks","artId":"3752669364","year":2026,"form":"Single","isCollab":false,"isRemix":false,"url":"https://music.dirtwire.net/track/ashes","about":"","credits":"","tags":["Americana","World","bluegrass","blues","electro-acoustic","swamptronica","Oakland"],"tracks":[["Ashes",238]],"totalSec":238},{"idx":9,"id":2281162970,"bcType":"album","title":"Universal Language","artist":"Dirtwire","artId":"3338393998","year":2026,"form":"Album","isCollab":false,"isRemix":false,"url":"https://music.dirtwire.net/album/universal-language","about":"","credits":"","tags":["Americana","World","bluegrass","blues","electro-acoustic","swamptronica","Oakland"],"tracks":[["Ashes",238],["Ankaa",230],["United",263],["No Farewell",234],["Be Open",183],["Bronco",220],["Take Me Mama",212],["Dancing On My Own",166],["Neon Sundown",177],["The Maelstrom",366],["Take Me Mama (Noetika Remix)",215],["Be Open (The Polish Ambassador Remix)",210]],"totalSec":2714},{"idx":10,"id":2065284669,"bcType":"track","title":"No Farewell","artist":"Dirtwire, KR3TURE, Morillo","artId":"3533166793","year":2026,"form":"Single","isCollab":false,"isRemix":false,"url":"https://music.dirtwire.net/track/no-farewell","about":"","credits":"","tags":["Americana","World","bluegrass","blues","electro-acoustic","swamptronica","Oakland"],"tracks":[["No Farewell",234]],"totalSec":234},{"idx":11,"id":3156355315,"bcType":"track","title":"Be Open - The Polish Ambassador Remix","artist":"Danny Musengo, The Human Experience, & Dirtwire","artId":"705828271","year":2026,"form":"Remix","isCollab":false,"isRemix":true,"url":"https://music.dirtwire.net/track/be-open-the-polish-ambassador-remix","about":"","credits":"","tags":["Americana","World","bluegrass","blues","electro-acoustic","swamptronica","Oakland"],"tracks":[["Be Open - The Polish Ambassador Remix",210]],"totalSec":210},{"idx":12,"id":2809273689,"bcType":"track","title":"United","artist":"Dirtwire & Vieux Farka Touré","artId":"3821097872","year":2026,"form":"Single","isCollab":false,"isRemix":false,"url":"https://music.dirtwire.net/track/united","about":"SunRise Studios Collective","credits":"","tags":["Americana","World","bluegrass","blues","electro-acoustic","swamptronica","Oakland"],"tracks":[["United",263]],"totalSec":263},{"idx":13,"id":2117690275,"bcType":"track","title":"Ankaa","artist":"CloZee, Dirtwire","artId":"1440801449","year":2025,"form":"Single","isCollab":false,"isRemix":false,"url":"https://music.dirtwire.net/track/ankaa","about":"","credits":"","tags":["Americana","World","bluegrass","blues","electro-acoustic","swamptronica","Oakland"],"tracks":[["Ankaa",230]],"totalSec":230},{"idx":14,"id":3522250467,"bcType":"track","title":"Be Open","artist":"Dirtwire, Danny Musengo, The Human Experience, Kinney","artId":"1436962285","year":2025,"form":"Single","isCollab":false,"isRemix":false,"url":"https://music.dirtwire.net/track/be-open","about":"","credits":"","tags":["Americana","World","bluegrass","blues","electro-acoustic","swamptronica","Oakland"],"tracks":[["Be Open",183]],"totalSec":183},{"idx":15,"id":3771973714,"bcType":"track","title":"Neon Sundown","artist":"Dirtwire, The Floozies","artId":"66616534","year":2025,"form":"Single","isCollab":false,"isRemix":false,"url":"https://music.dirtwire.net/track/neon-sundown","about":"","credits":"","tags":["Americana","World","bluegrass","blues","electro-acoustic","swamptronica","Oakland"],"tracks":[["Neon Sundown",177]],"totalSec":177},{"idx":16,"id":3358224956,"bcType":"track","title":"Dancing On My Own","artist":"Dirtwire, A Hundred Drums","artId":"1866566875","year":2025,"form":"Single","isCollab":false,"isRemix":false,"url":"https://music.dirtwire.net/track/dancing-on-my-own","about":"","credits":"","tags":["Americana","World","bass","bluegrass","blues","electro-acoustic","swamptronica","Oakland"],"tracks":[["Dancing On My Own",166]],"totalSec":166},{"idx":17,"id":426209963,"bcType":"track","title":"Take Me Mama (Noetika Remix)","artist":"Dirtwire, Noetika, LVDY, Hattie Craven","artId":"1505025088","year":2025,"form":"Remix","isCollab":false,"isRemix":true,"url":"https://music.dirtwire.net/track/take-me-mama-noetika-remix","about":"","credits":"","tags":["Americana","World","bluegrass","blues","electro-acoustic","swamptronica","Oakland"],"tracks":[["Take Me Mama (Noetika Remix)",215]],"totalSec":215},{"idx":18,"id":1075941465,"bcType":"track","title":"Take Me Mama","artist":"Dirtwire, LVDY, Hattie Craven","artId":"4223808332","year":2025,"form":"Single","isCollab":false,"isRemix":false,"url":"https://music.dirtwire.net/track/take-me-mama","about":"","credits":"Mastering & Additional Mixing - eO (Eric Oberthaler)","tags":["Americana","World","bluegrass","blues","electro-acoustic","swamptronica","Oakland"],"tracks":[["Take Me Mama",212]],"totalSec":212},{"idx":19,"id":3895449364,"bcType":"album","title":"Ondar","artist":"Dirtwire, Ondar","artId":"983286539","year":2025,"form":"EP","isCollab":false,"isRemix":false,"url":"https://music.dirtwire.net/album/ondar","about":"Over a decade ago, we had the amazing opportunity to collaborate with the renowned Tuvan throat singer Kongar-ol Ondar. \r\n\r\nAs a celebration of this collaboration we are re-releasing this EP digitally on all platforms!  It features a remix from Dimond Saints as well.\r\n\r\nOndar, a throat singing legend with a joyful personality and colorful style, was an incredible performer and ambassador of Tuvan culture who played with Bela Fleck and the Flecktones, was featured on the Chevy Chase show, and on the David Letterman show.\r\n\r\nWe recorded with him after a concert we played together in the San Francisco Bay and created the Ondar EP from those recordings combined with our own instruments and production.\r\n\r\nOndar’s voice is rich in overtones and multi-phonics as he sings of the beauty of his homeland of Tuva.\r\n\r\nWe also highly recommend checking out the “Genghis Blues” film if you haven’t seen it yet.\r\n\r\nThe film follows the story of Paul Pena, a blind American blues musician who travels to Tuva, a small republic in southern Siberia, to participate in a throat singing competition.\r\n\r\nKongar-ol Ondar is one of the main characters in the film, and his music and culture are prominently featured. Ondar's unique throat singing style and charismatic personality make him a compelling figure in the documentary.","credits":"","tags":["Americana","World","bluegrass","blues","electro-acoustic","swamptronica","Oakland"],"tracks":[["Taiga",246],["Ibex",279],["The 9 Heavens",460],["Taiga (Dimond Saints Remix)",272]],"totalSec":1257},{"idx":20,"id":3014533500,"bcType":"album","title":"Pyrochrome","artist":"Dirtwire","artId":"4112964952","year":2024,"form":"Album","isCollab":false,"isRemix":false,"url":"https://music.dirtwire.net/album/pyrochrome","about":"","credits":"","tags":["Americana","World","bluegrass","blues","electro-acoustic","swamptronica","Oakland"],"tracks":[["Cantaloupe",171],["The Howl",178],["Heavy in this World",178],["Obokano",190],["Snoozlebug",200],["Strange Creek",170],["Hey There Papa",206],["Hirajoshi",199],["Above the Clouds",184]],"totalSec":1676},{"idx":21,"id":4160397188,"bcType":"track","title":"Obokano","artist":"Dirtwire","artId":"2164619820","year":2024,"form":"Single","isCollab":false,"isRemix":false,"url":"https://music.dirtwire.net/track/obokano","about":"","credits":"","tags":["Americana","World","bluegrass","blues","electro-acoustic","swamptronica","Oakland"],"tracks":[["Obokano",190]],"totalSec":190},{"idx":22,"id":2944638814,"bcType":"track","title":"The Howl","artist":"Dirtwire","artId":"352948870","year":2024,"form":"Single","isCollab":false,"isRemix":false,"url":"https://music.dirtwire.net/track/the-howl","about":"","credits":"","tags":["Americana","World","bluegrass","blues","electro-acoustic","swamptronica","Oakland"],"tracks":[],"totalSec":0},{"idx":23,"id":2770057732,"bcType":"track","title":"Hirajoshi","artist":"Dirtwire","artId":"530130757","year":2024,"form":"Single","isCollab":false,"isRemix":false,"url":"https://music.dirtwire.net/track/hirajoshi","about":"","credits":"","tags":["Americana","Psychedelic Rock","Surf Rock","World","World Psychedelic","bluegrass","blues","electro-acoustic"],"tracks":[["Hirajoshi",198]],"totalSec":198},{"idx":24,"id":2504200912,"bcType":"track","title":"Heavy in this World","artist":"Dirtwire","artId":"3273852960","year":2024,"form":"Single","isCollab":false,"isRemix":false,"url":"https://music.dirtwire.net/track/heavy-in-this-world","about":"","credits":"","tags":["Americana","World","bluegrass","blues","electro-acoustic","swamptronica","Oakland"],"tracks":[["Heavy in this World",177]],"totalSec":177},{"idx":25,"id":1852725934,"bcType":"track","title":"Parallax","artist":"Dirtwire, Savej","artId":"1771999626","year":2024,"form":"Single","isCollab":false,"isRemix":false,"url":"https://music.dirtwire.net/track/parallax","about":"","credits":"","tags":["Americana","World","bluegrass","blues","electro-acoustic","swamptronica","Oakland"],"tracks":[["Parallax",290]],"totalSec":290},{"idx":26,"id":1760757175,"bcType":"track","title":"Above the Clouds","artist":"Dirtwire","artId":"3336804761","year":2024,"form":"Single","isCollab":false,"isRemix":false,"url":"https://music.dirtwire.net/track/above-the-clouds","about":"","credits":"","tags":["Americana","World","bluegrass","blues","electro-acoustic","swamptronica","Oakland"],"tracks":[["Above the Clouds",190]],"totalSec":190},{"idx":27,"id":1739027084,"bcType":"track","title":"Cantaloupe","artist":"Dirtwire","artId":"243137492","year":2024,"form":"Single","isCollab":false,"isRemix":false,"url":"https://music.dirtwire.net/track/cantaloupe","about":"","credits":"","tags":["Americana","World","bluegrass","blues","electro-acoustic","swamptronica","Oakland"],"tracks":[["Cantaloupe",170]],"totalSec":170},{"idx":28,"id":2952658809,"bcType":"album","title":"Ambient Journeys, Vol. 1 (La Selva)","artist":"Dirtwire","artId":"3827686182","year":2024,"form":"Album","isCollab":false,"isRemix":false,"url":"https://music.dirtwire.net/album/ambient-journeys-vol-1-la-selva","about":"","credits":"","tags":["Americana","World","ambient","bluegrass","blues","electro-acoustic","swamptronica","Oakland"],"tracks":[["Emerging from the Dust",474],["Hold a Mirror",350],["Learning to Accept",364],["Loyal and Wild",209],["Pieces of the Puzzle",125],["Spiral Passing",305],["Depth",259],["Mountain Alter",199],["Exists",453],["Better Left Unsaid",163],["Something More",417],["Ambient Journeys, Vol. 1 La Selva - Continuous",3318]],"totalSec":6636},{"idx":29,"id":3697553123,"bcType":"album","title":"The Four Directions","artist":"Dirtwire","artId":"2617357275","year":2023,"form":"EP","isCollab":false,"isRemix":false,"url":"https://music.dirtwire.net/album/the-four-directions","about":"","credits":"","tags":["Americana","World","bluegrass","blues","electro-acoustic","swamptronica","Oakland"],"tracks":[["You Got To Move",210],["Karabai",274],["Wanderer",225],["Behind the Tree",204]],"totalSec":913},{"idx":30,"id":2832911688,"bcType":"track","title":"Behind the Tree","artist":"Dirtwire","artId":"4258589911","year":2023,"form":"Single","isCollab":false,"isRemix":false,"url":"https://music.dirtwire.net/track/behind-the-tree-2","about":"","credits":"","tags":["Americana","World","bluegrass","blues","electro-acoustic","swamptronica","Oakland"],"tracks":[["Behind the Tree",204]],"totalSec":204},{"idx":31,"id":3584602270,"bcType":"track","title":"Wanderer","artist":"Dirtwire","artId":"3007931970","year":2023,"form":"Single","isCollab":false,"isRemix":false,"url":"https://music.dirtwire.net/track/wanderer","about":"","credits":"","tags":["Americana","World","bluegrass","blues","electro-acoustic","swamptronica","Oakland"],"tracks":[["Wanderer",225]],"totalSec":225},{"idx":32,"id":3325281269,"bcType":"track","title":"You Got To Move","artist":"Dirtwire","artId":"3755308105","year":2023,"form":"Single","isCollab":false,"isRemix":false,"url":"https://music.dirtwire.net/track/you-got-to-move","about":"","credits":"","tags":["Americana","World","bluegrass","blues","electro-acoustic","swamptronica","Oakland"],"tracks":[["You Got To Move",210]],"totalSec":210},{"idx":33,"id":3606062443,"bcType":"track","title":"Karabai (feat Robert Yuldashev)","artist":"Dirtwire, Robert Yuldashev","artId":"2480612942","year":2023,"form":"Single","isCollab":true,"isRemix":false,"url":"https://music.dirtwire.net/track/karabai-feat-robert-yuldashev","about":"","credits":"","tags":["Americana","World","bluegrass","blues","electro-acoustic","swamptronica","Oakland"],"tracks":[["Karabai (feat Robert Yuldashev)",274]],"totalSec":274},{"idx":34,"id":1145319001,"bcType":"track","title":"A Horse with No Name (Morillo Dub)","artist":"Dirtwire, Morillo, Evan Hatfield","artId":"3566096028","year":2023,"form":"Remix","isCollab":true,"isRemix":true,"url":"https://music.dirtwire.net/track/a-horse-with-no-name-morillo-dub","about":"","credits":"","tags":["Americana","World","bluegrass","blues","electro-acoustic","swamptronica","Oakland"],"tracks":[["A Horse with No Name (Morillo Dub)",254]],"totalSec":254},{"idx":35,"id":3196232709,"bcType":"track","title":"A Horse with No Name (feat. Blake Colie)","artist":"Dirtwire, Blake Colie","artId":"816593937","year":2023,"form":"Single","isCollab":true,"isRemix":false,"url":"https://music.dirtwire.net/track/a-horse-with-no-name-feat-blake-colie","about":"","credits":"","tags":["Americana","World","bluegrass","blues","electro-acoustic","swamptronica","Oakland"],"tracks":[["A Horse with No Name (feat. Blake Colie)",276]],"totalSec":276},{"idx":36,"id":2807762140,"bcType":"track","title":"Break the Surface ft. Emma Lucia (Captain Planet Remix)","artist":"Dirtwire, Emma Lucia, Captain Planet","artId":"3059184825","year":2023,"form":"Remix","isCollab":true,"isRemix":true,"url":"https://music.dirtwire.net/track/break-the-surface-ft-emma-lucia-captain-planet-remix","about":"","credits":"","tags":["Americana","World","bluegrass","blues","electro-acoustic","swamptronica","Oakland"],"tracks":[["Break the Surface ft. Emma Lucia (Captain Planet Remix)",237]],"totalSec":237},{"idx":37,"id":2121401937,"bcType":"album","title":"Ghostcatcher","artist":"Dirtwire","artId":"2520426708","year":2022,"form":"EP","isCollab":false,"isRemix":false,"url":"https://music.dirtwire.net/album/ghostcatcher","about":"The 'Ghostcatcher' EP is named after the instrument, the Siberian Ghostcatcher. It is a mouthbow played by Shamans of the North to communicate with ghosts and insects, featured here on the track “Polaris”. The EP explores sublime energy spoken and unspoken, from the tranced out western desert bass grooves of “Joshua Tree”, to the indie roots folk story of a rambling woman in “Earth to Make Rain”, to the multi-hued kaleidoscopic world groove journey of “Polaris”, to the psychedelic African Ngoni supported cover of Black Sabbath’s “Planet Caravan”, featuring Emma Lucia on vocals","credits":"","tags":["Americana","World","bluegrass","blues","electro-acoustic","swamptronica","Oakland"],"tracks":[["Joshua Tree",238],["Earth to Make Rain",240],["Polaris",268],["Planet Caravan",221]],"totalSec":967},{"idx":38,"id":1978578363,"bcType":"track","title":"Polaris","artist":"Dirtwire","artId":"404987611","year":2022,"form":"Single","isCollab":false,"isRemix":false,"url":"https://music.dirtwire.net/track/polaris","about":"Polaris has a positive vibration that conjures a crystalline snow covered forest floor under a starry sky. A mouth bow from Siberia drives the rhythm with the West African harp, the kamale ngoni, as the overtone flute and violin sing the melodies.","credits":"","tags":["Americana","World","bluegrass","blues","electro-acoustic","swamptronica","Oakland"],"tracks":[["Polaris",268]],"totalSec":268},{"idx":39,"id":350912173,"bcType":"track","title":"Joshua Tree","artist":"Dirtwire","artId":"1942390126","year":2022,"form":"Single","isCollab":false,"isRemix":false,"url":"https://music.dirtwire.net/track/joshua-tree","about":"A lighthearted and a little bit lonesome walk into the desert dust.\nNamed after one of our favorite places in Southern California, ‘Joshua Tree’ conjures up images of solitude and spaciousness with an infectious strumming backbeat groove carrying a melodic dialogue between the fiddle, melodica, and harmonica.","credits":"","tags":["Americana","World","bluegrass","blues","electro-acoustic","swamptronica","Oakland"],"tracks":[["Joshua Tree",238]],"totalSec":238},{"idx":40,"id":2657548806,"bcType":"track","title":"Intertribal (Dirtwire & Black Lodge Singers)","artist":"Dirtwire","artId":"3536422628","year":2022,"form":"Single","isCollab":true,"isRemix":false,"url":"https://music.dirtwire.net/track/intertribal-dirtwire-black-lodge-singers","about":"To support the Black Lodge Singers directly: https://www.paypal.me/blacklodge2022\n\nOur new collaboration 'Intertribal' with the Black Lodge Singers of the Blackfoot Nation from Yakima Washington and Larry Yazzie of the Meskwaki Nation in Iowa. \n\nAll proceeds from this track will be going to The Black Lodge Singers and their families. Thank you Larry for finding us and reaching out to make this happen. Thank you to the Black Lodge Singers for trusting us with your song and tradition!","credits":"","tags":["Americana","World","bluegrass","blues","electro-acoustic","swamptronica","Oakland"],"tracks":[["Intertribal (Dirtwire & Black Lodge Singers)",204]],"totalSec":204},{"idx":41,"id":1359024108,"bcType":"album","title":"Embers","artist":"Dirtwire","artId":"1646911016","year":2022,"form":"Album","isCollab":false,"isRemix":false,"url":"https://music.dirtwire.net/album/embers","about":"Embers\r\n\r\nEvan Fraser- vocals, kamale ngoni, kalimba, synth, percussion, overtone flute, harmonica, lap steel guitar, pan flute, hapi drum, resonator slide guitar, pocket sax, melodica, marimbula, banjo, clavinet\r\n\r\nDavid Satori- bowed banjo, banjo, guitar, fiddle, percussion, double flute, talking drum\r\n\r\nProduced by Dirtwire \r\n\r\n‘El Sultán’ produced by Chancha Via Circuito and Dirtwire \r\n\r\n‘Deeper Well’ written by Emmylou Harris, Daniel Lanois, David Charles Olney\r\n\r\nAll Rights Reserved \r\nCopyright 2022","credits":"","tags":["Americana","World","bluegrass","blues","electro-acoustic","swamptronica","Oakland"],"tracks":[["Mustang",246],["Vega",197],["Papalote",235],["Izar",295],["El Sultán",284],["Deeper Well",284],["Green Eyes",246],["Liminal",190],["Asterion",251],["Dawn of Nashira",124],["Raindrops",157],["Earthcry",192]],"totalSec":2701},{"idx":42,"id":3290036394,"bcType":"track","title":"El Sultán","artist":"Chancha Via Circuito • Dirtwire","artId":"2942546287","year":2021,"form":"Single","isCollab":false,"isRemix":false,"url":"https://music.dirtwire.net/track/el-sult-n","about":"","credits":"","tags":["Americana","Bluegrass","Latin","World","bluegrass","blues","electro-acoustic","swamptronica"],"tracks":[["El Sultán",283]],"totalSec":283},{"idx":43,"id":2385435768,"bcType":"track","title":"Deeper Well","artist":"Dirtwire","artId":"1662031409","year":2021,"form":"Single","isCollab":false,"isRemix":false,"url":"https://music.dirtwire.net/track/deeper-well","about":"","credits":"","tags":["Americana","World","bluegrass","blues","electro-acoustic","swamptronica","Oakland"],"tracks":[["Deeper Well",284]],"totalSec":284},{"idx":44,"id":2368255612,"bcType":"track","title":"Dirtwire x Ram Dass: Mid-America Hotel","artist":"Dirtwire","artId":"2191347304","year":2021,"form":"Single","isCollab":true,"isRemix":false,"url":"https://music.dirtwire.net/track/dirtwire-x-ram-dass-mid-america-hotel","about":"Out Now: Dirtwire x Ram Dass 'Mid-America Hotel'. Watch the full music video and stream/download here: https://fanlink.to/mid-america-hotel\n\nThe Dirtwire/Ram Dass track was built off of a jam that was initially recorded at Echo Mountain studios in Asheville, North Carolina. We felt we had a match when we tried combining it with Ram Dass' description of a  powerful psychedelic experience he had in the Mid-America motel in Salina, Kansas. Something about the cyclical mystery of the harmonic progression and the sound of a vintage Telecaster through a vintage amp seemed to us to resonate with how Ram Dass speaks of the transcendental set within the familiar, Both felt to us like expressions of a spiritual Americana that lies just below the surface of what this country believes itself to be.\n\nAs we started to shape the music underneath Ram Dass' story, we began to add new parts to underlie and support the narrative tension. We found that musically, at the point Ram Dass' of surrender and ego death, the underlying tension of the guitar ostinato could rupture to support his realization - and through it an entirely new world of release and realization could be built.\n\nDirtwire Links\nhttps://dirtwire.net\nhttps://www.facebook.com/dirtwiremusic \nhttps://twitter.com/dirtwire \nhttps://www.instagram.com/dirtwire\nhttps://www.youtube.com/dirtwire\nhttps://spoti.fi/2xn9IY4\n\nRam Dass\nhttps://www.ramdass.org","credits":"","tags":["Americana","World","bluegrass","blues","electro-acoustic","ram dass","swamptronica","Oakland"],"tracks":[["Dirtwire x Ram Dass: Mid-America Hotel",463]],"totalSec":463},{"idx":45,"id":3920346738,"bcType":"track","title":"Two Step (The Polish Ambassador) [Dirtwire Remix]","artist":"Dirtwire","artId":"1825210645","year":2021,"form":"Remix","isCollab":false,"isRemix":true,"url":"https://music.dirtwire.net/track/two-step-the-polish-ambassador-dirtwire-remix","about":"","credits":"","tags":["Americana","World","bluegrass","blues","electro-acoustic","swamptronica","Oakland"],"tracks":[["Two Step (The Polish Ambassador) [Dirtwire Remix]",228]],"totalSec":228},{"idx":46,"id":3021193829,"bcType":"album","title":"Hjärta EP (With Emma Lucia)","artist":"Dirtwire","artId":"1685744619","year":2021,"form":"EP","isCollab":true,"isRemix":false,"url":"https://music.dirtwire.net/album/hj-rta-ep-with-emma-lucia","about":"Our new EP ‘Hjärta’ with Emma Lucia is Out Now for Our Psyloon Subscribers!","credits":"","tags":["Americana","World","bluegrass","blues","electro-acoustic","swamptronica","Oakland"],"tracks":[["Fri",284],["Händer",183],["Känner",362],["Öppnar",367],["Stanna",172],["Lyser",309]],"totalSec":1677},{"idx":47,"id":2075339743,"bcType":"track","title":"Händer (With Emma Lucia)","artist":"Dirtwire","artId":"1873645362","year":2021,"form":"Single","isCollab":true,"isRemix":false,"url":"https://music.dirtwire.net/track/h-nder-with-emma-lucia","about":"Our second single Hander from our new collaborative EP Hjarta with Emma Lucia comes out today for all Psyloon members. \r\n\r\nThis song took shape in a dream-like vision of faraway lands, snow-covered forests, and still lakes. Taking inspiration from ancient Swedish songs of Emma's heritage, we worked together to try and create a new kind of Nordic psychedelic soundscape journey music.\r\n\r\nLyrical translation: \r\n\r\nYou hold my heart Your hands hold mine We hold our hearts Our hands hold everyone\r\n\r\nHander art/photo by @marcuswestbergphotography (insta) / Marcus Westberg Photography (fb)","credits":"","tags":["Americana","World","bluegrass","blues","electro-acoustic","swamptronica","Oakland"],"tracks":[["Händer (With Emma Lucia)",183]],"totalSec":183},{"idx":48,"id":784980180,"bcType":"album","title":"Fri (with Emma Lucia)","artist":"Dirtwire","artId":"747701093","year":2021,"form":"Single","isCollab":true,"isRemix":false,"url":"https://music.dirtwire.net/album/fri-with-emma-lucia","about":"New Single 'Fri' Out Now • New EP 'Hjärta' Out May 21\r\n🎧 https://dirtwire-emmalucia.fanlink.to/fri\r\n\r\nOur first single 'Fri' from our new collaborative EP 'Hjärta' with Emma Lucia is available on all platforms!\r\n\r\nDirtwire Web Links\r\nhttps://dirtwire.net\r\nhttps://www.facebook.com/dirtwiremusic (@dirtwire)\r\nhttps://twitter.com/dirtwire (@dirtwire)\r\nhttps://www.instagram.com/dirtwire (@dirtwire)\r\nhttps://www.youtube.com/dirtwire\r\nhttps://spoti.fi/2xn9IY4","credits":"","tags":["Americana","World","bluegrass","blues","electro-acoustic","swamptronica","Oakland"],"tracks":[["Fri Ft. Emma Lucia",284]],"totalSec":284},{"idx":49,"id":4157768663,"bcType":"album","title":"Crux","artist":"Dirtwire","artId":"532041458","year":2020,"form":"Album","isCollab":false,"isRemix":false,"url":"https://music.dirtwire.net/album/crux","about":"Out Now: New Album \"Crux\"\r\n🎧 http://dirtwire.fanlink.to/crux \r\n\r\nAs 2020 comes to close we are taking stock of life as it compares to a year ago. Nothing was as it seemed then, and likely nothing is now either. We are all deep inside a massive collective psychedelic journey. Good trip bad trip, all our paths overlap. \r\n\r\nOn our new album, out now, we explore the idea that we are at the crux of a significant leg of this journey.  Like that moment in most every trip when you are faced with a fear or anxiety and must make a decision on how to proceed, the crux presents both crisis and opportunity.\r\n\r\nCooperation, communication and dialogue are key to unity and resilience.\r\n\r\nOn the Crux album we are taking musical chances. Some of the most personal songs we’ve written mixed with raw sketched out ideas, to full blown improvised compositions. This is our way of processing the radical changes that have become routine for all of us. This album represents our subconscious hopes and fears for the time ahead. Check it out, and thanks for listening!  Sending our love to you all in these transformational times.\r\n\r\nINSTRUMENTATION & CREDITS\r\n\r\nHEY THERE (feat. Emma Maya Dorn)\r\nDavid Satori: Vocals, banjo. violin, drum kit, fiddle bass, theremin\r\nMaya Dorn: Vocals\r\nEvan Fraser: Backing vocals, harmonica, megaphone, bass synth\r\nEmma Lucia: Backing vocals\r\n\r\n\r\nSALLY MAY\r\nMark Reveley: Vocals, guitars, combs, jaw harp, harmonica, whamola bass\r\nEvan Fraser: Backing vocals\r\nEmma Lucia: Backing vocals\r\n\r\nSOLI\r\nEvan Fraser: Dobro, Harmonica, Bass ngoni, Kamale ngoni, Zabumba, Brekete, Percussion\r\nDavid Satori: Fiddle\r\n\r\nRAIN GONNA FALL\r\nEvan Fraser: Vocals, Cigar box, Lapsteel guitar, Harmonica, Bass synth, Percussion\r\nMark Reveley: Tenor Saxophone\r\n\r\nBREAK THE SURFACE (feat. Emma Lucia)\r\nMark Reveley: Vocals, kalimba, percussion\r\nEvan Fraser: Guimbri, kalimba, clock chimes\r\n\r\nCOMMON GROUND\r\nEvan Fraser: Dobro, Harmonica, Lap steel ebow guitar, Megaphone, Kalimba, Bass ngoni, Percussion\r\nDavid Satori: Banjo\r\n\r\nUNTIL ITS OVER\r\nEvan Fraser: Bass ngoni\r\nMark Reveley: 12 string guitar\r\nDavid Satori: Drums\r\n\r\nCATTLE CAR\r\nDavid Satori: Vocals, banjo, drums, theramin, fiddle bass\r\nEvan Fraser: Organ, harmonica\r\n\r\nJUPITER\r\nMark Reveley: Cigar box guitar\r\n\r\nGHOST CITY\r\nEvan Fraser: Vocals, Bass synth, Keyboard, Harmonica, Lap steel, Megaphone, Zabumba\r\nSunru Carter - Percussion\r\nDavid Satori - Drums, Melodica\r\n\r\nAXUM\r\nDavid Satori: Drums\r\nEvan Fraser: Synth\r\nMark Reveley: Whamola bass\r\n\r\nGOD SONG (feat. Emma Lucia)\r\nMark Reveley: Vocals, guitar\r\nEmma Lucia: Vocals\r\n\r\nSAIN REIGN\r\nDavid Satori: Banjo, drums, violin, Percusion\r\nMark Reveley: Whamola bass, bowed whamola\r\nEmma Lucia: Backing vocals\r\n\r\nTHE GAME OF LETTING GO\r\nDavid Satori: Vocals, Nylon string guitar\r\n\r\nCAMANO ISLAND\r\nEvan Fraser: Ngoni\r\nMark Reveley: Slide mandolin\r\n\r\nBABY WHAT TO DO\r\nMark Reveley: Vocals, banjo, percussion\r\nDavid Satori: Bells, percussion\r\nEvan Fraser: Harmonica\r\n\r\nLAST WALTZ\r\nDavid Satori: Banjo, Tommy’s toy piano\r\n\r\nFOLLOW DIRTWIRE \r\nhttps://dirtwire.net\r\nhttps://www.facebook.com/dirtwiremusic\r\nhttps://twitter.com/dirtwire\r\nhttps://www.instagram.com/dirtwire/\r\nhttps://www.youtube.com/Dirtwire\r\nhttps://spoti.fi/2xn9IY4","credits":"","tags":["Americana","World","bluegrass","blues","electro-acoustic","swamptronica","Oakland"],"tracks":[["Hey There (feat. Maya Dorn)",155],["Sally May",174],["Soli",271],["Rain Gonna Fall",230],["Break The Surface (feat. Emma Lucia)",226],["Common Ground",375],["Until It's Over",298],["Cattle Car",239],["Jupiter",127],["Ghost City",335],["Axum",316],["God Song (feat. Emma Lucia)",141],["Sain Reign",222],["The Game of Letting Go",133],["Camano Island",127],["Baby What to Do",123],["Last Waltz",126]],"totalSec":3618},{"idx":50,"id":2115849711,"bcType":"track","title":"Hey There (Feat. Maya Dorn)","artist":"Dirtwire","artId":"1750204737","year":2020,"form":"Single","isCollab":true,"isRemix":false,"url":"https://music.dirtwire.net/track/hey-there-feat-maya-dorn","about":"Out Now: New Single \"Hey There\" (feat. Maya Dorn)\r\nNew Album \"Crux\" Out December 11th\r\n\r\n🎧: https://dirtwire.fanlink.to/hey-there\r\n\r\nHey there what do you say \r\nWhat you doin now \r\nWhat you goin to do \r\nAfter its all done \r\nYou going to go back in the crowd\r\n\r\nHide that head in the sand \r\nLock all the doors \r\nStay your distance \r\nStay the course \r\nCan’t recognize you no more \r\n\r\nNew single  \"Hey There\" out now! from our upcoming album CRUX coming out Dec 11th. This year is no joke! \"Hey There\" was written during lockdown in March and things have just gotten more insane. \r\n\r\nThis is a rallying cry for all those who believe that better days lay ahead. \r\nWe hope you are finding peace in these uncertain times. \r\nStay strong and let's sing through the storm together!\r\nStay connected. Call an old friend and check in on them. \r\nSpecial guest @mayadorn on vocals \r\n\r\nFOLLOW DIRTWIRE \r\nhttps://dirtwire.net\r\nhttps://www.facebook.com/dirtwiremusic\r\nhttps://twitter.com/dirtwire\r\nhttps://www.instagram.com/dirtwire/\r\nhttps://www.youtube.com/Dirtwire\r\nhttps://spoti.fi/2xn9IY4","credits":"","tags":["Americana","World","bluegrass","blues","electro-acoustic","swamptronica","Oakland"],"tracks":[["Hey There (Feat. Maya Dorn)",156]],"totalSec":156},{"idx":51,"id":4170301805,"bcType":"track","title":"Rain Gonna Fall","artist":"Dirtwire","artId":"1540027020","year":2020,"form":"Single","isCollab":false,"isRemix":false,"url":"https://music.dirtwire.net/track/rain-gonna-fall","about":"Wildfires have burned up the west in recent years. \r\nOur World seems to be more and more out of balance.\r\nThis song is a prayer for the rain to fall, the creeks to fill up, and for the fires to be put out.\r\n\r\nNew EP \"Crux\" out on December 11th","credits":"","tags":["Americana","World","bluegrass","blues","electro-acoustic","swamptronica","Oakland"],"tracks":[["Rain Gonna Fall",230]],"totalSec":230},{"idx":52,"id":4185795916,"bcType":"track","title":"Seem To Freeze (feat. Emma Lucia) [Phortah Remix]","artist":"Dirtwire","artId":"627532021","year":2020,"form":"Remix","isCollab":true,"isRemix":true,"url":"https://music.dirtwire.net/track/seem-to-freeze-feat-emma-lucia-phortah-remix","about":"We met Phortah at a bush duf called Bohemian Beatfreaks in the outback of Australia when we were down there a couple of years ago and were inspired by his unique production styles. \nWe invited him to make a remix of Seem to Freeze feat. Emma Lucia from the Electric River ⚡️album and now we're excited to bring it to your ears!”\n\nCheck out the rest of Phortah's music here-> \nhttps://www.facebook.com/phortah/\nhttps://www.instagram.com/phortah\nhttps://soundcloud.com/phortah\nhttps://phortah.bandcamp.com","credits":"","tags":["Americana","World","bluegrass","blues","electro-acoustic","swamptronica","Oakland"],"tracks":[["Seem To Freeze (feat. Emma Lucia) [Phortah Remix]",309]],"totalSec":309},{"idx":53,"id":1513331359,"bcType":"album","title":"Atlas (EP)","artist":"Dirtwire","artId":"2693616833","year":2020,"form":"EP","isCollab":false,"isRemix":false,"url":"https://music.dirtwire.net/album/atlas-ep","about":"The third and final track from Dirtwire's latest EP Atlas.  Atlas takes us on a ride through the desert under Moroccan skies, into the Atlas mountains where the goat gut strings of the fretless guimbri instrument are plucked around the fire.  Supported by Moog synth bass and a thick backbeat, the gallop of the metal castanets (qarkeba) and ney flute carry the dancers into a whirling, ecstatic trance state where healing is found. Kick off your shoes and crank it up!\r\n\r\n#atlas #dirtwire #ecstatic #moog #guimbri #fretless #goat #gut #strings #new #release #EP #turnitup","credits":"","tags":["Americana","World","bluegrass","blues","electro-acoustic","swamptronica","Oakland"],"tracks":[["Sanza",362],["Atlas",287],["Mycelium",278]],"totalSec":927},{"idx":54,"id":3844211938,"bcType":"track","title":"Pulse","artist":"Rising Appalachia & Dirtwire","artId":"3477026357","year":2020,"form":"Single","isCollab":false,"isRemix":false,"url":"https://music.dirtwire.net/track/pulse","about":"We are super excited to collaborate with our Sisters and Brothers from Rising Appalachia on this new track \"PULSE\". We feel like this is a timely song and the lyrics Chloe and Leah came up with speak directly to the resurrection of the new spirit we feel in the environmental and social justice movements around the planet. Let's rise from the ashes of these old systems and start a new!","credits":"","tags":["Americana","World","bluegrass","blues","electro-acoustic","folk","swamptronica","Oakland"],"tracks":[["Pulse",262]],"totalSec":262},{"idx":55,"id":2111299594,"bcType":"track","title":"Alone","artist":"Dirtwire & Moontricks","artId":"2261642151","year":2020,"form":"Single","isCollab":false,"isRemix":false,"url":"https://music.dirtwire.net/track/alone","about":"Out Now: Dirtwire & Moontricks • \"Alone\"\n\nFOLLOW DIRTWIRE\nhttps://dirtwire.net\nhttps://www.facebook.com/dirtwiremusic\nhttps://twitter.com/dirtwire\nhttps://www.instagram.com/dirtwire/\nhttps://www.youtube.com/dirtwirehttps://spoti.fi/2xn9IY4\nhttps://dirtwiremusic.bandcamp.com/follow_me\nhttps://soundcloud.com/dirtwire","credits":"Dirtwire & Moontricks","tags":["Americana","World","bluegrass","blues","electro-acoustic","swamptronica","Oakland"],"tracks":[["Alone",225]],"totalSec":225},{"idx":56,"id":2586588116,"bcType":"track","title":"A OK","artist":"Dirtwire","artId":"420610075","year":2020,"form":"Single","isCollab":false,"isRemix":false,"url":"https://music.dirtwire.net/track/a-ok","about":"Out Now: Dirtwire's New Single \"A OK.\" \r\n\r\n\"In these uncertain times. It’s important to remember we are the creators of our own reality. People might have said and done weird things last night. We all might have said and done weird things last night but if we can just keep our head up and remember to smell the flowers everything is gonna be A OK. Sending love to all the Dirtfam in quarantine times. Much love.\" - dirtwire\r\n\r\nFOLLOW DIRTWIRE \r\nhttps://dirtwire.net\r\nhttps://www.facebook.com/dirtwiremusic\r\nhttps://twitter.com/dirtwire\r\nhttps://www.instagram.com/dirtwire/\r\nhttps://www.youtube.com/Dirtwire\r\nhttps://spoti.fi/2xn9IY4","credits":"","tags":["Americana","World","bluegrass","blues","electro-acoustic","swamptronica","Oakland"],"tracks":[["A OK",210]],"totalSec":210},{"idx":57,"id":3225727969,"bcType":"album","title":"Electric River","artist":"Dirtwire","artId":"1376467996","year":2019,"form":"Album","isCollab":false,"isRemix":false,"url":"https://music.dirtwire.net/album/electric-river","about":"","credits":"Talking Bird (feat. Mbilou & Aya) \r\nMbilou - vocals, mungongo (mouth bow)\r\nBes Cavendish - vocals (Aya) \r\nJayna Cavendish - vocals (Aya)\r\nDavid Satori - drums\r\nEvan Fraser- kamale ngoni \r\nMark Reveley - whamola\r\n\r\nCannonball \r\nMark Reveley - vocals, cigarbox guitar, whamola\r\nEvan Fraser - harmonica, percussion\r\nDavid Satori - fiddle\r\n\r\nThe Eagle and the Condor \r\nEvan Fraser - megaphone, harmonica, melodica, keys, accordion, slide resonator guitar, percussion \r\nDavid Satori - drums, acoustic guitar \r\nMark Reveley - ukulele\r\n\r\nSeem to Freeze  (feat. Emma Lucia)\r\nEmma Lucia - vocals, acoustic guitar \r\nMark Reveley - synths\r\nDavid Satori - drums, bowed banjo\r\n\r\nDatura \r\nMark Reveley - fujara\r\nEvan Fraser - ney, lapsteel, percussion\r\nDavid Satori - fiddle\r\n\r\nStrength in One (feat. Trevor Hall)\r\nTrevor Hall - vocals \r\nDavid Satori - guitarjo\r\nEvan Fraser - harmonica, percussion\r\nMark Reveley - whamola\r\n\r\nPsyloon \r\nDavid Satori - fiddle, drums\r\nEvan Fraser - harmonica, percussion\r\n\r\nSabina\r\nDavid Satori - fiddle\r\nMark Reveley - whamola \r\nEvan Fraser - vocoder, percussion\r\n\r\nDeep Playa \r\nEvan Fraser - berimbau, pandeiro, zabumba, lapsteel, kamale ngoni, kalimba, jaw harp, melodica, megaphone, percussion\r\nDavid Satori - guitarjo, fiddle\r\n\r\nAli\r\nEvan Fraser - kamale ngoni, lapsteel, guimbri, percussion\r\nDavid Satori - fiddle\r\n\r\nAdditional Composition:\r\nMbilou (track 1)\r\nEmma Lucia (track 4)\r\nTrevor Hall (track 6)\r\n\r\nProduced by Dirtwire \r\nReleased on Swamptronic \r\nAll Rights Reserved 2019\r\n\r\nRecorded at the Mushroom Farm, Boulder Mountain Studios and Beats Antique Studios \r\n\r\nBig thanks to our management teams, families, fans, & friends.\r\nIn memory of David’s Mom, Sally Coppersmith \r\nA very special thanks to Ron Johnson and Brandie Hardman at Boulder Mountain Guest Ranch\r\n\r\nAlbum cover art of Maria Sabina by Carey Thompson","tags":["Americana","World","bluegrass","blues","electro-acoustic","swamptronica","Oakland"],"tracks":[["Talking Bird (feat. Mbilou & Aya)",204],["Cannonball",264],["The Eagle and the Condor",294],["Seem to Freeze (feat. Emma Lucia)",211],["Datura",297],["Strength In One (feat. Trevor Hall)",240],["Psyloon",214],["Sabina",265],["Deep Playa",344],["Ali",363]],"totalSec":2696},{"idx":58,"id":2965519891,"bcType":"track","title":"Cannonball","artist":"Dirtwire","artId":"3622034741","year":2019,"form":"Single","isCollab":false,"isRemix":false,"url":"https://music.dirtwire.net/track/cannonball","about":"Cannonball is a dirty cigar box, harmonica, violin, whamola, blues, beat-stomper that tells the story of a love you just can't kick, but you're not sure you even want to. You kind of know you should, and so you try to leave them, but you can't cause its too good, and then you're just like ah screw it lets go catch a movie.","credits":"","tags":["Americana","World","bluegrass","blues","electro-acoustic","swamptronica","world","Oakland"],"tracks":[["Cannonball",264]],"totalSec":264},{"idx":59,"id":1028596904,"bcType":"track","title":"Talking Bird (feat. Mbilou & AYA)","artist":"Dirtwire","artId":"1895558712","year":2019,"form":"Single","isCollab":true,"isRemix":false,"url":"https://music.dirtwire.net/track/talking-bird-feat-mbilou-aya","about":"We are honored to have been able to collaborate with Mbilou on our new track “Talking Bird”. This is the original video (link below) of him playing Mungongo, mouth harp, that we sampled from for our track. We came across this piece just scrolling through videos and then became inspired to make a track from the entrancing music Mbilou was creating. Mbilou is Bwiti from Gabon in Central Africa. The song lyrics are about the talking bird - aka the parrot - that was sent by God to talk to the people in the village. 100% of the proceeds will be going towards the Bwiti elders in Mbilou’s village to help carry on their traditions.\n\nhttps://www.facebook.com/kakatsitsi/videos/380712726033946?sfns=mo","credits":"","tags":["Americana","World","bluegrass","blues","electro-acoustic","swamptronica","Oakland"],"tracks":[["Talking Bird (feat. Mbilou & AYA)",204]],"totalSec":204},{"idx":60,"id":3281620988,"bcType":"album","title":"The Whip (An-Ten-Nae Remix)","artist":"Dirtwire","artId":"426311763","year":2019,"form":"Remix","isCollab":false,"isRemix":true,"url":"https://music.dirtwire.net/album/the-whip-an-ten-nae-remix","about":"Antennae's remix of our tune \"The Whip\".","credits":"","tags":["Americana","Electronic","World","bass","bluegrass","blues","electro-acoustic","swamptronica"],"tracks":[["The Whip (An-Ten-Nae Remix)",213]],"totalSec":213},{"idx":61,"id":41772954,"bcType":"album","title":"Road Goes All Night","artist":"Dirtwire","artId":"426386877","year":2018,"form":"EP","isCollab":false,"isRemix":false,"url":"https://music.dirtwire.net/album/road-goes-all-night","about":"Thank you to everyone for listening & supporting our new album \"Road Goes All Night\" 🙏❤️ For us, this album is about setting foot into uncharted waters. We stand in solidarity with immigrants from around the world who are searching for a better life.","credits":"Mark Reveley - whamola bass, guitar, vocals, greek tanbur, guitar, banjo, \r\n\r\nEvan Fraser - vocals, percussion, lapsteel resonator guitar, kamale ngoni, bass ngoni, cigarbox guitar, percussion, talking drum, harmonica\r\n\r\nDavid Satori - vocals, banjo, bowed banjo, bass, drums, guitarjo, bowed guitarjo, percussion, guitar, snare drum \r\n\r\nGuests: \r\n\r\nEmma Lucia - vocals on \"Road Goes All Night\"\r\nSidecar Tommy - drums on \"When the Levee Breaks\"\r\nMamadou Diabate- balaphone, vocals on \"Spirit of Astana\"\r\nRobert Yuldashev - kurai on \"Spirit of Astana\"\r\n\r\nAll tracks written and produced by Dirtwire except \r\nAdditional writing on Spirit of Astana by Robert Yuldashev and Mamadou Diabate and When the Levee Breaks written by Kansas Joe Mcoy and Memphis Minnie \r\n\r\nAlbum cover pic by Sequoia Emmanuelle \r\nhttp://sequoiaemmanuelle.com\r\n\r\nAdditional recording at The Dome \r\nBeats Antique Records \r\nCopyright 2018","tags":["Americana","Bluegrass","Electronic","World","bluegrass","blues","electro-acoustic","electronica"],"tracks":[["Road Goes All Night",228],["Steppegrass",351],["Freedom Blaster",496],["When the Levee Breaks (ft. Sidecar Tommy)",299],["Spirit of Astana (ft. Mamadou Diabate and Robert Yuldashev)",282],["10 ta 2",257]],"totalSec":1913},{"idx":62,"id":2971280180,"bcType":"album","title":"Blaze","artist":"Dirtwire","artId":"1061878157","year":2017,"form":"Album","isCollab":false,"isRemix":false,"url":"https://music.dirtwire.net/album/blaze","about":"Dirtwire’s forthcoming album “Blaze” is a project that is true to the “spark” or “wild fire” that inspired its title, and ensures the listener will be captivated by the explosive and untamed tapestry of songs that are on this latest release.  A California based trio comprised of David Satori of Beats Antique, Evan Fraser of The Dogon Lights & Bolo, and Mark Revelry of Jed and Lucia, Dirtwire has been able to tap into the vast musical expertise and experience of its members, in a way that embodies the renegade approach to creating that defines this group of cosmic cowboys.  The sixth studio album for this group and second with Reveley, is a truly unapologetic journey of musical fusion in its boldest realization.   Although the group has often been referred to as “blues bass”, or “swamptronica”, Blaze pushes any notion of genre based boundaries even further, audibly emphasizing the curiosity the band has about what defines “their sound.”  \r\n\r\n   The first single “Stranger”, is an embodiment of that concept, with its ability to conjure up nostalgic Americana sentiments with earthy harmonica riffs by Fraser, but seamlessly melds itself into dance inspiring bass drops.  The unique quality of Dirtwire is that they have the ability to incorporate diverse and somewhat unusual choices of instrumentation, and yet still provide the listener with a sonic cohesion.   Having been friends since attending Cal Arts together, the relationship the band has equips them with an opportunity to experiment within the understanding that each individual brings an expansive musical lexicon, and that gives the group a lot of freedom to play.   This uniformed level of contribution, enables the group’s creative methodology of “spontaneous combustion”, which they relied on to record “Blaze” in Spring 2017, amidst a heavy tour schedule.\r\n\r\n   Audiences have positively received the unorthodox nature of how this band creates and performs, as Dirtwire continues to develop and hone their live shows.  With a western based aesthetic, choreographed instrumental solos, and the occasional dance moves, Dirtwire has become a sought after live act, due to the large personality of the members, and their ability to strike that balance in music between tradition and technology. The collaborative origin of this group is expressed heavily on this upcoming album, as they incorporate the talents of other artists to bring them to aspects of discovery in their sonic story telling. \r\n\r\nBlaze was released on December 1st, 2017.  Blaze is Dirtwire's 6th album.\r\nwww.dirtwire.net","credits":"Dirtwire:\r\n\r\nMark Reveley - whamola, electric resonator guitar, acoustic guitar, banjo, mandolin, cigar box slide guitar, bagpipes, vocals,  production\r\n\r\nEvan Fraser - vocals, jaw harps, harmonica, kalimba, kamale ngoni, bass kamale ngoni, lap steel resonator slide guitar, megaphone, overtone flute, talking drum, bones, pandeiro, percussion, production\r\n\r\nDavid Satori - violin, guitarjo, mbira, acoustic guitar, drum set, vocals, slide whistle, production\r\n\r\nGuests:\r\n\r\nSK Kakraba - balaphone on \"So Far Away\"\r\n\r\nThe Tailor - banjo, vocals, production on \"The Sideshow\"\r\n\r\nEmma Lucia (Jed & Lucia) -vocals on \"Still There\"\r\n\r\nSylvain Carton - electric guitar on \"So Far Away\"\r\n\r\nSean Rodman (Moontricks) - banjo, vocals on \"Want No More\"\r\nNog Osiris (Moontricks) -piano, production on \"Want No More\"\r\n\r\nArt by Brin Levinson","tags":["Americana","World","bluegrass","blues","electro-acoustic","electrotwang","experimental electronic","fonkytonk"],"tracks":[["Stranger",185],["So Far Away (feat. SK Kakraba)",258],["The Sideshow (feat. The Tailor)",163],["No More (feat. Moontricks)",228],["Romare",201],["Lord Almighty",198],["Kalimba Gaida",251],["Still There (feat. Jed & Lucia)",223],["All Jaw Harps All the Time",165],["Blockchain",280]],"totalSec":2152},{"idx":63,"id":1977243881,"bcType":"album","title":"SHOWDOWN","artist":"Dirtwire","artId":"1022719432","year":2017,"form":"Album","isCollab":false,"isRemix":false,"url":"https://music.dirtwire.net/album/showdown","about":"SHOWDOWN Album available everywhere \r\n\r\nSHOWDOWN TOUR 2017\r\n\r\n4/9 - Lucidity Festival - Santa Barbara CA \r\nwww.eventbrite.com/e/santa-barbara…ets-27471667497\r\n\r\n5/12-13 - LEAF Festival - Asheville NC\r\nwww.theleaf.org/tickets/\r\n\r\n5/19 - Color Dance Festival - Pomeroy OH\r\nticketbud.com/events/0faf61d6-dc…-bd24-1b66ef2c1655\r\n\r\n5/21 - Joshua Tree Music Festival - CA \r\nwww.joshuatreemusicfestival.com/tickets\r\n\r\n5/26 - Lightning in a Bottle Festival - CA\r\nwww.eventbrite.com/e/lightning-in-…ets-30281032383\r\n\r\n6/18 - Sonic Bloom Festival - Rye CO \r\nsonicbloomfestival.com\r\n\r\n8/4-5-6 - ARISE Music Festival - Loveland CO\r\narisefestival.com/tickets/\r\n\r\n8/17-23 - Oregon Eclipse 2017 - Crook County OR \r\nwww.tixr.com/groups/symbiosis/e…-eclipse-2017-4323","credits":"Evan Fraser - vocals, kamale ngoni, harmonica, lap steel guitar, jaw harp, megaphone, synth, percussion, kazoos, whistling, flute, accordion, mellotron, clavinet, glockenspiel, water and rain samples, theramin.\r\n\r\nDavid Satori - slide banjo, bowed banjo, fiddle, theramin, drums, percussion, melodica, lap steel, vocals\r\n\r\nMark Reveley - resonator guitar, electric banjo, acoustic guitar, whamola bass, percussion,  synth, samples, vocals, bass programming, lap steel, vocals\r\n\r\nMaria Del Pilar - vocals on Viento\r\n\r\nEmma Hellsten - vocals on Vibez\r\n\r\nProduced by Dirtwire\r\n\r\nRecorded, mixed and mastered at Shadowbox Studios\r\nBeats Antique Records","tags":["African","Americana","World","bluegrass","blues","electro-acoustic","electronica","experimental electronic"],"tracks":[["Struttin",167],["The Whip",261],["Viento (feat. Maria Del Pilar)",217],["Shishkabob",276],["GoGo",223],["Russadir",238],["Bridge of Suns",204],["Lost Highway",318],["Vibez",310],["Yes",167],["Mueve",343],["Sunshine",138]],"totalSec":2862},{"idx":64,"id":171519685,"bcType":"album","title":"RipTide","artist":"Dirtwire","artId":"82245777","year":2015,"form":"Album","isCollab":false,"isRemix":false,"url":"https://music.dirtwire.net/album/riptide","about":"Dirtwire, an electro-acoustic duo born of David Satori (Beats Antique) and Evan Fraser (The Dogon Lights), announce the release of RipTide, out now through Beats Antique Records. The 8-track album features a worldly mix of back-porch blues and electro-Americana goodness.","credits":"Evan Fraser- vocals, kamale ngoni, harmonica, lap steel slide, megaphone, kalimba, jaw harp, berimbau, bass, beatbox, guimbri, drums, percussion, production.\r\n\r\nDavid Satori- banjo, guitar, violin, saz, melodica, drumkit, bass, percussion, samples, production.\r\n\r\nRecorded & mixed at Beats Antique Studios Oakland, CA\r\n\r\nMastered by eO\r\n\r\nArt by Brin Levinson","tags":["Americana","World","bluegrass","blues","electro-acoustic","swamptronica","Oakland"],"tracks":[["RipTide",323],["Rollin'",193],["Tepotzteco",267],["Did You",244],["Polar Vortex",254],["The Last Pulsar",262],["Big Change",264],["Starlight",280],["RipTide (Freddy Todd Remix)",207]],"totalSec":2294},{"idx":65,"id":3156507163,"bcType":"album","title":"The Carrier EP","artist":"Dirtwire","artId":"4258856148","year":2014,"form":"Album","isCollab":false,"isRemix":false,"url":"https://music.dirtwire.net/album/the-carrier-ep","about":"Visit The Carrier release page at http://thecarrier.dirtwire.net.\r\n\r\nThe 7-track EP features a worldly mix of Southern downhome goodness with the single “The Well” featuring vocals by Rising Appalachia as well as a bonus remix of Yunan by Bryth. \r\n\r\nGrab The Carrier and hear it live at a show near you. Visit http://dirtwire.net/event for the full tour calendar, or join the mailing list to get alerts when we travel to a city near you.","credits":"David Satori - banjo, guitar, vocals, saz, bottles, melodica, percussion, production\r\n\r\nEvan Fraser - vocals, megaphone, harmonica, jaw harp, lap steel slide guitar, ngoni, keys, bottles, bones, spoons, leaves, calabash, percussion, production\r\n\r\nGuest Musicians:\r\nLeah Song - Vocals (1) \r\nChloe Smith - Vocals (1) \r\nTBird Luv - Flute, Vocals (3) \r\nDavid Brown - Bass (1) \r\nSeth Ford Young - Bass (7)\r\nSidecar Tommy - Drums (7)\r\n\r\nAdditional Lyrics on The Well - Rich Canut \r\n\r\nMastered by - EO \r\n\r\nArt by Brin Levinson  https://brinlevinson.com \r\n\r\nRecorded and Produced by Dirtwire 2014 at Beats Antique Studios in Oakland, CA.","tags":["Americana","Beats Antique","Blues","David Satori","Evan Fraser","Folk","Hamsa Lila","Rising Appalachia"],"tracks":[["The Well (feat. Rising Appalachia)",238],["Only One",220],["Thunderbird",242],["Yunan",192],["Damn Rooster",224],["Bottles",149],["Last Call",266],["Yunan (Byrth Remix)",199]],"totalSec":1730},{"idx":66,"id":1293212013,"bcType":"album","title":"DIRTWIRE","artist":"Dirtwire","artId":"2342638664","year":2012,"form":"Album","isCollab":false,"isRemix":false,"url":"https://music.dirtwire.net/album/dirtwire","about":"David Satori plays: violin, banjo, acoustic guitar, slide guitar, slide banjo, jimbush, kone, guimbri, samples, piano, ilimba, percussion, drums & production.\r\n\r\nEvan Fraser plays: kamale n'goni, megaphone, harmonica,   lap steel slide guitars, jaw harps, kaen, ilimba, piano, melodica, berimbau, pandeiro, mouthbow, bones, beatbox, zabumba, calabash & percussion.\r\n\r\nMike Hoffman played drums on tr. 6.\r\nVir McCoy played sintir on tr. 7.","credits":"All music written and recorded by David Satori and Evan Fraser. \r\n\r\nMastered by eO - http://soundsliketree.com/\r\n\r\nArt by Brin Levinson - http://brinlevinson.com/\r\n\r\nmore info at \r\nhttps://www.facebook.com/dirtwiremusic\r\nhttps://www.twitter.com/dirtwire","tags":["Americana","World","bluegrass","blues","electro-acoustic","swamptronica","Oakland"],"tracks":[["Amphibian Circuits",242],["Back Home",233],["Xiang Zone",330],["Sailing the Solar Flares",255],["Knock",205],["Hunter's Harp",212],["Rusted Railway",273],["Freeka 5",213],["Old Upright",153],["Bed Spring",375]],"totalSec":2491},{"idx":67,"id":1649558102,"bcType":"track","title":"Shish Kabob","artist":"Dirtwire","artId":"471558785","year":2016,"form":"Single","isCollab":false,"isRemix":false,"url":"https://music.dirtwire.net/track/shish-kabob","about":"SHISH KABOB\nThis is a good time bluesy backbeat driven tune featuring Evan Fraser’s harmonica and David Satori and Mark Reveley’s slide banjos.  “Dirty Joe” channels the spirits of the low downtrodden ramblers of this world as he raps about shotguns, empty traincars. This is low down dirty Dirtwire cookin up shishkabobs in the junkyard.","credits":"SHISH KABOB\nDavid Satori - slide banjo, vocals\nEvan Fraser -  harmonica, lap steel, vocals, percussion\nMark Reveley - electric banjo,vocals\nSunRu Carter - beatbox, percussion","tags":["Americana","World","bluegrass","blues","electro-acoustic","swamptronica","Oakland"],"tracks":[["Shish Kabob",276]],"totalSec":276},{"idx":68,"id":3388359291,"bcType":"track","title":"Viento (feat. Maria Del Pilar)","artist":"dirtwire","artId":"770492674","year":2016,"form":"Single","isCollab":true,"isRemix":false,"url":"https://music.dirtwire.net/track/viento-feat-maria-del-pilar","about":"In honor of the water protectors at Standing Rock.\n\nWe invite all to support and donate to those on the front line :\nwww.ienearth.org/\n\nVIENTO\nA downtempo introspective song sung by Maria Del Pilar (Los Abandoned) in Spanish.  Acoustic guitar and kamale ngoni propel the groove forward as the violin and vocals spaciously chant verses and melody into the air.\n\n\nVocals + Lyrics by Maria Del Pilar [ASCAP/Chilegirl Songs]\nArt by Brin Levinson www.brinlevinson.com","credits":"VIENTO\nMaria Del Pilar - vocals, lyrics\nDavid Satori - violin\nEvan Fraser - kamale ngoni, lap steel, synth bass, percussion, \nMark Reveley - guitar, percussion","tags":["Americana","World","bluegrass","blues","electro-acoustic","swamptronica","Oakland"],"tracks":[["Viento (feat. Maria Del Pilar)",217]],"totalSec":217},{"idx":69,"id":3625689233,"bcType":"track","title":"YES","artist":"Dirtwire","artId":"3233208410","year":2016,"form":"Single","isCollab":false,"isRemix":false,"url":"https://music.dirtwire.net/track/yes","about":"YES\nYes is a slow, chillaxed vibe sprinkled with raindrops in space. Vocals by the lovely Maria Del Pilar (Los Abandoned). A shimmering violin melody and dubby organ stabs float over a syrupy downtempo beat.","credits":"YES\nMaria Del Pilar - vocals\nDavid Satori - space fiddle, percussion\nMark Reveley - bass programing \nEvan - synth, jaw harp, rain samples","tags":["Americana","World","bluegrass","blues","electro-acoustic","swamptronica","Oakland"],"tracks":[["YES",167]],"totalSec":167},{"idx":70,"id":3484195222,"bcType":"track","title":"Bridge of Suns","artist":"Dirtwire","artId":"2037606114","year":2016,"form":"Single","isCollab":false,"isRemix":false,"url":"https://music.dirtwire.net/track/bridge-of-suns","about":"BRIDGE OF SUNS\nFeaturing vocals by Maria Del Pilar, the singer of the legendary Los Abandoned along with theramin, fiddle, and flutes, this track also introduces the whamola, a one string electric bass instrument heard on a lot of the Showdown tracks. We drew inspiration for this one from South American electronic music and old spaghetti western soundtracks.","credits":"BRIDGE OF SUNS\n\nMaria Del Pilar - Vocals - https://www.facebook.com/mariadelpilarmusic\nDavid Satori - violin, theremin, drums \nMark Reveley - whamola bass, slide banjo, samples\nEvan Fraser - accordion, flutes, vocals, percussion \n\nArt by Brin Levinson - www.brinlevinson.com/","tags":["Americana","World","bluegrass","blues","electro-acoustic","swamptronica","Oakland"],"tracks":[["Bridge of Suns",204]],"totalSec":204},{"idx":71,"id":3585011804,"bcType":"track","title":"Dirtwire - Mueve  (Envision Festival Mix)","artist":"Dirtwire","artId":"801698246","year":2016,"form":"Remix","isCollab":false,"isRemix":true,"url":"https://music.dirtwire.net/track/dirtwire-mueve-envision-festival-mix","about":"To kick off Envision Festival, we teamed up with our friend Byrth (Mark Reveley), to produce a new original track, \"Mueve en el Sol,\" and soundtrack our journey to Costa Rica!\n\nMUEVE\n\nWe made this track especially for the Envision festival in Costa Rica. \nThis twangy electro cumbia style track about dancing on the beach was used to help promote the festival in 2016 and was debuted on the main stage Saturday night in 2016. \n\nGrab the free download and #ViveLaExperiencia!","credits":"MUEVE\n\nDavid Satori - melodica, drums, lap steel, bass programing, percussion, vocals\nMark Reveley - vocals\nEvan Fraser - flutes, vocals, accordion, theremin, percussion \n\n\nArt by: Randal Roberts and Morgan Mandala\nallofthisisforyou.com","tags":["Americana","World","bluegrass","blues","central america","electro-acoustic","swamptronica","tribal"],"tracks":[["Dirtwire - Mueve  (Envision Festival Mix)",344]],"totalSec":344},{"idx":72,"id":144188763,"bcType":"track","title":"The Beauty In You (Dirtwire Remix)","artist":"Abdel Karim el Kably & Dirtwire","artId":"989378349","year":2015,"form":"Remix","isCollab":false,"isRemix":true,"url":"https://music.dirtwire.net/track/the-beauty-in-you-dirtwire-remix","about":"Dirtwire's remix of Sudanese music legend Abdel Karim el Kably's \"El Jamil El Fick\" (The Beauty in You).\n\nPay what you want to download \"The Beauty of You\"","credits":"Original work by: Abdel Karim el Kably\nRemixed by: David Satori & Evan Fraser of Dirtwire","tags":["Americana","World","beats antique","bluegrass","blues","electro-acoustic","sudan","sudanese"],"tracks":[["The Beauty In You (Dirtwire Remix)",219]],"totalSec":219},{"idx":73,"id":248217306,"bcType":"track","title":"Yunan - Live from HiFi Club","artist":"Dirtwire","artId":"3558799733","year":2015,"form":"Live","isCollab":false,"isRemix":false,"url":"https://music.dirtwire.net/track/yunan-live-from-hifi-club","about":"Recorded live from HiFi Club in Eugene Oregon on June 4, 2015.","credits":"","tags":["Americana","World","americana","bluegrass","bluegrass fusion","blues","electro-acoustic","live"],"tracks":[["Yunan - Live from HiFi Club",274]],"totalSec":274}];
+
+    const STORE_FAV = "dirtwire_atlas_favs_v1";
+    const STORE_RECENT = "dirtwire_atlas_recent_v1";
+
+    function loadJson(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch { return fallback; }
+    }
+    function saveJson(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
+    }
+
+    const state = {
+      activeId: RELEASES[0] ? RELEASES[0].id : null,
+      mode: "diagram", // "diagram" | "ledger"
+      query: "",
+      form: "",
+      year: "",
+      wallOpen: false,
+      favs: new Set(loadJson(STORE_FAV, [])),
+      recent: loadJson(STORE_RECENT, RELEASES[0] ? [RELEASES[0].id] : [])
+    };
+
+    const $ = id => document.getElementById(id);
+    const els = {
+      searchInput: $("searchInput"),
+      formSelect: $("formSelect"),
+      yearSelect: $("yearSelect"),
+      filterReadout: $("filterReadout"),
+      resetFilterBtn: $("resetFilterBtn"),
+      diagramView: $("diagramView"),
+      list: $("list"),
+      albumSpine: $("albumSpine"),
+      leftBranchTop: $("leftBranchTop"),
+      leftBranchBottom: $("leftBranchBottom"),
+      rightFormList: $("rightFormList"),
+      rightBranchBottom: $("rightBranchBottom"),
+      yearWaves: $("yearWaves"),
+      detail: $("detail"),
+      splitApp: $("splitApp"),
+      wallView: $("wallView"),
+      wallGrid: $("wallGrid"),
+      wallToggleBtn: $("wallToggleBtn"),
+      closeWallBtn: $("closeWallBtn"),
+      modeToggle: $("modeToggle"),
+      lightbox: $("lightbox"),
+      lightboxImg: $("lightboxImg"),
+      lightboxCaption: $("lightboxCaption"),
+      toast: $("toast")
+    };
+
+    const TEARDROP_SVG =
+      '<svg class="teardrop-svg" viewBox="0 0 18 12" fill="none" aria-hidden="true">' +
+        '<path d="M1 6 C5 1.5, 11 1.5, 16.5 6 C11 10.5, 5 10.5, 1 6 Z" fill="#d61f2c"/>' +
+        '<path d="M0.5 6 L4.5 3.6 L3.6 6 L4.5 8.4 Z" fill="#0f0e0e"/>' +
+        '<circle cx="9.2" cy="6" r="1.4" fill="#0f0e0e"/>' +
+      '</svg>';
+
+    function artUrl(artId, size) {
+      return `https://f4.bcbits.com/img/a${artId}_${size || 9}.jpg`;
+    }
+
+    function fmtDur(sec) {
+      const s = Math.max(0, Math.round(sec || 0));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${m}:${String(r).padStart(2, "0")}`;
+    }
+
+    function esc(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function showToast(msg) {
+      els.toast.textContent = msg;
+      els.toast.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => els.toast.classList.remove("show"), 2200);
+    }
+
+    function getFiltered() {
+      const q = state.query.trim().toLowerCase();
+      return RELEASES.filter(r => {
+        if (state.form === "Collab" && !r.isCollab) return false;
+        else if (state.form === "Saved" && !state.favs.has(r.id)) return false;
+        else if (state.form && state.form !== "Collab" && state.form !== "Saved" && r.form !== state.form) return false;
+        if (state.year && String(r.year) !== String(state.year)) return false;
+        if (q) {
+          const hay = [
+            r.title, r.artist, r.year, r.form, r.about, r.credits,
+            ...(r.tags || []),
+            ...(r.tracks || []).map(t => t[0])
+          ].join(" ").toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function populateYears() {
+      const counts = {};
+      RELEASES.forEach(r => { if (r.year) counts[r.year] = (counts[r.year] || 0) + 1; });
+      Object.entries(counts)
+        .sort((a, b) => Number(b[0]) - Number(a[0]))
+        .forEach(([yr, n]) => {
+          const opt = document.createElement("option");
+          opt.value = yr;
+          opt.textContent = `${yr} (${n})`;
+          els.yearSelect.appendChild(opt);
+        });
+    }
+
+    function renderFilterBar(filtered) {
+      const activeParts = [];
+      if (state.form) activeParts.push(state.form);
+      if (state.year) activeParts.push(state.year);
+      if (state.query.trim()) activeParts.push(`“${state.query.trim()}”`);
+      els.filterReadout.innerHTML = activeParts.length
+        ? `Showing <b>${filtered.length}</b> of ${RELEASES.length} · ${esc(activeParts.join(" / "))}`
+        : `Showing <b>${filtered.length}</b> of ${RELEASES.length} releases`;
+      els.resetFilterBtn.style.display = activeParts.length ? "" : "none";
+    }
+
+    /* =========================================================================
+     * RENDER CALLIGRAPHIC DIAGRAM (Inlaid Spine + Teardrop Branches + Era Waves)
+     * ========================================================================= */
+    function renderDiagram(filtered) {
+      const filteredIds = new Set(filtered.map(r => r.id));
+
+      // 1. Center Black Spine: All 12 Full-Length Studio Albums inlaid vertically
+      const albums = RELEASES.filter(r => r.form === "Album");
+      const spineHeader =
+        '<span class="spine-side-label left">TWELVE FULL-LENGTH STUDIO ALBUMS · 2012–2026</span>' +
+        '<span class="spine-side-label right">EVAN FRASER · MARK REVELEY · DAVID SATORI</span>';
+
+      els.albumSpine.innerHTML = spineHeader + albums.map(r => {
+        const active = r.id === state.activeId;
+        const dim = filtered.length < RELEASES.length && !filteredIds.has(r.id);
+        return `
+          <button type="button" class="spine-tile${active ? " active" : ""}" data-rel="${r.id}" style="${dim ? "opacity:0.32;" : ""}" title="${esc(r.title)} (${r.year}) · ${r.tracks.length} tracks">
+            <img src="${artUrl(r.artId, 9)}" alt="${esc(r.title)}" loading="lazy" referrerpolicy="no-referrer" />
+            <span class="spine-tile-cap">${r.year} · ${esc(r.title)}</span>
+          </button>
+        `;
+      }).join("");
+
+      // 2. Right Upper Branch: Materials & Forms Teardrop Filter List
+      const formDefs = [
+        ["", "all releases", RELEASES.length],
+        ["Album", "full albums", RELEASES.filter(r => r.form === "Album").length],
+        ["EP", "ep editions", RELEASES.filter(r => r.form === "EP").length],
+        ["Single", "singles", RELEASES.filter(r => r.form === "Single").length],
+        ["Remix", "remixes & dubs", RELEASES.filter(r => r.form === "Remix").length],
+        ["Live", "live recordings", RELEASES.filter(r => r.form === "Live").length],
+        ["Collab", "collaborations", RELEASES.filter(r => r.isCollab).length],
+        ["Saved", "saved favorites", state.favs.size]
+      ];
+      els.rightFormList.innerHTML = formDefs.map(([val, lbl, cnt]) => `
+        <button type="button" class="drop-node${state.form === val ? " active" : ""}" data-form-filter="${val}">
+          ${TEARDROP_SVG}
+          <span class="drop-label">${lbl}</span>
+          <span class="drop-year">${cnt}</span>
+        </button>
+      `).join("");
+
+      // 3. Undulating Year Wave Ribbons (2012–2026)
+      const yearCounts = {};
+      RELEASES.forEach(r => { if (r.year) yearCounts[r.year] = (yearCounts[r.year] || 0) + 1; });
+      const sortedYears = Object.keys(yearCounts).sort((a, b) => Number(a) - Number(b));
+      els.yearWaves.innerHTML = sortedYears.map(yr => {
+        const cnt = yearCounts[yr];
+        const active = String(state.year) === String(yr);
+        const h = 36 + Math.min(28, cnt * 2.4);
+        const w = 16;
+        // Generate crisp sine-wave ink ribbon SVG mirroring reference "FORMS & MOVEMENTS"
+        const amp = Math.min(4.8, 2.2 + cnt * 0.25);
+        let d = `M ${w / 2} 2`;
+        const steps = 6;
+        for (let i = 1; i <= steps; i++) {
+          const y1 = ((i - 0.5) / steps) * h;
+          const y2 = (i / steps) * h;
+          const dir = i % 2 === 0 ? 1 : -1;
+          d += ` Q ${w / 2 + dir * amp} ${y1.toFixed(1)}, ${w / 2} ${y2.toFixed(1)}`;
+        }
+        return `
+          <button type="button" class="wave-ribbon-btn${active ? " active" : ""}" data-year-wave="${yr}" title="${yr}: ${cnt} ${cnt === 1 ? "release" : "releases"}">
+            <svg width="${w}" height="${Math.round(h + 8)}" viewBox="0 0 ${w} ${Math.round(h + 8)}" fill="none" aria-hidden="true">
+              <path d="${d}" stroke="currentColor" stroke-width="${Math.min(3.4, 1.4 + cnt * 0.16).toFixed(1)}" stroke-linecap="round"/>
+              <circle cx="${w / 2}" cy="${Math.round(h + 3)}" r="2.2" fill="${active ? "#d61f2c" : "currentColor"}"/>
+            </svg>
+            <span class="wave-year-txt">${yr}</span>
+          </button>
+        `;
+      }).join("");
+
+      // 4. Populate Left & Right Botanical Teardrop Branches with Non-Album Releases (EPs, Singles, Remixes, Live)
+      const nonAlbums = filtered.filter(r => r.form !== "Album");
+      const epsAndTopSingles = nonAlbums.filter(r => r.form === "EP" || (r.form === "Single" && !r.isCollab)).slice(0, 16);
+      const remixesAndCollabs = nonAlbums.filter(r => r.form === "Remix" || r.isCollab).slice(0, 16);
+      const usedSet = new Set([...epsAndTopSingles.map(r => r.id), ...remixesAndCollabs.map(r => r.id)]);
+      const remaining = nonAlbums.filter(r => !usedSet.has(r.id)).slice(0, 16);
+
+      const renderDrops = list => {
+        if (!list.length) {
+          return `<div class="mono" style="font-size:10px;color:var(--ink-dim);padding:4px 0;">None in current filter</div>`;
+        }
+        return list.map(r => `
+          <button type="button" class="drop-node${r.id === state.activeId ? " active" : ""}" data-rel="${r.id}" title="${esc(r.title)} (${r.year}) · ${r.form}">
+            ${TEARDROP_SVG}
+            <span class="drop-label">${esc(r.title)}</span>
+            <span class="drop-year">${r.year || ""}</span>
+          </button>
+        `).join("");
+      };
+
+      els.leftBranchTop.innerHTML = renderDrops(epsAndTopSingles);
+      els.leftBranchBottom.innerHTML = renderDrops(remixesAndCollabs);
+      els.rightBranchBottom.innerHTML = renderDrops(remaining.length ? remaining : nonAlbums.slice(16, 32));
+    }
+
+    function renderLedger(filtered) {
+      if (!filtered.length) {
+        els.list.innerHTML = `<div style="padding:28px 18px;text-align:center;font-family:var(--font-mono);font-size:12px;color:var(--ink-dim);">No releases match your filter.</div>`;
+        return;
+      }
+      els.list.innerHTML = filtered.map(r => {
+        const active = r.id === state.activeId;
+        const saved = state.favs.has(r.id);
+        return `
+          <div class="row${active ? " active" : ""}" data-rel="${r.id}" role="option" aria-selected="${active}">
+            <div class="row-thumb">
+              <img src="${artUrl(r.artId, 9)}" alt="" loading="lazy" referrerpolicy="no-referrer" />
+            </div>
+            <div style="min-width:0;">
+              <div class="row-title">${esc(r.title)}</div>
+              <div class="row-meta">${r.year || "—"} · ${r.form} · ${r.tracks.length} ${r.tracks.length === 1 ? "track" : "tracks"}${r.totalSec ? ` · ${fmtDur(r.totalSec)}` : ""}</div>
+            </div>
+            <button type="button" class="fav-star${saved ? " saved" : ""}" data-fav="${r.id}" aria-label="${saved ? "Unsave" : "Save"}">${saved ? "♥" : "♡"}</button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderDetail() {
+      const r = RELEASES.find(x => x.id === state.activeId) || RELEASES[0];
+      if (!r) return;
+
+      const idxInAll = RELEASES.findIndex(x => x.id === r.id);
+      const saved = state.favs.has(r.id);
+      const embedSrc = `https://bandcamp.com/EmbeddedPlayer/${r.bcType || "album"}=${r.id}/size=large/bgcol=fcfbf8/linkcol=d61f2c/tracklist=true/artwork=none/transparent=true/`;
+
+      const tracksHtml = (r.tracks || []).length
+        ? r.tracks.map((t, i) => `
+            <li class="track-li">
+              <span class="track-num">${String(i + 1).padStart(2, "0")}</span>
+              <span>${esc(t[0])}</span>
+              <span class="track-dur">${t[1] ? fmtDur(t[1]) : "—"}</span>
+            </li>
+          `).join("")
+        : `<li class="track-li"><span class="track-num">01</span><span>${esc(r.title)}</span><span class="track-dur">—</span></li>`;
+
+      const recentItems = state.recent
+        .map(id => RELEASES.find(x => x.id === id))
+        .filter(Boolean)
+        .slice(0, 6);
+
+      const tagsLine = (r.tags || []).length ? r.tags.join(" · ") : "swamptronica · electro-twang · world";
+
+      els.detail.innerHTML = `
+        <article class="detail-sheet">
+          <div class="detail-kicker">
+            <span><b>PLATE ${String(idxInAll + 1).padStart(2, "0")} / ${RELEASES.length}</b> · ${r.form.toUpperCase()} · ${r.year || "ARCHIVE"}</span>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="btn sm" id="prevRelBtn" ${idxInAll <= 0 ? "disabled" : ""}>← Prev</button>
+              <button type="button" class="btn sm" id="nextRelBtn" ${idxInAll >= RELEASES.length - 1 ? "disabled" : ""}>Next →</button>
+            </div>
+          </div>
+
+          <div class="detail-hero">
+            <div class="detail-cover" id="coverZoomBtn" role="button" tabindex="0" title="Enlarge high-resolution artwork">
+              <svg class="cover-flourish tl" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="5" cy="5" r="4"/></svg>
+              <svg class="cover-flourish br" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="5" cy="5" r="4"/></svg>
+              <img src="${artUrl(r.artId, 10)}" alt="${esc(r.title)} cover artwork" referrerpolicy="no-referrer" />
+            </div>
+
+            <div style="min-width:0;">
+              <h1 class="hero-title">${esc(r.title)}</h1>
+              <div class="hero-artist">${esc(r.artist)}</div>
+              <div class="hero-meta-line">${r.form} · ${r.year || "Oakland, CA"} · ${r.tracks.length || 1} ${(r.tracks.length || 1) === 1 ? "track" : "tracks"}${r.totalSec ? ` · ${fmtDur(r.totalSec)}` : ""}</div>
+              <div class="tags-inline">${esc(tagsLine)}</div>
+
+              <div class="detail-actions">
+                <button type="button" class="btn${saved ? " crimson" : ""}" id="detailFavBtn">
+                  ${saved ? "♥ Saved" : "♡ Save"}
+                </button>
+                <a class="btn" href="${esc(r.url)}" target="_blank" rel="noopener">Bandcamp ↗</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="embed-slot">
+            <iframe style="border:0;width:100%;height:120px;" src="${embedSrc}" seamless allow="autoplay" title="${esc(r.artist)} — ${esc(r.title)} Bandcamp Player"></iframe>
+          </div>
+
+          <section aria-label="Tracklist">
+            <div class="section-rule">
+              <span>TRACKLIST</span>
+              <span>${r.totalSec ? fmtDur(r.totalSec) : `${r.tracks.length || 1} TRACKS`}</span>
+            </div>
+            <ol class="tracklist-ol">${tracksHtml}</ol>
+          </section>
+
+          ${r.about ? `
+            <section aria-label="Liner Notes">
+              <div class="section-rule"><span>LINER NOTES</span><span>BANDCAMP ARCHIVE</span></div>
+              <p class="liner-prose">${esc(r.about)}</p>
+            </section>
+          ` : ""}
+
+          ${r.credits ? `
+            <section aria-label="Credits">
+              <div class="section-rule"><span>CREDITS &amp; INSTRUMENTATION</span><span>OAKLAND, CA</span></div>
+              <p class="liner-prose" style="font-size:13.2px;color:var(--ink-dim);">${esc(r.credits)}</p>
+            </section>
+          ` : ""}
+
+          <section aria-label="Recently Played">
+            <div class="section-rule">
+              <span>RECENTLY VISITED NODES</span>
+              <span>${recentItems.length} IN SESSION</span>
+            </div>
+            <div class="recent-strip">
+              ${recentItems.map(rec => `
+                <button type="button" class="recent-card" data-jump="${rec.id}">
+                  <img src="${artUrl(rec.artId, 9)}" alt="" loading="lazy" referrerpolicy="no-referrer" />
+                  <div class="recent-card-title">${esc(rec.title)}</div>
+                </button>
+              `).join("")}
+            </div>
+          </section>
+        </article>
+      `;
+
+      const prevBtn = $("prevRelBtn");
+      const nextBtn = $("nextRelBtn");
+      if (prevBtn) prevBtn.addEventListener("click", () => selectRelease(RELEASES[idxInAll - 1].id));
+      if (nextBtn) nextBtn.addEventListener("click", () => selectRelease(RELEASES[idxInAll + 1].id));
+
+      $("detailFavBtn").addEventListener("click", () => toggleFav(r.id));
+
+      const openZoom = () => {
+        els.lightboxImg.src = artUrl(r.artId, 10);
+        els.lightboxImg.alt = `${r.artist} — ${r.title}`;
+        els.lightboxCaption.textContent = `${r.artist} — ${r.title} (${r.year || "Dirtwire"} · ${r.form})`;
+        els.lightbox.classList.add("open");
+      };
+      const zoomEl = $("coverZoomBtn");
+      if (zoomEl) {
+        zoomEl.addEventListener("click", openZoom);
+        zoomEl.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openZoom(); } });
+      }
+
+      els.detail.querySelectorAll("[data-jump]").forEach(b => {
+        b.addEventListener("click", () => selectRelease(Number(b.dataset.jump)));
+      });
+    }
+
+    function renderWall(filtered) {
+      els.wallGrid.innerHTML = filtered.map(r => `
+        <button type="button" class="wall-card" data-wall-id="${r.id}">
+          <img src="${artUrl(r.artId, 16)}" alt="${esc(r.title)}" loading="lazy" referrerpolicy="no-referrer" />
+          <div class="wall-card-meta">${r.year || "—"} · ${r.form.toUpperCase()}</div>
+          <div class="wall-card-title">${esc(r.title)}</div>
+        </button>
+      `).join("");
+    }
+
+    function renderAll() {
+      const filtered = getFiltered();
+      renderFilterBar(filtered);
+      renderDiagram(filtered);
+      renderLedger(filtered);
+      if (state.wallOpen) renderWall(filtered);
+    }
+
+    function selectRelease(id) {
+      const target = RELEASES.find(r => r.id === id);
+      if (!target) return;
+      state.activeId = target.id;
+      state.recent = [target.id, ...state.recent.filter(x => x !== target.id)].slice(0, 8);
+      saveJson(STORE_RECENT, state.recent);
+      if (state.wallOpen) setWallOpen(false);
+      renderAll();
+      renderDetail();
+    }
+
+    function toggleFav(id) {
+      if (state.favs.has(id)) {
+        state.favs.delete(id);
+        showToast("Removed from Saved");
+      } else {
+        state.favs.add(id);
+        showToast("Saved to Favorites ♥");
+      }
+      saveJson(STORE_FAV, [...state.favs]);
+      renderAll();
+      if (id === state.activeId) renderDetail();
+    }
+
+    function setMode(mode) {
+      state.mode = mode === "ledger" ? "ledger" : "diagram";
+      els.diagramView.classList.toggle("hidden", state.mode !== "diagram");
+      els.list.classList.toggle("hidden", state.mode !== "ledger");
+      els.modeToggle.querySelectorAll("button").forEach(b => {
+        b.classList.toggle("active", b.dataset.mode === state.mode);
+      });
+    }
+
+    function setWallOpen(open) {
+      state.wallOpen = Boolean(open);
+      els.splitApp.style.display = state.wallOpen ? "none" : "";
+      els.wallView.classList.toggle("hidden", !state.wallOpen);
+      els.wallToggleBtn.classList.toggle("active", state.wallOpen);
+      if (state.wallOpen) renderWall(getFiltered());
+    }
+
+    function pickRandom() {
+      const pool = getFiltered();
+      const base = pool.length ? pool : RELEASES;
+      const pick = base[Math.floor(Math.random() * base.length)];
+      if (pick) {
+        selectRelease(pick.id);
+        showToast(`Random Spin: ${pick.title} (${pick.year})`);
+      }
+    }
+
+    /* =========================================================================
+     * EVENT BINDINGS
+     * ========================================================================= */
+    els.modeToggle.addEventListener("click", e => {
+      const btn = e.target.closest("button[data-mode]");
+      if (btn) setMode(btn.dataset.mode);
+    });
+
+    els.searchInput.addEventListener("input", e => {
+      state.query = e.target.value;
+      renderAll();
+    });
+
+    els.formSelect.addEventListener("change", e => {
+      state.form = e.target.value;
+      renderAll();
+    });
+
+    els.yearSelect.addEventListener("change", e => {
+      state.year = e.target.value;
+      renderAll();
+    });
+
+    els.resetFilterBtn.addEventListener("click", () => {
+      state.query = "";
+      state.form = "";
+      state.year = "";
+      els.searchInput.value = "";
+      els.formSelect.value = "";
+      els.yearSelect.value = "";
+      renderAll();
+    });
+
+    // Diagram interactions (album spine tiles, crimson teardrop branches, form filters, year waves)
+    els.diagramView.addEventListener("click", e => {
+      const relBtn = e.target.closest("[data-rel]");
+      if (relBtn) {
+        selectRelease(Number(relBtn.dataset.rel));
+        return;
+      }
+      const formBtn = e.target.closest("[data-form-filter]");
+      if (formBtn) {
+        state.form = formBtn.dataset.formFilter;
+        els.formSelect.value = state.form;
+        renderAll();
+        return;
+      }
+      const waveBtn = e.target.closest("[data-year-wave]");
+      if (waveBtn) {
+        const yr = waveBtn.dataset.yearWave;
+        state.year = String(state.year) === String(yr) ? "" : yr;
+        els.yearSelect.value = state.year;
+        renderAll();
+        showToast(state.year ? `Filtered to ${state.year}` : "Showing all years (2012–2026)");
+      }
+    });
+
+    $("diagramRosetteBtn").addEventListener("click", pickRandom);
+    $("headerRosetteBtn").addEventListener("click", pickRandom);
+    $("randomBtn").addEventListener("click", pickRandom);
+    $("heartResetBtn").addEventListener("click", () => {
+      els.resetFilterBtn.click();
+      showToast("Showing all 73 Dirtwire releases");
+    });
+
+    els.list.addEventListener("click", e => {
+      const favBtn = e.target.closest("[data-fav]");
+      if (favBtn) {
+        e.stopPropagation();
+        toggleFav(Number(favBtn.dataset.fav));
+        return;
+      }
+      const row = e.target.closest("[data-rel]");
+      if (row) selectRelease(Number(row.dataset.rel));
+    });
+
+    els.wallToggleBtn.addEventListener("click", () => setWallOpen(!state.wallOpen));
+    els.closeWallBtn.addEventListener("click", () => setWallOpen(false));
+    els.wallGrid.addEventListener("click", e => {
+      const card = e.target.closest("[data-wall-id]");
+      if (card) selectRelease(Number(card.dataset.wallId));
+    });
+
+    $("closeLightboxBtn").addEventListener("click", () => els.lightbox.classList.remove("open"));
+    els.lightbox.addEventListener("click", e => {
+      if (e.target === els.lightbox) els.lightbox.classList.remove("open");
+    });
+
+    document.addEventListener("keydown", e => {
+      const tag = (document.activeElement && document.activeElement.tagName) || "";
+      const inInput = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
+      if (e.key === "Escape") {
+        els.lightbox.classList.remove("open");
+        if (state.wallOpen) setWallOpen(false);
+        return;
+      }
+      if (inInput || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key === "/") { e.preventDefault(); els.searchInput.focus(); }
+      else if (e.key === "r" || e.key === "R") { pickRandom(); }
+      else if (e.key === "w" || e.key === "W") { setWallOpen(!state.wallOpen); }
+    });
+
+    populateYears();
+    renderAll();
+    renderDetail();
+  })();
+  </script>
+  <script src="./mobile-adapt.js" defer></script>
+  <script src="./now-playing-dock.js" defer></script>
+  <script src="./chrome-cast.js" defer></script>
+</body>
+</html>
