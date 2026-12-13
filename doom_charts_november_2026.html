@@ -1,0 +1,1896 @@
+<!DOCTYPE html>
+<html lang="en" data-stock="putty" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Doom Charts – November ’26 | Monoline Specimen Top 40</title>
+  <meta name="description" content="Top 40 November 2026 Doom Charts presented as a muted putty aged-paper type-foundry specimen sheet with custom monoline ink-trap numerals, contributor reviews, full tracklists, and Bandcamp embeds." />
+  <meta property="og:title" content="Doom Charts – November ’26" />
+  <meta property="og:description" content="Monoline ink-trap specimen archive for the November 2026 Doom Charts Top 40, led by Domkraft – Night Songs." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Poiret+One&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================================
+     * MUTED PUTTY & AGED-PAPER SPECIMEN PALETTE (Sampled from Reference Font)
+     * ========================================================================= */
+    :root,
+    html[data-stock="putty"] {
+      --paper: #d8d5c7;
+      --paper-hi: #e2dfd3;
+      --paper-card: #dedbcf;
+      --paper-lo: #ccc8b7;
+      --paper-deep: #c1bca8;
+      --ink: #1a1a17;
+      --ink-mid: #3a3831;
+      --ink-dim: #625f54;
+      --accent: #7a4624;
+      --accent-hi: #5c3115;
+      --accent-soft: rgba(122, 70, 36, 0.13);
+      --olive: #41523f;
+      --olive-soft: rgba(65, 82, 63, 0.14);
+      --rule: rgba(26, 26, 23, 0.22);
+      --rule-strong: rgba(26, 26, 23, 0.52);
+      --rule-soft: rgba(26, 26, 23, 0.10);
+      --grid-line: rgba(26, 26, 23, 0.048);
+      --vignette: rgba(84, 73, 52, 0.16);
+      --foxing-1: rgba(126, 98, 60, 0.08);
+      --foxing-2: rgba(96, 86, 62, 0.07);
+      --font-display: 'Poiret One', 'DM Sans', sans-serif;
+      --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    html[data-stock="vellum"] {
+      --paper: #e4dcc6;
+      --paper-hi: #eee7d4;
+      --paper-card: #e9e1cc;
+      --paper-lo: #d5ccb4;
+      --paper-deep: #c7bc9f;
+      --ink: #1d1812;
+      --ink-mid: #40362a;
+      --ink-dim: #6c5e4b;
+      --accent: #8c3d1c;
+      --accent-hi: #662910;
+      --accent-soft: rgba(140, 61, 28, 0.14);
+      --olive: #46573c;
+      --olive-soft: rgba(70, 87, 60, 0.15);
+      --rule: rgba(29, 24, 18, 0.22);
+      --rule-strong: rgba(29, 24, 18, 0.50);
+      --rule-soft: rgba(29, 24, 18, 0.10);
+      --grid-line: rgba(29, 24, 18, 0.048);
+      --vignette: rgba(112, 82, 38, 0.19);
+      --foxing-1: rgba(154, 108, 48, 0.11);
+      --foxing-2: rgba(118, 92, 52, 0.09);
+    }
+
+    html[data-stock="negative"] {
+      --paper: #191916;
+      --paper-hi: #22221e;
+      --paper-card: #1f1f1b;
+      --paper-lo: #131310;
+      --paper-deep: #0e0e0c;
+      --ink: #dcd9cb;
+      --ink-mid: #b8b5a6;
+      --ink-dim: #878477;
+      --accent: #d49c66;
+      --accent-hi: #ebb986;
+      --accent-soft: rgba(212, 156, 102, 0.16);
+      --olive: #8cb285;
+      --olive-soft: rgba(140, 178, 133, 0.16);
+      --rule: rgba(220, 217, 203, 0.20);
+      --rule-strong: rgba(220, 217, 203, 0.48);
+      --rule-soft: rgba(220, 217, 203, 0.09);
+      --grid-line: rgba(220, 217, 203, 0.038);
+      --vignette: rgba(0, 0, 0, 0.46);
+      --foxing-1: rgba(216, 213, 199, 0.04);
+      --foxing-2: rgba(180, 168, 135, 0.03);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      min-height: 100vh;
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.55;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    button, a, input, select { font-family: inherit; color: inherit; }
+
+    :focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Aged cotton-rag paper texture, subtle foxing & architectural drafting grid */
+    .paper-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(ellipse 90% 80% at 50% 50%, transparent 56%, var(--vignette) 100%),
+        radial-gradient(circle 340px at 14% 18%, var(--foxing-1), transparent 72%),
+        radial-gradient(circle 420px at 88% 76%, var(--foxing-2), transparent 74%),
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+    }
+
+    .paper-grain {
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      pointer-events: none;
+      opacity: 0.075;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+    }
+
+    /* =========================================================================
+     * HEADER — SPECIMEN MASTHEAD
+     * ========================================================================= */
+    .header {
+      position: relative;
+      z-index: 20;
+      background: color-mix(in srgb, var(--paper) 92%, transparent);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1.5px solid var(--rule-strong);
+      padding: 16px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    /* Custom Monoline Ink-Trap Specimen Emblem */
+    .specimen-mark {
+      width: 56px;
+      height: 56px;
+      flex-shrink: 0;
+      border: 1px solid var(--rule-strong);
+      background: var(--paper-hi);
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+    .specimen-mark::before,
+    .specimen-mark::after {
+      content: '';
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-color: var(--ink);
+      pointer-events: none;
+    }
+    .specimen-mark::before { top: -3px; left: -3px; border-top: 1px solid; border-left: 1px solid; }
+    .specimen-mark::after { bottom: -3px; right: -3px; border-bottom: 1px solid; border-right: 1px solid; }
+
+    .brand-title-wrap { min-width: 0; }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      line-height: 1;
+    }
+
+    .wordmark-svg {
+      height: 30px;
+      width: auto;
+      display: block;
+      color: var(--ink);
+    }
+
+    .subbrand {
+      margin-top: 6px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-dim);
+      letter-spacing: 0.03em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Hairline Drafting Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 38px;
+      padding: 7px 13px;
+      background: transparent;
+      border: 1px solid var(--rule-strong);
+      border-radius: 1px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 0.15s var(--ease), color 0.15s var(--ease), border-color 0.15s var(--ease), transform 0.12s var(--ease);
+    }
+    .btn:hover {
+      background: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink);
+    }
+    .btn:active { transform: translateY(1px); }
+
+    .btn.active,
+    .btn.primary {
+      background: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink);
+    }
+    .btn.primary:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #f4f1e8;
+    }
+
+    .btn.stamped {
+      background: var(--olive);
+      border-color: var(--olive);
+      color: #f4f1e8;
+    }
+
+    .btn.sm {
+      min-height: 32px;
+      padding: 4px 10px;
+      font-size: 11px;
+    }
+
+    /* Paper Stock Segmented Control */
+    .stock-switch {
+      display: inline-flex;
+      border: 1px solid var(--rule-strong);
+      border-radius: 1px;
+      overflow: hidden;
+    }
+    .stock-btn {
+      background: transparent;
+      border: none;
+      border-right: 1px solid var(--rule);
+      min-height: 36px;
+      padding: 5px 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-dim);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+    .stock-btn:last-child { border-right: none; }
+    .stock-btn:hover { color: var(--ink); background: var(--rule-soft); }
+    .stock-btn.active {
+      background: var(--ink);
+      color: var(--paper);
+      font-weight: 600;
+    }
+
+    /* =========================================================================
+     * MAIN SPLIT SHELL (SIDEBAR LEDGER + SPECIMEN DETAIL PLATE)
+     * ========================================================================= */
+    .app {
+      position: relative;
+      z-index: 5;
+      display: grid;
+      grid-template-columns: 405px minmax(0, 1fr);
+      min-height: calc(100vh - 92px);
+    }
+
+    /* LEFT SPECIMEN LEDGER */
+    .sidebar {
+      border-right: 1.5px solid var(--rule-strong);
+      background: color-mix(in srgb, var(--paper-lo) 45%, transparent);
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .sidebar-controls {
+      padding: 14px 16px 12px;
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .search-input {
+      width: 100%;
+      min-height: 40px;
+      padding: 8px 12px;
+      background: var(--paper-hi);
+      border: 1px solid var(--rule-strong);
+      border-radius: 1px;
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+    .search-input::placeholder { color: var(--ink-dim); }
+
+    .tier-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .tier-btn {
+      background: transparent;
+      border: 1px solid var(--rule);
+      border-radius: 1px;
+      padding: 5px 9px;
+      min-height: 31px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-mid);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+    .tier-btn:hover { border-color: var(--ink); color: var(--ink); }
+    .tier-btn.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--paper);
+      font-weight: 600;
+    }
+
+    .controls-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+
+    .select-ctrl {
+      min-height: 35px;
+      padding: 5px 8px;
+      background: var(--paper-hi);
+      border: 1px solid var(--rule);
+      border-radius: 1px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .ledger-status {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-dim);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .list {
+      flex: 1;
+      overflow-y: auto;
+      max-height: calc(100vh - 285px);
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 40px 48px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 11px;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--rule-soft);
+      cursor: pointer;
+      position: relative;
+      transition: background-color 0.14s ease;
+    }
+    .row:hover { background: color-mix(in srgb, var(--ink) 6%, transparent); }
+    .row.active {
+      background: var(--paper-hi);
+      border-bottom-color: var(--rule-strong);
+      box-shadow: inset 0 1px 0 var(--rule-strong), inset 0 -1px 0 var(--rule-strong);
+    }
+
+    .row-rank {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+    }
+
+    .row-num-svg {
+      height: 22px;
+      width: auto;
+      color: var(--ink);
+      display: block;
+    }
+    .row.active .row-num-svg { color: var(--accent); }
+
+    .row-thumb {
+      width: 48px;
+      height: 48px;
+      border: 1px solid var(--rule-strong);
+      background: var(--paper-deep);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .row-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: contrast(1.03) saturate(0.92);
+    }
+    .row.active .row-thumb img { filter: contrast(1.05) saturate(1.04); }
+
+    .row-info { min-width: 0; }
+    .row-artist {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .row-album {
+      font-size: 12.5px;
+      color: var(--ink-mid);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .row-meta {
+      margin-top: 2px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ink-dim);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .row-right {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .stamp-dot {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--olive);
+      font-weight: 700;
+    }
+
+    .fav-star {
+      width: 30px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 1px;
+      cursor: pointer;
+      color: var(--ink-dim);
+      font-size: 15px;
+      transition: color 0.14s ease, border-color 0.14s ease;
+    }
+    .fav-star:hover { color: var(--ink); border-color: var(--rule); }
+    .fav-star.saved { color: var(--accent); }
+
+    /* =========================================================================
+     * RIGHT ARCHIVAL SPECIMEN DETAIL PLATE
+     * ========================================================================= */
+    .detail {
+      padding: 28px 36px 40px;
+      min-width: 0;
+    }
+
+    .specimen-plate {
+      max-width: 960px;
+      margin: 0 auto;
+      animation: plateReveal 0.24s var(--ease);
+    }
+
+    @keyframes plateReveal {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Plate Top Accession Bar */
+    .plate-kicker-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--rule-strong);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-dim);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .plate-kicker-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .plate-kicker-left b { color: var(--ink); font-weight: 600; }
+
+    /* Hero Specimen Block */
+    .plate-hero {
+      position: relative;
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      gap: 28px;
+      padding: 24px 0 24px;
+      border-bottom: 1px solid var(--rule);
+      align-items: start;
+    }
+
+    .cover-stage {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .detail-cover {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      padding: 8px;
+      background: var(--paper-hi);
+      border: 1px solid var(--rule-strong);
+      cursor: zoom-in;
+      transition: transform 0.2s var(--ease), border-color 0.2s ease;
+    }
+    .detail-cover:hover {
+      border-color: var(--ink);
+      transform: translateY(-2px);
+    }
+    .detail-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    /* Drafting corner crop marks around album cover */
+    .crop-mark {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-color: var(--ink);
+      pointer-events: none;
+    }
+    .crop-tl { top: -5px; left: -5px; border-top: 1.5px solid; border-left: 1.5px solid; }
+    .crop-tr { top: -5px; right: -5px; border-top: 1.5px solid; border-right: 1.5px solid; }
+    .crop-bl { bottom: -5px; left: -5px; border-bottom: 1.5px solid; border-left: 1.5px solid; }
+    .crop-br { bottom: -5px; right: -5px; border-bottom: 1.5px solid; border-right: 1.5px solid; }
+
+    .cover-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-dim);
+    }
+
+    /* Monumental Monoline Ink-Trap Rank Number + Title */
+    .plate-meta-col {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .rank-lockup {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .big-rank-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .big-rank-svg {
+      height: 76px;
+      width: auto;
+      display: block;
+      color: var(--ink);
+    }
+
+    .points-readout {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--accent);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.6vw, 3.1rem);
+      font-weight: 400;
+      line-height: 1.05;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+      text-wrap: balance;
+    }
+
+    .hero-artist {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--ink-mid);
+      letter-spacing: 0.01em;
+    }
+
+    /* Museum Accession Definition Grid */
+    .accession-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .acc-cell {
+      padding: 9px 12px 9px 0;
+      border-bottom: 1px solid var(--rule-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .acc-cell:nth-last-child(-n+2) { border-bottom: none; }
+    .acc-label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ink-dim);
+      letter-spacing: 0.06em;
+    }
+    .acc-val {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .plate-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Bandcamp Embed Slot (picked up cleanly by shared now-playing-dock.js) */
+    .embed-slot {
+      margin: 20px 0;
+    }
+
+    /* Two-Column Editorial Section: Reviews + Tracklist Specimen */
+    .editorial-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(240px, 0.85fr);
+      gap: 28px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--rule);
+      align-items: start;
+    }
+
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--ink-dim);
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .review-block {
+      padding-bottom: 18px;
+      margin-bottom: 18px;
+      border-bottom: 1px dashed var(--rule);
+    }
+    .review-block:last-child {
+      padding-bottom: 0;
+      margin-bottom: 0;
+      border-bottom: none;
+    }
+
+    .review-text {
+      font-size: 15px;
+      line-height: 1.72;
+      color: var(--ink);
+      max-width: 66ch;
+    }
+    .review-block:first-child .review-text::first-letter {
+      font-family: var(--font-display);
+      font-size: 3.1em;
+      line-height: 0.84;
+      float: left;
+      padding-right: 9px;
+      padding-top: 4px;
+      color: var(--accent);
+    }
+
+    .review-author {
+      margin-top: 10px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-style: italic;
+      color: var(--ink-dim);
+    }
+
+    .no-review-note {
+      padding: 16px;
+      background: var(--paper-hi);
+      border: 1px solid var(--rule);
+      font-size: 14px;
+      color: var(--ink-mid);
+      line-height: 1.65;
+    }
+
+    /* Tracklist Specimen Plate */
+    .tracklist-ol {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+    }
+    .track-li {
+      display: grid;
+      grid-template-columns: 28px minmax(0, 1fr) auto;
+      gap: 8px;
+      align-items: baseline;
+      padding: 7px 0;
+      border-bottom: 1px solid var(--rule-soft);
+      font-size: 13.5px;
+    }
+    .track-li:last-child { border-bottom: none; }
+    .track-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-dim);
+      font-variant-numeric: tabular-nums;
+    }
+    .track-name {
+      color: var(--ink);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .track-dur {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-dim);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Recently Played Contact Strip */
+    .recent-section {
+      padding-top: 20px;
+    }
+
+    .recent-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
+      gap: 10px;
+    }
+
+    .recent-card {
+      text-align: left;
+      background: var(--paper-hi);
+      border: 1px solid var(--rule);
+      padding: 7px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: border-color 0.15s ease, transform 0.15s var(--ease);
+    }
+    .recent-card:hover {
+      border-color: var(--ink);
+      transform: translateY(-2px);
+    }
+    .recent-card img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      display: block;
+    }
+    .recent-card-title {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .recent-card-sub {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--ink-dim);
+    }
+
+    /* =========================================================================
+     * FULLSCREEN COVER WALL VIEW
+     * ========================================================================= */
+    .wall-view {
+      position: relative;
+      z-index: 15;
+      padding: 22px 28px 180px;
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+    .wall-view.hidden { display: none; }
+
+    .wall-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1.5px solid var(--rule-strong);
+      margin-bottom: 20px;
+    }
+
+    .wall-title {
+      font-family: var(--font-display);
+      font-size: 28px;
+      color: var(--ink);
+    }
+
+    .wall-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+      gap: 16px;
+    }
+
+    .wall-card {
+      text-align: left;
+      background: var(--paper-hi);
+      border: 1px solid var(--rule-strong);
+      padding: 9px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: transform 0.18s var(--ease), border-color 0.16s ease;
+    }
+    .wall-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--ink);
+    }
+    .wall-card img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      display: block;
+    }
+    .wall-card-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .wall-card-artist {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .wall-card-album {
+      font-size: 12px;
+      color: var(--ink-mid);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* =========================================================================
+     * CHART INDEX / POINTS CURVE / WORLD ORIGIN MODAL + COVER LIGHTBOX
+     * ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 160;
+      background: rgba(20, 19, 16, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 900px;
+      max-height: 84dvh;
+      overflow-y: auto;
+      background: var(--paper);
+      color: var(--ink);
+      border: 1.5px solid var(--ink);
+      padding: 24px 26px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--rule-strong);
+    }
+
+    .modal-title {
+      font-family: var(--font-display);
+      font-size: 28px;
+      color: var(--ink);
+    }
+
+    /* Drafting-Pen Points Curve Chart */
+    .points-chart {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .pt-bar-row {
+      display: grid;
+      grid-template-columns: 34px 170px minmax(0, 1fr) 68px;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 6px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      font-size: 12.5px;
+      transition: background-color 0.14s ease, border-color 0.14s ease;
+    }
+    .pt-bar-row:hover {
+      background: var(--paper-hi);
+      border-color: var(--rule-strong);
+    }
+    .pt-track {
+      height: 8px;
+      background: var(--paper-lo);
+      border: 1px solid var(--rule);
+      position: relative;
+    }
+    .pt-fill {
+      height: 100%;
+      background: var(--ink);
+    }
+    .pt-bar-row:first-child .pt-fill { background: var(--accent); }
+
+    .country-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    /* High-Res Museum Cover Lightbox (always above Now-Playing bar) */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 220;
+      background: rgba(18, 17, 14, 0.88);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .lightbox.open { display: flex; }
+
+    .lightbox-inner {
+      max-width: 680px;
+      width: 100%;
+      background: var(--paper);
+      border: 1.5px solid var(--ink);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .lightbox-inner img {
+      width: 100%;
+      max-height: 70vh;
+      object-fit: contain;
+      display: block;
+      border: 1px solid var(--rule-strong);
+      background: var(--paper-deep);
+    }
+    .lightbox-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink);
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 154px;
+      transform: translateX(-50%) translateY(10px);
+      z-index: 260;
+      background: var(--ink);
+      color: var(--paper);
+      padding: 8px 16px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s var(--ease);
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 1020px) {
+      .app { grid-template-columns: 1fr; }
+      .sidebar { border-right: none; border-bottom: 1.5px solid var(--rule-strong); }
+      .list { max-height: 440px; }
+      .detail { padding: 20px 18px 36px; }
+      .plate-hero { grid-template-columns: 200px minmax(0, 1fr); gap: 20px; }
+      .editorial-split { grid-template-columns: 1fr; gap: 20px; }
+    }
+
+    @media (max-width: 680px) {
+      .plate-hero { grid-template-columns: 1fr; }
+      .detail-cover { max-width: 240px; margin: 0 auto; }
+      .accession-grid { grid-template-columns: 1fr; }
+      .pt-bar-row { grid-template-columns: 28px 115px minmax(0, 1fr) 52px; font-size: 11px; }
+      .wall-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="paper-backdrop" aria-hidden="true"></div>
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- SPECIMEN MASTHEAD HEADER -->
+  <header class="header">
+    <div class="brand-wrap">
+      <div class="specimen-mark" aria-hidden="true">
+        <!-- Custom Monoline Ink-Trap Specimen Monogram (echoing reference alphabet) -->
+        <svg width="40" height="40" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <!-- d with horizontal capsule foot & ink-trap gusset -->
+          <path d="M35 12 V62" />
+          <path d="M35 46 H14 A6 6 0 0 0 14 58 H35" />
+          <path d="M35 42 C35 46 31 46 31 46 L35 46 Z" fill="currentColor" stroke="none"/>
+          <path d="M35 58 C35 62 39 62 39 62 L35 62 Z" fill="currentColor" stroke="none"/>
+          <!-- c open circular bowl with slashed accent -->
+          <path d="M68 28 A20 20 0 1 0 68 54" />
+          <path d="M56 58 L70 44" stroke-width="1.8" />
+        </svg>
+      </div>
+      <div class="brand-title-wrap">
+        <div class="brand">
+          <!-- Bespoke Monoline Ink-Trap Wordmark SVG -->
+          <svg class="wordmark-svg" viewBox="0 0 470 52" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="doom charts november 26">
+            <!-- d -->
+            <path d="M28 6 V42 M28 31 H10 A5.5 5.5 0 0 0 10 42 H28" />
+            <path d="M28 27 Q28 31 24 31 L28 31 Z" fill="currentColor" stroke="none"/>
+            <!-- o -->
+            <circle cx="52" cy="27" r="15" />
+            <line x1="39" y1="34" x2="65" y2="34" />
+            <!-- o -->
+            <circle cx="88" cy="27" r="15" />
+            <line x1="75" y1="34" x2="101" y2="34" />
+            <!-- m -->
+            <path d="M111 42 V13 M111 24 A10 10 0 0 1 131 24 V42 M131 24 A10 10 0 0 1 151 24 V42" />
+            <path d="M111 19 Q111 14 116 14 L111 14 Z" fill="currentColor" stroke="none"/>
+            <!-- divider dot -->
+            <circle cx="169" cy="27" r="2.2" fill="currentColor" stroke="none" />
+            <!-- c -->
+            <path d="M206 16 A15 15 0 1 0 206 38" />
+            <!-- h -->
+            <path d="M217 6 V42 M217 24 H237 A6 6 0 0 1 243 30 V42" />
+            <path d="M217 20 Q217 24 221 24 L217 24 Z" fill="currentColor" stroke="none"/>
+            <!-- a -->
+            <path d="M254 22 A13 13 0 0 1 278 22 V42 M278 32 H258 A5 5 0 0 0 258 42 H278" />
+            <path d="M278 28 Q278 32 274 32 L278 32 Z" fill="currentColor" stroke="none"/>
+            <!-- r -->
+            <path d="M291 42 V13 M291 25 A12 12 0 0 1 312 18" />
+            <path d="M291 18 Q291 13 296 13 L291 13 Z" fill="currentColor" stroke="none"/>
+            <!-- t -->
+            <path d="M324 8 V30 A12 12 0 0 0 347 30 M324 22 H343" />
+            <path d="M324 18 Q324 22 328 22 L324 22 Z" fill="currentColor" stroke="none"/>
+            <!-- s -->
+            <path d="M377 17 A11 8 0 0 0 358 21 C358 28 379 25 379 34 A11 9 0 0 1 356 38" />
+            <!-- / 26 -->
+            <line x1="395" y1="42" x2="407" y2="10" stroke-width="1.6" />
+            <!-- 2 -->
+            <path d="M414 21 A11 10 0 0 1 436 21 C436 28 424 31 416 32 A5 5 0 0 0 416 42 H436" />
+            <!-- 6 -->
+            <path d="M466 15 A14 14 0 0 0 444 26 V37 A5 5 0 0 0 449 42 H462 A5 5 0 0 0 462 32 H444" />
+          </svg>
+        </div>
+        <div class="subbrand" id="subbrandLine">Vol. 18 · November 2026 Top 40 · 16 Countries · 291 Tracks · Specimen Edition</div>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <a href="./index.html" class="btn">← All Crates</a>
+      <button type="button" class="btn" id="randomBtn" title="Pick a random album (R)">Random</button>
+      <button type="button" class="btn" id="wallToggleBtn" title="Open full 40-album Cover Wall (W)">Cover Wall</button>
+      <button type="button" class="btn" id="atlasBtn" title="View Points Curve & World Origin Index">Points &amp; Map</button>
+      <div class="stock-switch" id="stockSwitch" role="group" aria-label="Paper stock theme">
+        <button type="button" class="stock-btn active" data-stock="putty">Putty</button>
+        <button type="button" class="stock-btn" data-stock="vellum">Vellum</button>
+        <button type="button" class="stock-btn" data-stock="negative">Negative</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN SPLIT WORKSPACE -->
+  <div id="splitApp" class="app">
+    <aside class="sidebar" aria-label="Top 40 specimen index">
+      <div class="sidebar-controls">
+        <input type="search" id="searchInput" class="search-input" placeholder="Search artist, album, genre, country, track…" aria-label="Search November 2026 chart" />
+
+        <div class="tier-tabs" id="tierTabs" role="tablist" aria-label="Chart tier filters">
+          <button type="button" class="tier-btn active" data-tier="all" role="tab" aria-selected="true">All 40</button>
+          <button type="button" class="tier-btn" data-tier="top10" role="tab" aria-selected="false">Top 10</button>
+          <button type="button" class="tier-btn" data-tier="mid" role="tab" aria-selected="false">#11–25</button>
+          <button type="button" class="tier-btn" data-tier="lower" role="tab" aria-selected="false">#26–40</button>
+          <button type="button" class="tier-btn" data-tier="saved" role="tab" aria-selected="false" id="savedTabBtn">Saved (0)</button>
+          <button type="button" class="tier-btn" data-tier="stamped" role="tab" aria-selected="false" id="stampedTabBtn">Stamped (0)</button>
+        </div>
+
+        <div class="controls-grid">
+          <select id="countrySelect" class="select-ctrl" aria-label="Filter by country">
+            <option value="">All Countries (16)</option>
+          </select>
+          <select id="labelSelect" class="select-ctrl" aria-label="Filter by record label">
+            <option value="">All Labels</option>
+          </select>
+        </div>
+
+        <div class="ledger-status">
+          <span id="resultCount">Showing 40 of 40</span>
+          <span id="stampProgress">0 / 40 Stamped</span>
+        </div>
+      </div>
+
+      <div class="list" id="list" role="listbox" aria-label="November 2026 Top 40 releases"></div>
+    </aside>
+
+    <main class="detail" id="detail" aria-label="Selected album specimen sheet"></main>
+  </div>
+
+  <!-- FULLSCREEN COVER WALL -->
+  <section class="wall-view hidden" id="wallView" aria-label="November 2026 Cover Wall">
+    <div class="wall-header">
+      <div>
+        <h2 class="wall-title">Specimen Contact Sheet · 40 Plates</h2>
+        <div class="mono" style="font-size:11.5px;color:var(--ink-dim);">Click any cover to inspect its liner notes, tracklist, and Bandcamp stream.</div>
+      </div>
+      <button type="button" class="btn primary" id="closeWallBtn">Close Wall (Esc)</button>
+    </div>
+    <div class="wall-grid" id="wallGrid"></div>
+  </section>
+
+  <!-- POINTS CURVE & WORLD ORIGIN INDEX MODAL -->
+  <div class="modal-backdrop" id="atlasModal" role="dialog" aria-modal="true" aria-label="Points Distribution and World Origin Index">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div>
+          <h2 class="modal-title">Chart Points &amp; World Index</h2>
+          <div class="mono" style="font-size:11.5px;color:var(--ink-dim);">November 2026 · Published Dec 4, 2026 · Click any country or bar to jump</div>
+        </div>
+        <button type="button" class="btn sm" id="closeAtlasBtn">Close (Esc)</button>
+      </div>
+
+      <div>
+        <div class="section-kicker">
+          <span>01 · WORLD ORIGIN BREAKDOWN (16 COUNTRIES)</span>
+          <span id="atlasStampedSummary">0 / 40 LISTENED</span>
+        </div>
+        <div class="country-grid" id="countryGrid"></div>
+      </div>
+
+      <div>
+        <div class="section-kicker">
+          <span>02 · TOP 25 POINTS CURVE (DOMKRAFT #1 AT 30,100 PTS)</span>
+          <span>LOG-SCALED FOR LEGIBILITY</span>
+        </div>
+        <div class="points-chart" id="pointsChart"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HIGH-RES MUSEUM COVER LIGHTBOX -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged album artwork">
+    <div class="lightbox-inner">
+      <img id="lightboxImg" src="" alt="" referrerpolicy="no-referrer" />
+      <div class="lightbox-foot">
+        <span id="lightboxCaption"></span>
+        <button type="button" class="btn sm primary" id="closeLightboxBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+  (function () {
+    "use strict";
+
+    const CHART = [{"rank":1,"artist":"DOMKRAFT","album":"NIGHT SONGS","isNew":true,"points":30100,"genres":"Stoner, Doom, Psych","location":"Stockholm, Sweden","country":"Sweden","label":"Magnetic Eye Records","url":"https://domkraft.bandcamp.com/album/night-songs","bcType":"album","bcId":"875234094","artId":"1333117836","totalSec":2738,"tracks":[["Unnamed",410],["Lights on",309],["Aurora",334],["Void Runner",276],["Eclipse (Outlast the Night)",427],["Dead Rocket",345],["Tunnels",637]],"reviews":[{"text":"These days it seems there are many Stoner/Doom bands that sound similar you may not be able to differentiate them in an audio police lineup. With DOMKRAFT that is NEVER the case. Night Songs – The latest album is another first-rate release continuing their unique doomish sound. Terrific atmospheric heavy lumbering doom riffs accompanied by excellent clean vocals. Night Songs will take you on a nice extended audio quest with 7 killer tracks with the last one coming in over 10 minutes. You won’t get bored with this one. Sit back and let these guys take you to another doomed out dimension.","author":"Hugh Jones (The OG Metal Prophet, The Prophet’s Heavy Underground)"},{"text":"Delivering a massive batch of tone and fire, this album is cooking! Ready to crush as soon as the listener presses play, these songs have been preheated by a discography that any heavy music fan would welcome into their library. Stern and clean vocals mix into the sound bed in a slightly psychedelic way while the overall delivery is packed with endless groove. This album opens the door to a wide audience that should celebrate its arrival with excitement.","author":"Bobby Rayfield (Monuments In Ruin, Inherent Records, Mystery Pick)"},{"text":"DOMKRAFT infuses Stoner Metal with the power of Heavy Metal and the darkness of Doom Metal, all while preserving its hypnotic, psychedelic qualities. Listening to them, I imagine something like KING BUFFALO on steroids. The clear, harmonious vocals serve as a counterpoint to the raw, fuzz-drenched guitar tones. The tracks manage to strike a balance between crushing, heavy passages and a refined, delicate subtlety. If I’m not mistaken, Night Songs is the seventh album from DOMKRAFT, a band that has steadily risen in my estimation with each release, reaching the very top of my list this month.","author":"Thierry “Domkin-Kraft“ François (Metal Intégral)"},{"text":"Fiery Fuzzy Doom would be an easy way to sum up DOMKRAFT – NIGHT SONGS as the band goes a bit darker and introspective on this latest outing. That is the way of life these days a bit angrier and darker, then things in life happen and the form of catharsis is to feed it all into the music. DOMKRAFT shares with us a very strong gritty doom feeling and it is magnificent.","author":"Turbo (Rich & Turbo’s Heavy Half Hour)"}]},{"rank":2,"artist":"DOWN","album":"VOLUME V","isNew":true,"points":5096,"genres":"Sludge, Fuzz, Metal","location":"New Orleans, Louisiana, USA","country":"USA","label":"Nuclear Blast","url":"https://downofficial.bandcamp.com/album/volume-v","bcType":"album","bcId":"2230118987","artId":"3888899561","totalSec":3652,"tracks":[["The Myth",317],["Merciful Fate (feat. King Diamond)",420],["Turn Out The Lights",234],["The Message",278],["Causeway Grief",434],["Blood Oath",323],["They Walk The Night",426],["They Came From Dust",270],["Ozz",272],["Twice Told Tales",424],["Blood Oath (Edit)",254]],"reviews":[{"text":"The music of DOWN has a feel that is like that old worn weathered jacket that still fits. It carries many memories, and you put it on once and a while to feel good about yourself. On VOLUME V, the gents bring together an album that feels like a group of old friends jamming and having a good time. Hanging out drinking and smoking the night away putting together some heavy, bluesy, smokey sludge enjoyed best with good friends and a bottle or two.","author":"Turbo (Rich & Turbo’s Heavy Half Hour)"}]},{"rank":3,"artist":"GHOST PIPE","album":"THE AWAKENING","isNew":true,"points":4576,"genres":"Doom Metal, Heavy Psych, Stoner Rock","location":"Grand Rapids, Michigan, USA","country":"USA","label":"Black Doomba Records","url":"https://ghostpiperocks.bandcamp.com/album/the-awakening","bcType":"album","bcId":"3767535608","artId":"2304961750","totalSec":2734,"tracks":[["Karma Freak",323],["Wanderer",295],["Lunar Curse",379],["Spirit Speaks",365],["GAIA",252],["Book of Gemini",400],["Folklore",418],["Winds of the North",302]],"reviews":[{"text":"I wouldn’t want to make the other artists in GHOST PIPE jealous, but I was completely hooked by Allen Milbourne’s powerful voice, with its such distinctive timbre, complemented by a great dramatic flair as a performer. I absolutely love this singer! This undeniable asset made it easy to dive into the band’s universe, but it’s far from their only strength. For starters, there are also the backing vocals by Travis Federeau, which complement the lead vocals beautifully and make the listening experience all the more vibrant. Furthermore, I’m struck by the rich diversity of the tracks, which shift between doom atmospheres, passages with psychedelic undertones, and very intense, energetic surges. GHOST PIPE has a real talent for songwriting that is simultaneously complex and highly accessible. The Awakening is a total pleasure, from the first note to the last. What a brilliant debut full length!","author":"Thierry “Pipekin-T“ François (Metal Intégral)"}]},{"rank":4,"artist":"SONIC MOON","album":"IN LACK OF CLARITY","isNew":true,"points":3740,"genres":"Stoner Doom, Heavy Psych","location":"Aarhus, Denmark","country":"Denmark","label":"Ripple Music","url":"https://sonicmoondenmark.bandcamp.com/album/in-lack-of-clarity","bcType":"album","bcId":"1802050443","artId":"3641677885","totalSec":2605,"tracks":[["Weightlessness",352],["Stay Behind",318],["Remembrance",353],["Stasis",312],["Beneath You",519],["What Doesn't Bloom",262],["Eyes Wide Open",489]],"reviews":[{"text":"The Danish heavy doom merchants return with their second full-length, taking things in a darker and heavier direction. Seven extended compositions built around dense, hazy guitar riffs, massive grooves and soaring vocals that lift the music to another level. There’s a thick psychedelic atmosphere running throughout the album, but also plenty of melody and emotional depth. SONIC MOON balance crushing heaviness with hypnotic passages and expansive arrangements, creating a record that draws you in and keeps you there. A powerful, atmospheric release from a band that clearly knows how to combine weight, space and memorable songwriting.","author":"Marek (Dezarbuzator)"}]},{"rank":5,"artist":"GOATRIDERS","album":"SEASON OF SLUMBER","isNew":true,"points":3624,"genres":"Fuzz Rock, Psychedelic Rock, Stoner","location":"Linköping, Sweden","country":"Sweden","label":"Urskog Records","url":"https://goatriders.bandcamp.com/album/season-of-slumber","bcType":"album","bcId":"1186218039","artId":"832531938","totalSec":2110,"tracks":[["Season of Slumber",508],["Temple Like the Sun",451],["Totem to the Noise",506],["Murder//Mountain",645]],"reviews":[{"text":"It’s great to see GOATRIDERS back with a new album. I first came across the Linköping-Sweden based band with their previous LP, The Traveller, released in 2022. And I was instantly seduced by their heavy-psych rock with its very personal touch of pastoral fantasy. In this new chapter, their distinctive and captivating sound takes a more sinuous, dark, and mysterious turn. The four long tracks that make up SEASON OF SLUMBER, with their false chaotic structures, transport the listener into the heart of a fantastic world using a heavy dose of incisive but precise riffs, hypnotic fuzz tones, and charming vocal lines that evoke both 60’s acid rock vibes and the experimental wanderings that followed. For me, it’s an absolute standout of 2026.","author":"Jay Baner (La Capsule Stoner)"}]},{"rank":6,"artist":"UMBILICUS","album":"AMBIGUOUS","isNew":true,"points":3168,"genres":"Seventies Rock","location":"Tampa, Florida, USA","country":"USA","label":"Listenable Insanity Records","url":"https://umbilicusband.bandcamp.com/album/ambiguous","bcType":"album","bcId":"3999804317","artId":"2214042108","totalSec":1270,"tracks":[["Take Off",192],["Lord Stormbrew",155],["Prelude: Eternity",424],["Winter’s Warmth",268],["Magus Stellarum",231]],"reviews":[{"text":"UMBILICUS brings us an EP of five tracks that is the closest to 70’s rock classics than maybe any band has delivered in a very long time with Ambiguous. All without any of the songs being re-tread of days gone by or copy and paste bullshit. These guys get it: from the tone, the writing, the playing…pretty much everything. You like Deep Purple? Check. You a Zeppelin guy or gal? Got you. Grand Funk your thing? Well, gotcha covered there too. The fact that the band all come from the Death Metal world somehow makes this collection even better. Killer stuff.","author":"Rich Piva (Musipedia of Metal, FuzzDoomRip, Rich & Turbo’s Heavy Half Hour)"}]},{"rank":7,"artist":"OCEANLORD","album":"ETERNAL TRAGEDY","isNew":true,"points":2860,"genres":"Doom, Psych","location":"Melbourne, Australia","country":"Australia","label":"Self-released","url":"https://oceanlord.bandcamp.com/album/eternal-tragedy","bcType":"album","bcId":"3671113816","artId":"4016878327","totalSec":2316,"tracks":[["Eternal Tragedy",372],["Castles",329],["Red Sand",335],["Aurora Oceania",55],["Call The End",287],["Burial",347],["Unkind",279],["Escape",312]],"reviews":[{"text":"OCEANLORD continue to rule the seas of Down Under with their amazing second record, Eternal Tragedy. The band has perfected their brand of psych-tinged atmospheric doom without letting up on any of the heaviness. A gigantic sounding album that has taken both the band’s playing and songwriting to the next level. This set of songs will have them ruling the Australian doom empire on both sea and land, with the world next to conquer.","author":"Rich Piva (Musipedia of Metal, FuzzDoomRip, Rich & Turbo’s Heavy Half Hour)"}]},{"rank":8,"artist":"WAX WIZARD","album":"VOID UNTIL ABYSS FOREVER","isNew":true,"points":2805,"genres":"Doom","location":"Houston, TX","country":"USA","label":"Self-released","url":"https://waxwizard.bandcamp.com/album/void-until-abyss-forever","bcType":"album","bcId":"1230846790","artId":"444816533","totalSec":2405,"tracks":[["Void Until Abyss",535],["Blood and Black Lace",333],["Helix",333],["Waxina",227],["I Lie",400],["Spahn (I Am the Law)",39],["Wizard Flip",538]],"reviews":[{"text":"The second album from Houston’s WAX WIZARD sees the young quartet upping their songwriting game and infusing their riffs with memorable hooks and vocals that go from syrupy-sweet R&B falsettos to blackened hardcore screams within a single breath… and somehow it works… gloriously. That ability to bring new life and influence into the doom realm makes WAX WIZARD a real band to watch.","author":"Ben Bellum (The Greatest Thing You’ve Never Heard)"}]},{"rank":9,"artist":"KRAKE","album":"HEUTE: KRAKE","isNew":true,"points":2688,"genres":"Stoner Rock","location":"Berlin, Germany","country":"Germany","label":"Noisolution","url":"https://krake.bandcamp.com/album/heute-krake","bcType":"album","bcId":"3681753247","artId":"3817369932","totalSec":2741,"tracks":[["Alle Machen Was Sie Wollen",322],["Flocati Speed Bomb",392],["High Green Acid Desert Mother Mammoth King",277],["Loch",342],["Rein Rein Rein",258],["Diamond Tears",546],["Midnight Express",332],["The Jam",272]],"reviews":[{"text":"KRAKE is a trio from Berlin who is making big waves with their debut full-length album Heute: KRAKE, a whirlwind of a release that brilliantly highlights their multifarious, riff-driven sound. With lyrics that vacillate between German and English, KRAKE moves with serpentine fluidity among alternative rock, stoner, doom, and punk tones with a dash of classic heavy metal swagger across eight distinct tracks. The mix is crisp, giving the overall sound a modern feel, but the organic nature of the band’s creative expression and unwillingness to linger too long in any one genre box are infinitely more noticeable. However, my favorite thing about Heute: KRAKE is its standout energy and irresistible catchiness that remains constant from start to finish. If you’re not up and moving before the end of Track One, go back and try again.","author":"Stephanie Zalta (DoomCakes, Screaming From The Heavy Underground)"}]},{"rank":10,"artist":"MOONBATHER","album":"HEAVY AS THE SUN","isNew":true,"points":2340,"genres":"Doom, Stoner, Grunge","location":"Victoria, British Columbia","country":"Canada","label":"Self-released","url":"https://moonbather666.bandcamp.com/album/heavy-as-the-sun","bcType":"album","bcId":"1403011723","artId":"1698203853","totalSec":1290,"tracks":[["Wharfinger",315],["Space Caravan",208],["Putrescence",228],["Heavy as the Sun",277],["Smoke Jumper",262]],"reviews":[{"text":"With HEAVY AS THE SUN, the Canadian band hailed from Victoria, British Columbia, MOONBATHER presents his second EP consisting of five tracks that primarily draw on elements of stoner and doom metal. While the band does not seek to stray from the codes of these genres, it nonetheless stands out for its raw sound and, above all, its organic approach that sets it apart. This sensation is enhanced by Jacob Arnett’s distinctive vocal tone. It’s the kind of voice I’m particularly fond of, and I think it adds a great deal here by bringing a touch of grunge to the overall sound. This is really a great album that leaves us eager to see the band again, next time, perhaps, with a full-length LP.","author":"Jay Baner (La Capsule Stoner)"}]},{"rank":11,"artist":"CULT OF LUNA","album":"IN THE SHADOW OF YOUR SHADOW","isNew":true,"points":2149,"genres":"Post-Metal, Atmospheric Sludge, Progressive Metal","location":"Umeå, Västerbotten, Sweden","country":"Sweden","label":"Red Crk Recordings","url":"https://cultofluna.bandcamp.com/album/in-the-shadow-of-your-shadow","bcType":"album","bcId":"259791786","artId":"1389206366","totalSec":4289,"tracks":[["In the Shadow of Your Shadow",454],["Sadness Will Reign (feat. Joe Duplantier)",287],["Landby",163],["Breach",736],["The Rift",475],["A Way Back",357],["One More Day (feat. David Eugene Edwards)",709],["From Grey to Black",397],["Burial",711]],"reviews":[{"text":"What gets me every time with CULT OF LUNA is how something so overwhelmingly heavy can feel so deeply intimate. In The Shadow of Your Shadow hits me on a visceral level, but it’s the melancholy lurking beneath those colossal riffs that really gets under my skin. I find myself equally drawn to the quieter, vulnerable moments and the sheer physical force of their crushing crescendos.","author":"Svempa ‘Doomsday Jesus’ Alveving (Cries From The Underworld)"}]},{"rank":12,"artist":"MOUNTAIN OF MISERY","album":"IV: THE MONOLITH","isNew":true,"points":1881,"genres":"Stoner Doom, Heavy Psych","location":"Wrocław, Poland","country":"Poland","label":"Electric Witch Mountain Recordings","url":"https://mountainofmisery.bandcamp.com/album/iv-the-monolith","bcType":"album","bcId":"2932065503","artId":"3037921347","totalSec":2294,"tracks":[["Of Winter Dawn",433],["The Other Space",330],["Down the Hill",286],["Traveler of a Fading Land",391],["Horizon",320],["Out of the Void",534]],"reviews":[{"text":"Six tracks of seriously heavy, guitar-driven goodness! Kamil Ziółkowski knows exactly how to build tension and work with weight. Thick, meaty riffs, a rumbling bass, powerful drumming and layers of guitars combine to create a massive wall of sound, topped with Kamil’s unmistakable, laid-back vocal style. There’s plenty of crushing heaviness here, but also psychedelic space, melancholy and atmospheric passages that give the music room to breathe before the next wave of riffs hits. A cohesive, beautifully sounding album that delivers from beginning to end. MOUNTAIN OF MISERY brings another excellent dose of Polish heaviness!","author":"Marek (Dezarbuzator)"}]},{"rank":13,"artist":"BURNT WITCH","album":"BURNT WITCH","isNew":true,"points":1870,"genres":"Stoner, Doom, Metal","location":"Jackson, Tennessee, United States","country":"USA","label":"Self-released","url":"https://burntwitch.bandcamp.com/album/burnt-witch","bcType":"album","bcId":"1391461366","artId":"1228573317","totalSec":5401,"tracks":[["Tied to the Stake",58],["Burnt Witch",407],["Druglust",433],["Memento",339],["Moonlit Crypt",97],["Gravedigger",399],["Haitian Queen",430],["Vulture",328],["Ghosts of the Delta",296],["Moonlit Crypt/Gravedigger-Live (Digital Exclusive)",483],["Dopelich-Live (Digital Exclusive)",319],["Bastard-Live (Digital Exclusive)",348],["Glass Eye-Live (Digital Exclusive)",629],["Ghosts of the Delta-Live (Digital Exclusive)",353],["Burnt Witch-Live (Digital Exclusive)",482]],"reviews":[{"text":"Considering the slow grooves and the aforementioned fuzz that drips off the notes, there is a stoner feel to this album but, thankfully, it’s also filled with some extreme elements, particularly with the vocals. Although there are plenty of cleans (which sound great), there are some growls/screams and they are exciting as they are effective. I love it when bands take a stoner doom route but make it more aggressive—BURNT WITCH has absolutely nailed this.","author":"Justin Wittenmeier (DoomedForMetal)"}]},{"rank":14,"artist":"GREYBORN","album":"INSOLUBLE","isNew":true,"points":1620,"genres":"Alternative Metal, Heavy Psych","location":"Limoges, France","country":"France","label":"Mrs. Red Sound","url":"https://greyborn.bandcamp.com/album/insoluble-3","bcType":"album","bcId":"1687419242","artId":"361658524","totalSec":2340,"tracks":[["Lonely Promises",426],["Insoluble",279],["Daffodils & Aftermaths",418],["Silk Parade",306],["Cold Metal Bowels",275],["Sulfur Seeding",336],["Ghost Pelt",300]],"reviews":[{"text":"GREYBORN combines stoner rock, alternative metal, and heavy psych tones to create evocative, divergent moods. The seven tracks on their debut full-length album, Insoluble, are driven by sharp contrasts, gracefully moving among crushing metal weight, dreary atmospheres cloaked in palpable fog, energetic bursts, haunting trepidation, and dreamy respites. All the while, GREYBORN‘s vocalist delivers hair-raisingly powerful melodies from behind the drum kit. With all these poignant dynamics at play, it’s no surprise that Insoluble’s strongest quality is the sum of its parts: deeply moving, unfettered emotional expression.","author":"Stephanie Zalta (DoomCakes, Screaming From The Heavy Underground)"}]},{"rank":15,"artist":"THE BLACK FURS","album":"SLAUGHTERHOUSE LP","isNew":true,"points":1320,"genres":"Blues, Psych, Garage, Punk, Stoner","location":"Argentina","country":"Argentina","label":"Self-released","url":"https://theblackfurs.bandcamp.com/album/slaughterhouse-lp","bcType":"album","bcId":"458080022","artId":"780366703","totalSec":2424,"tracks":[["Violator",244],["Your Mouth Spits Dead Flowers",292],["Intoxication Blues",177],["(I Don't Care If ) I'm Born To Lose",140],["Wild Cherry",270],["Five Years Dream",149],["Journey Through Our Minds",159],["Can't Get Out Of The Blues",302],["The Plague",505],["Eucalyptus Tree",186]],"reviews":[{"text":"They are back! Those filthy bastards from Argentina’s heavy underground. We’re talking about THE BLACK FURS! Those crazies that have been spreading their particular brand of sleazy, feedback drenched death blues since 2015. Remember when Stereophonic Freak Out Vol.1 crashed into the Number one on the Doom Charts back in August 2019? And their return with the bluesier and nastier Songs About Lust And Self Destruction in 2024? Well, they have now put out Slaughterhouse LP, a ten-track slab of extremely dirty blues, garage rock filth, psychedelic sleaze and stoner grime grooves. Snarling guitars, pounding rhythms, whirling harmonica and a gritty atmosphere, this is the kind of rock ‘n roll that has had its brakes cut! Raw, swaggering and drunk on chaos! They are back and sill wallowing in the dirt, THE BLACK FURS are positively caked! And we wouldn’t want it any other way…","author":"Joop Konraad (Stoner HiVe)"}]},{"rank":16,"artist":"ELECTRIC VALLEY","album":"ECHO","isNew":true,"points":1242,"genres":"Heavy Rock, Stoner Rock, Heavy Psych","location":"Madrid, Spain","country":"Spain","label":"Small Stone Records","url":"https://smallstone.bandcamp.com/album/echo","bcType":"album","bcId":"2124699597","artId":"703678004","totalSec":2417,"tracks":[["Gata",373],["Strange Land",286],["The Colony",477],["The Asteroid",245],["Oceano",329],["Ancient Monolith",284],["Echo",423]],"reviews":[{"text":"ELECTRIC VALLEY give us tons of things to love about the new album Echo. The band lays down some serious stoner rock swagger with a mighty dose of bluesy heavy psych woven throughout. The album doesn’t feel traditional or predictable; there’s an unrestrained, almost carefree quality to it, like a band letting its ideas flow wherever the music takes them. The vocals are a major highlight, ranging from clean to a John Garcia-esque grit when the music calls for extra weight. ELECTRIC VALLEY leave plenty of room for spontaneity while keeping the listener glued to the speakers.","author":"Jon McGough (Stoner Rock Army, Stoner HiVe, Outlaws Of The Sun)"}]},{"rank":17,"artist":"REDWOOD","album":"SLOWLANE PT. 1","isNew":true,"points":1168,"genres":"Stoner Rock, Heavy Psych","location":"California, USA","country":"USA","label":"Self-released","url":"https://redwooddoom.bandcamp.com/album/slowlane-pt-1","bcType":"album","bcId":"1056428206","artId":"240344122","totalSec":1891,"tracks":[["SLOWLANE",233],["PEACE AND WAR PT. 1",276],["PEACE AND WAR PT. 2",277],["SUNSET",452],["SPARK PLUGS",308],["GASOLINE",345]],"reviews":[{"text":"Despite the title, REDWOOD’s speeds are far too excessive for the slow lane. They’re churning out releases at light speed, without sacrificing an ounce of quality, and with no signs of burning out. For those unfamiliar, REDWOOD have a thick, fuzz-drenched wall of psychedelia combined with earthy stoner grooves that make for one helluva exciting ride. Slowlane Pt.1 (that’s right, there’s a Pt.2 as well) is the perfect companion for road trips and space truckin’ across the universe, so hold on tight.","author":"Jon McGough (Stoner Rock Army, Stoner HiVe, Outlaws Of The Sun)"}]},{"rank":18,"artist":"SON OF BOAR","album":"THE HAND THAT REIGNS","isNew":true,"points":1080,"genres":"Doom, Sludge Metal","location":"Bradford, UK","country":"UK","label":"Pale Wizard Records","url":"https://sonofboar.bandcamp.com/album/the-hand-that-reigns","bcType":"album","bcId":"1010438211","artId":"3070184427","totalSec":2396,"tracks":[["El Jefe",554],["In the Eyes of Hatred",479],["Lord Dope",481],["Warning of the Witch",882]],"reviews":[{"text":"SON OF BOAR dropped a colossal slab of heavy music with their second studio album The Hand That Reigns. This release includes four longer-form tracks that build stormy intensity within vast and open atmospheres. This foundation provides plenty of breathing room, allowing each song to journey through what seems like the entire spectrum of heavy music: groove metal, stoner metal, and doom dotted with trepidatious desert psych oases. And, while the crushing riffs and gruff vocals could easily seem aggressive, they’re anything but at their core. In fact, The Hand That Reigns was written during a time when each member of SON OF BOAR was struggling with personal challenges, and the resulting turbulence, endurance, and resilience bleeds through each track.","author":"Stephanie Zalta (DoomCakes, Screaming From The Heavy Underground)"}]},{"rank":19,"artist":"SKYJOGGERS","album":"FRAG NICHT NACH SONNENSCHEIN","isNew":true,"points":1026,"genres":"Psychedelic, Stoner, Space, Rock","location":"Tampere, Finland","country":"Finland","label":"Sound Of Liberation Records","url":"https://skyjoggers.bandcamp.com/album/frag-nicht-nach-sonnenschein?ref=heavyblogisheavy.com","bcType":"album","bcId":"2136402374","artId":"1583321045","totalSec":2597,"tracks":[["Harbor (Liquid Copper)",462],["Bonobo Space Station",807],["IX. Epäilys",439],["Ancient Steel (album version)",889]],"reviews":[{"text":"True to form, this album brings forth a new documentation of unrelenting, mind-melting psychedelics. Imagine being caught in a vortex of sound and light. Complete loss of control pulls the body forward into a kaleidoscope of beautiful and ever changing molecules. Timelessly travelling, it moves beyond dimensions previously known and welcomes our arrival on the other side. An experience recommended for others who seek the heaviest trip available through our galaxy.","author":"Bobby Rayfield (Monuments In Ruin, Inherent Records, Mystery Pick)"}]},{"rank":20,"artist":"ELM SUN","album":"YIN","isNew":true,"points":1016,"genres":"Stoner Rock, Desert Rock","location":"New York, New York, USA","country":"USA","label":"Self-released","url":"https://elmsun1.bandcamp.com/album/yin","bcType":"album","bcId":"13037012","artId":"3986577267","totalSec":1353,"tracks":[["Space Dust",230],["Falling Faster",224],["Pink Void",285],["Pistola",194],["Driftwood pt 1",179],["Driftwood pt 2",241]],"reviews":[{"text":"ELM SUN is a trio from Staten Island, and Yin is six songs in 22 minutes. It is awesome from start to finish. The guitar tone is wicked all the way through, and nothing here is predictable. The riffs keep you guessing, and there is a progressive side to how these songs move. Space Dust opens it with that tone right up front, Falling Faster is upbeat, Pink Void is mid-paced with a darker, stranger feel, and it closes with Driftwood in two parts. The vocals sit right in the music instead of sticking out on top of it, and Ricky Vega has a classic 70s rock ring to his tone that I really love. It all works together. Nothing feels separate.","author":"Michael D’Amato (Playgroundz Rocks, D’Amato Production)"}]},{"rank":21,"artist":"SIXYEARHEX","album":"LIMINAL SPACE CADET","isNew":true,"points":894,"genres":"Rock, Nineties, Grunge, Doom","location":"North Wilkesboro, North Carolina, USA","country":"USA","label":"Self-released","url":"https://sixyearhex.bandcamp.com/album/liminal-space-cadet","bcType":"album","bcId":"2446979433","artId":"442597911","totalSec":2079,"tracks":[["Midnight Incantation",285],["Control",261],["Original Sin",294],["All Is Well",308],["When The Darkness Shines",206],["Existential Blues",293],["God Luck And Good Speed",225],["Exile",207]],"reviews":[{"text":"They call it doom pop themselves… But these two SIXYEARHEX crazies from North Carolina invite the listeners into a world where nineties alternative, a hazy grungy spirit and a rumbling force of heavy rock meet up to make you nod. That universal nod is ever present, thanks to the doom touches and the desert drenched grooves. Fuzz heavy riffs counter melodic passages effortlessly and as you traverse their universe, you often feel like you are on the verge of a great discovery. Infectious hooks and thoughtful dynamics are ever present, and songs like Control or When The Darkness Shines will surely spark a chord in the heart of every heavy rock loving fiend. Just like the All Is Well chug and the vocals that are allowed to extend outwards. Just like the entire closing song Exile. Expansive and with the right amount of paradoxical energy to leave you hanging somewhere between cosmic daydream and full blown sonic head-trip… Either way; you won’t be in any hurry to find your way back!","author":"Joop Konraad (Stoner HiVe)"}]},{"rank":22,"artist":"CERVUS","album":"AXIS","isNew":true,"points":882,"genres":"Desert Rock, Heavy Psych, Stoner Doom","location":"Amsterdam, Netherlands","country":"Netherlands","label":"Self-released","url":"https://cervustheband.bandcamp.com/album/axis","bcType":"album","bcId":"4158170368","artId":"2320488627","totalSec":3286,"tracks":[["Black Masquerade",290],["Burning Legacy",255],["Giantess",252],["Fading From View",311],["Roamer",293],["Harbinger of Rain",152],["Faces of Evil",495],["Beneath the Waves",509],["Remember My Name",545],["Golden Arms",184]],"reviews":[{"text":"For a debut album AXIS is as strong as it can get. CERVUS has been around for a few years dropping some ep’s and honing their sound, taking the Stoner Rock and Psychedelic Doom groove to meld and twist into something of their own. A breathy vocal atmosphere surrounded by heavy fuzz and gritty riffs. A multiple listen album.","author":"Turbo (Rich & Turbo’s Heavy Half Hour)"}]},{"rank":23,"artist":"SILVERTOMB","album":"THE INTERPRETATION OF NIGHTMARES","isNew":true,"points":864,"genres":"Metal, Doom, Gothic, Hardrock","location":"Brooklyn, New York","country":"USA","label":"Steamhammer","url":"https://silvertomb.bandcamp.com/album/the-interpretation-of-nightmares","bcType":"album","bcId":"1550574399","artId":"423527628","totalSec":1973,"tracks":[["Brain Matter / No God",204],["Ascension",57],["Graves In The Sky",314],["You Know",205],["Prayer For The Paranoid",273],["Distorted",286],["No Way To Live",307],["When Will You Learn?",327]],"reviews":[{"text":"The new SILVERTOMB albums sees the all-star formation turn into a full fledged band. Formed by former Type O Negative/Danzig members Kenny Hickey (vocals, guitar) and Johnny Kelly (drums) they have invited Joe James (guitar, ex-Agnostic Front), Hank Hell (bass, ex-Sheer Terror) and Aaron Joos (guitar, keyboards, Awaken The Shadow) to bring to life their second album The Interpretation of Nightmares. A brooding blend of doom metal, gothic melancholy and hazy psych. Equal Sabbath riffage and Floydian atmospheres. Turning grief, addiction, mortality and psychological strife into an intensely personal journey. Honest, melodic and with such a captivating pacing that you cannot stop listening. Heartfelt and haunting, this is how it sounds when demons refuse to go to sleep and the ghosts of yesterday drink until there’s no tomorrow. The Interpretation of Nightmares feels like an invitation to get lost inside of them…","author":"Joop Konraad (Stoner HiVe)"}]},{"rank":24,"artist":"RATTUS RATTUS","album":"SONIC LIMBO","isNew":true,"points":784,"genres":"Punk, Stoner, Sludge","location":"Passau, Germany","country":"Germany","label":"Self-released","url":"https://rattusrattus666.bandcamp.com/album/sonic-limbo","bcType":"album","bcId":"3859511629","artId":"3122154962","totalSec":1810,"tracks":[["Cicada",241],["Rotten Generation",300],["Cloak & Dagger",204],["Reprise",88],["Peel off the Crust",260],["Proximo",233],["Wretch",359],["Rat Mobile",125]],"reviews":[{"text":"If a band drops the Melvins name as an influence, my ears immediately perk up. Hailing from Passau in Lower Bavaria, Germany, RATTUS RATTUS consists of brothers Matt and Luke. Since forming in 2026, the duo has embraced a stripped-down two-piece approach to heavy music, unleashing massive down-tuned riffs, so low they practically hit the floor combined with pummeling drums, and a raw, feral energy as if their lives depend on it. Their debut Sonic Limbo is packed with raw, blown-out heaviness, and standout track Wretch could almost pass for a long-lost King Buzzo riff monster. Good news: a vinyl edition is on the way.","author":"JRemco van Hattum (Riffsniffer)"}]},{"rank":25,"artist":"GORDO","album":"GORDO","isNew":true,"points":756,"genres":"Stoner Rock, Desert Rock","location":"Utrecht, Netherlands","country":"Netherlands","label":"Self-released","url":"https://gordo4.bandcamp.com/album/gordo","bcType":"album","bcId":"432219722","artId":"3380525507","totalSec":1762,"tracks":[["Introducing",38],["Geezer Williams",368],["Hyperspace 66",406],["Macho Picchu",248],["Plains",400],["Lost",302]],"reviews":[{"text":"Dutch stoner rock quintet GORDO leaves no doubt that they’re poised to become mainstays in the heavy underground by utilizing a “no-nonsense, fuzz-loaded sound” that hearkens the listener back to the golden age of late 90s/early 00s stoner rock. The five songs on the band’s self-titled debut EP cover an immense amount of ground, beginning with spaced-out, blues-infused stoner that conjures the spirits of both Kyuss and Sleep before morphing into vibrant 70s proto metal and psychedelic sounds. Despite the incredible variety on the EP, the powerfully hypnotic quality of GORDO‘s sound remains constant. Whether it be a head nod-inducing groove, trippy and hazy atmospheres, or sweet and serene reprieves, the band effortlessly holds listener engagement. With an introductory EP that has the flow, quality, and diversity of a meticulously planned full-length album, GORDO makes an unforgettable first impression that leaves the listener craving more.","author":"Stephanie Zalta (DoomCakes, Screaming From The Heavy Underground)"}]},{"rank":26,"artist":"STRANGE HORIZON","album":"THE PLAGUE IS WATCHING","isNew":true,"points":null,"genres":"Jazz, Oakland","location":"Bergen, Norway","country":"Norway","label":"Self-released","url":"https://strangehorizon.bandcamp.com/album/the-plague-is-watching","bcType":"album","bcId":"1621941805","artId":"163311601","totalSec":2525,"tracks":[["I Menneskehetens Hus",663],["Endless Marshes",542],["All Faded Living",371],["The Plague is Watching",949]],"reviews":[]},{"rank":27,"artist":"DOZER","album":"REFLECT TO REWIND: A RARITIES COLLECTION","isNew":true,"points":null,"genres":"Jazz, Oakland","location":"Borlänge, Sweden","country":"Sweden","label":"Self-released","url":"https://dozerofficial.bandcamp.com/album/reflect-to-rewind-a-rarities-collection","bcType":"album","bcId":"1400614214","artId":"1151519486","totalSec":4177,"tracks":[["Exoskeleton (Part I)",215],["Day Of The Rope",261],["Down",227],["Dumper Dumper",291],["Twilight Sleep",221],["The Phantom",353],["Infinity x 10",379],["Sonic Reducer",198],["Typhoon",123],["Sub Ethna",404],["Mongoloid",223],["The Wreck",180],["The Cruise Might Have Been Too Much",327],["Lazering The Vault",280],["Bitchin'",495]],"reviews":[]},{"rank":28,"artist":"KITA","album":"IKUINEN","isNew":true,"points":null,"genres":"Jazz, Oakland","location":"Finland","country":"Finland","label":"Self-released","url":"https://kitadoom666.bandcamp.com/album/ikuinen","bcType":"album","bcId":"3831283354","artId":"936816869","totalSec":3210,"tracks":[["Tyhjiöpommi",348],["Voyager III",557],["Ota minut, Avaruus",448],["Hulluus & rohkeus",512],["Peilimaa",374],["Genius Malignus",497],["Ikuinen",474]],"reviews":[]},{"rank":29,"artist":"CITIZEND","album":"DOOMSVILLE","isNew":true,"points":null,"genres":"Jazz, Oakland","location":"Gothenburg, Sweden","country":"Sweden","label":"Self-released","url":"https://citizendmusic.bandcamp.com/album/doomsville-2","bcType":"album","bcId":"2081697621","artId":"714356409","totalSec":2540,"tracks":[["Road to Doomsville",243],["Lonely Rider",225],["Thick Black Smoke",33],["Dig Deep",223],["Hangman's Hymn",321],["The Reckoning",207],["Eternal Machine",253],["Order of the Sun",252],["More",206],["Brand New Day",30],["Leave the Light Out",286],["Walking on Water",261]],"reviews":[]},{"rank":30,"artist":"FIMIR","album":"COSMIC HEAVY DOOM","isNew":true,"points":null,"genres":"Jazz, Oakland","location":"Finland","country":"Finland","label":"Self-released","url":"https://fimir.bandcamp.com/album/cosmic-heavy-doom","bcType":"album","bcId":"1392707447","artId":"1993686459","totalSec":2583,"tracks":[["Necronaut",44],["Pain Of The World",538],["Old Master",453],["Northern Book Of The Dead",279],["Attack Of A God",172],["Snakepipe Hollow",914],["The Eternal Cosmic Judgement And Collapse Of Stars",183]],"reviews":[]},{"rank":31,"artist":"ROSETTA","album":"TEMPORAL LAPSE","isNew":true,"points":null,"genres":"Jazz, Oakland","location":"Philadelphia, Pennsylvania","country":"USA","label":"Self-released","url":"https://theanaesthete.bandcamp.com/album/temporal-lapse-3","bcType":"album","bcId":"728347445","artId":"819380105","totalSec":2910,"tracks":[["Curl Up and Deny",480],["The Winepress",347],["Dvora",413],["Self-Dealing Position",442],["The Native Hue of Resolution",479],["The Pale Cast of Thought",376],["Ribbon of Dawn",373]],"reviews":[]},{"rank":32,"artist":"SANTA SATIVA","album":"COMUNION CANNABICA","isNew":true,"points":null,"genres":"Jazz, Oakland","location":"Monterrey, Mexico","country":"Mexico","label":"Self-released","url":"https://santasativa.bandcamp.com/album/comuni-n-cann-bica","bcType":"album","bcId":"3806412977","artId":"3506497842","totalSec":1045,"tracks":[["Santa Sativa",359],["Profeta Indica",389],["Comunión Cannábica",297]],"reviews":[]},{"rank":33,"artist":"JUPITER CYCLOPS","album":"ONE EYE OPENS","isNew":true,"points":null,"genres":"Hard Rock, Heavy Metal, Jazz, Oakland","location":"Phoenix, Arizona","country":"USA","label":"Self-released","url":"https://jupitercyclops.bandcamp.com/album/one-eye-opens","bcType":"album","bcId":"441342581","artId":"57520626","totalSec":2217,"tracks":[["Prelude",70],["Who Are They Foolin'",267],["Snakes",188],["Roll On Slow",241],["The Way It Was",286],["High Level Devil",228],["Heavy Phase",207],["The Initiates",461],["One Eye Opens",269]],"reviews":[]},{"rank":34,"artist":"HYDRA","album":"SIGN OF THE WITCH","isNew":true,"points":null,"genres":"Jazz, Doom Metal, Oakland","location":"Poland","country":"Poland","label":"Self-released","url":"https://hydra666.bandcamp.com/album/sign-of-the-witch","bcType":"album","bcId":"1289407874","artId":"63273150","totalSec":2173,"tracks":[["Intro",79],["Cold Lady",211],["Wicked Dance",332],["Lost in Hell",192],["Lucifer Symphony",229],["Sign of the Witch",354],["Burn and Die",317],["Heroes of Doom",459]],"reviews":[]},{"rank":35,"artist":"MUSHROOM BEARD","album":"MUSHROOM BEARD","isNew":false,"points":null,"genres":"Hard Rock, Jazz, Metal, Psychedelic Rock","location":"England, UK","country":"UK","label":"Self-released","url":"https://mushroombeard.bandcamp.com/album/mushroom-beard","bcType":"album","bcId":"4289937882","artId":"1249936914","totalSec":2791,"tracks":[["March of the Shroom Elephant",437],["Elden Beard",634],["Bringer",298],["Speech of Leaf and Beard",412],["Fungal Haze",452],["Khala-Shai",558]],"reviews":[]},{"rank":36,"artist":"SICKWOOD","album":"MAY THE SURFACE BE CONDEMNED","isNew":true,"points":null,"genres":"Jazz, Oakland","location":"Rome, Italy","country":"Italy","label":"Self-released","url":"https://sickwood.bandcamp.com/album/may-the-surface-be-condemned","bcType":"album","bcId":"1019256806","artId":"150466310","totalSec":1937,"tracks":[["Vultures",336],["Sickwood",414],["N.N.",90],["Persefone",358],["Ecate",269],["Furies Wrath",470]],"reviews":[]},{"rank":37,"artist":"HÄXMÄSTAREN","album":"SKUGGOR DEL 1","isNew":true,"points":null,"genres":"Jazz, Oakland","location":"Gothenburg, Sweden","country":"Sweden","label":"Self-released","url":"https://haxmastaren.bandcamp.com/album/skuggor-del-1-2","bcType":"album","bcId":"1006764632","artId":"2626424107","totalSec":1030,"tracks":[["Shadows of the Black Sun",318],["Kill the Light",231],["Skuggor",481]],"reviews":[]},{"rank":38,"artist":"SERIAL HAWK","album":"WHITE SANDS","isNew":true,"points":null,"genres":"Jazz, Oakland","location":"Seattle, Washington","country":"USA","label":"Self-released","url":"https://serialhawk.bandcamp.com/album/white-sands","bcType":"album","bcId":"1558318674","artId":"2981385247","totalSec":2425,"tracks":[["Mirage",650],["Pretending",591],["White Sands",393],["Abandoned Memory",303],["Floating In Time",488]],"reviews":[]},{"rank":39,"artist":"JASON WALKER’S GRAVITY AMPLIFIERS","album":"JASON WALKER’S GRAVITY AMPLIFIERS","isNew":true,"points":null,"genres":"Jazz, Oakland","location":"San Ramon, California","country":"USA","label":"Ripple Music","url":"https://ripplemusic.bandcamp.com/album/jason-walkers-gravity-amplifiers","bcType":"album","bcId":"1976311522","artId":"1063153709","totalSec":3106,"tracks":[["Ariel",246],["Beyond The Veil",281],["The Guardian",424],["Powerful Lie",196],["Can't Erase",376],["Be Alone",481],["Help (Along the Way)",313],["On Our Own",329],["Rock of Earth",460]],"reviews":[]},{"rank":40,"artist":"ASTRAL CONSTRUCT","album":"THE EXOPLANETARY DIVERSIONS","isNew":true,"points":null,"genres":"Jazz, Heavy Progressive Space Rock, Oakland","location":"Colorado Springs, Colorado","country":"USA","label":"Self-released","url":"https://astralconstruct.bandcamp.com/album/the-exoplanetary-diversions","bcType":"album","bcId":"124853101","artId":"373285405","totalSec":2432,"tracks":[["Three Moons",417],["Third Launch",320],["Through Ether and Desolation",407],["Crimson",492],["Black Star Bloom",356],["Heart Shaped Box",440]],"reviews":[]}];
+
+    /* =========================================================================
+     * BESPOKE MONOLINE INK-TRAP SVG GLYPH ENGINE (0–9)
+     * Hand-drafted directly from the attached 36daysoftype putty specimen:
+     * - Monoline strokes + concave solid-ink gusset fillets
+     * - Slashed 0, wide-footed 1, capsule-base 2 & 6, capsule-top 9, corner-trapped 7
+     * ========================================================================= */
+    const DIGIT_GLYPHS = {
+      "0": '<ellipse cx="28" cy="40" rx="20" ry="26"/><line x1="25" y1="64" x2="47" y2="38"/>',
+      "1": '<path d="M29 14 V66 M14 14 H29 M8 66 H50"/><path d="M29 21 Q29 14 22 14 L29 14 Z" fill="currentColor" stroke="none"/><path d="M29 58 Q29 66 21 66 L29 66 Z" fill="currentColor" stroke="none"/><path d="M29 58 Q29 66 37 66 L29 66 Z" fill="currentColor" stroke="none"/>',
+      "2": '<path d="M10 30 A19 16 0 0 1 48 30 C48 43 32 49 16 51 A7.5 7.5 0 0 0 16 66 H48"/><path d="M16 51 Q10 51 10 45 L10 51 Z" fill="currentColor" stroke="none"/>',
+      "3": '<path d="M12 14 H48 L30 35 H34 A17 15.5 0 1 1 12 58"/><path d="M48 14 L41 14 Q45 16 44 20 Z" fill="currentColor" stroke="none"/>',
+      "4": '<path d="M10 14 V52 H44 M44 14 V66"/><path d="M44 44 Q44 52 36 52 L44 52 Z" fill="currentColor" stroke="none"/><path d="M44 60 Q44 52 38 52 L44 52 Z" fill="currentColor" stroke="none"/>',
+      "5": '<path d="M46 14 H14 V33 H28 A18 16.5 0 1 1 10 54"/><path d="M14 26 Q14 33 21 33 L14 33 Z" fill="currentColor" stroke="none"/>',
+      "6": '<path d="M47 22 A21 19 0 0 0 10 34 V58 A8 8 0 0 0 18 66 H40 A8 8 0 0 0 40 50 H10"/><path d="M10 43 Q10 50 17 50 L10 50 Z" fill="currentColor" stroke="none"/>',
+      "7": '<path d="M8 14 H46 V66"/><path d="M46 23 Q46 14 37 14 L46 14 Z" fill="currentColor" stroke="none"/>',
+      "8": '<path d="M14 25 A14 11 0 1 1 42 25 C42 33 35 37 28 37 C21 37 14 33 14 25 Z M10 51 A18 15 0 1 0 46 51 C46 42 38 37 28 37 C18 37 10 42 10 51 Z"/>',
+      "9": '<path d="M16 14 H40 A8 8 0 0 1 40 30 H16 A8 8 0 0 1 16 14 Z M48 22 V44 A20 22 0 0 1 11 56"/><path d="M48 37 Q48 30 41 30 L48 30 Z" fill="currentColor" stroke="none"/>'
+    };
+
+    function renderSpecimenNumber(num, cls) {
+      const str = String(num).padStart(2, "0");
+      const w = str.length * 56;
+      const inner = Array.from(str).map((ch, idx) =>
+        `<g transform="translate(${idx * 56}, 0)">${DIGIT_GLYPHS[ch] || ""}</g>`
+      ).join("");
+      return `<svg class="${cls || "row-num-svg"}" viewBox="0 0 ${w} 80" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
+    }
+
+    /* =========================================================================
+     * PERSISTENT STORAGE (Favorites, Stamped Listened, Recently Played, Stock)
+     * ========================================================================= */
+    const STORE_FAV = "dc_nov26_favs_v1";
+    const STORE_STAMP = "dc_nov26_stamps_v1";
+    const STORE_RECENT = "dc_nov26_recent_v1";
+    const STORE_STOCK = "dc_nov26_stock_v1";
+
+    function loadJson(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch { return fallback; }
+    }
+    function saveJson(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
+    }
+
+    const state = {
+      activeRank: 1,
+      tier: "all",
+      query: "",
+      country: "",
+      label: "",
+      wallOpen: false,
+      favs: new Set(loadJson(STORE_FAV, [])),
+      stamps: new Set(loadJson(STORE_STAMP, [])),
+      recent: loadJson(STORE_RECENT, [1]),
+      stock: localStorage.getItem(STORE_STOCK) || "putty"
+    };
+
+    const $ = id => document.getElementById(id);
+    const els = {
+      list: $("list"),
+      detail: $("detail"),
+      searchInput: $("searchInput"),
+      tierTabs: $("tierTabs"),
+      countrySelect: $("countrySelect"),
+      labelSelect: $("labelSelect"),
+      resultCount: $("resultCount"),
+      stampProgress: $("stampProgress"),
+      savedTabBtn: $("savedTabBtn"),
+      stampedTabBtn: $("stampedTabBtn"),
+      splitApp: $("splitApp"),
+      wallView: $("wallView"),
+      wallGrid: $("wallGrid"),
+      wallToggleBtn: $("wallToggleBtn"),
+      closeWallBtn: $("closeWallBtn"),
+      atlasModal: $("atlasModal"),
+      countryGrid: $("countryGrid"),
+      pointsChart: $("pointsChart"),
+      atlasStampedSummary: $("atlasStampedSummary"),
+      lightbox: $("lightbox"),
+      lightboxImg: $("lightboxImg"),
+      lightboxCaption: $("lightboxCaption"),
+      stockSwitch: $("stockSwitch"),
+      toast: $("toast")
+    };
+
+    function artUrl(artId, size) {
+      return `https://f4.bcbits.com/img/a${artId}_${size || 9}.jpg`;
+    }
+
+    function fmtDur(sec) {
+      const s = Math.max(0, Math.round(sec || 0));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${m}:${String(r).padStart(2, "0")}`;
+    }
+
+    function esc(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function showToast(msg) {
+      els.toast.textContent = msg;
+      els.toast.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => els.toast.classList.remove("show"), 2200);
+    }
+
+    function applyPaperStock(stock) {
+      const valid = ["putty", "vellum", "negative"].includes(stock) ? stock : "putty";
+      state.stock = valid;
+      document.documentElement.setAttribute("data-stock", valid);
+      document.documentElement.setAttribute("data-theme", valid === "negative" ? "dark" : "light");
+      try { localStorage.setItem(STORE_STOCK, valid); } catch {}
+      els.stockSwitch.querySelectorAll(".stock-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.stock === valid);
+      });
+    }
+
+    function populateDropdowns() {
+      const countries = {};
+      const labels = {};
+      CHART.forEach(item => {
+        if (item.country) countries[item.country] = (countries[item.country] || 0) + 1;
+        if (item.label) labels[item.label] = (labels[item.label] || 0) + 1;
+      });
+
+      Object.entries(countries)
+        .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+        .forEach(([c, n]) => {
+          const opt = document.createElement("option");
+          opt.value = c;
+          opt.textContent = `${c} (${n})`;
+          els.countrySelect.appendChild(opt);
+        });
+
+      Object.entries(labels)
+        .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+        .forEach(([l, n]) => {
+          const opt = document.createElement("option");
+          opt.value = l;
+          opt.textContent = n > 1 ? `${l} (${n})` : l;
+          els.labelSelect.appendChild(opt);
+        });
+    }
+
+    function getFiltered() {
+      const q = state.query.trim().toLowerCase();
+      return CHART.filter(item => {
+        if (state.tier === "top10" && item.rank > 10) return false;
+        if (state.tier === "mid" && (item.rank < 11 || item.rank > 25)) return false;
+        if (state.tier === "lower" && item.rank < 26) return false;
+        if (state.tier === "saved" && !state.favs.has(item.rank)) return false;
+        if (state.tier === "stamped" && !state.stamps.has(item.rank)) return false;
+        if (state.country && item.country !== state.country) return false;
+        if (state.label && item.label !== state.label) return false;
+        if (q) {
+          const hay = [
+            item.rank, item.artist, item.album, item.genres,
+            item.location, item.country, item.label,
+            ...(item.tracks || []).map(t => t[0]),
+            ...(item.reviews || []).map(r => r.author + " " + r.text)
+          ].join(" ").toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function updateCounters() {
+      els.savedTabBtn.textContent = `Saved (${state.favs.size})`;
+      els.stampedTabBtn.textContent = `Stamped (${state.stamps.size})`;
+      els.stampProgress.textContent = `${state.stamps.size} / ${CHART.length} Stamped`;
+      els.atlasStampedSummary.textContent = `${state.stamps.size} / ${CHART.length} LISTENED`;
+    }
+
+    function renderList() {
+      const rows = getFiltered();
+      els.resultCount.textContent = `Showing ${rows.length} of ${CHART.length}`;
+      updateCounters();
+
+      if (!rows.length) {
+        els.list.innerHTML = `<div style="padding:28px 18px;text-align:center;color:var(--ink-dim);font-family:var(--font-mono);font-size:12px;">No matching plates found in November ’26.</div>`;
+        return;
+      }
+
+      els.list.innerHTML = rows.map(item => {
+        const active = item.rank === state.activeRank;
+        const saved = state.favs.has(item.rank);
+        const stamped = state.stamps.has(item.rank);
+        const ptsTxt = item.points ? `${item.points.toLocaleString()} pts` : "Top 40";
+        return `
+          <div class="row${active ? " active" : ""}" data-rank="${item.rank}" role="option" aria-selected="${active}">
+            <div class="row-rank">
+              ${renderSpecimenNumber(item.rank, "row-num-svg")}
+            </div>
+            <div class="row-thumb">
+              <img src="${artUrl(item.artId, 9)}" alt="" loading="lazy" referrerpolicy="no-referrer" />
+            </div>
+            <div class="row-info">
+              <div class="row-artist">${esc(item.artist)}</div>
+              <div class="row-album">${esc(item.album)}</div>
+              <div class="row-meta">${ptsTxt} · ${esc(item.country || item.location || "International")}${item.isNew ? " · NEW" : ""}</div>
+            </div>
+            <div class="row-right">
+              ${stamped ? '<span class="stamp-dot" title="Stamped Listened">✓</span>' : ""}
+              <button type="button" class="fav-star${saved ? " saved" : ""}" data-fav="${item.rank}" aria-label="${saved ? "Remove from saved" : "Save album"}" title="${saved ? "Saved" : "Save album"}">${saved ? "★" : "☆"}</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderDetail() {
+      const item = CHART.find(x => x.rank === state.activeRank) || CHART[0];
+      if (!item) return;
+
+      const saved = state.favs.has(item.rank);
+      const stamped = state.stamps.has(item.rank);
+      const totalTime = item.totalSec ? fmtDur(item.totalSec) : "";
+      const bgHex = state.stock === "negative" ? "191916" : (state.stock === "vellum" ? "e4dcc6" : "d8d5c7");
+      const linkHex = state.stock === "negative" ? "d49c66" : "7a4624";
+      const embedSrc = `https://bandcamp.com/EmbeddedPlayer/${item.bcType || "album"}=${item.bcId}/size=large/bgcol=${bgHex}/linkcol=${linkHex}/tracklist=true/artwork=none/transparent=true/`;
+
+      const reviewsHtml = item.reviews && item.reviews.length
+        ? item.reviews.map(r => `
+            <article class="review-block">
+              <p class="review-text">${esc(r.text)}</p>
+              ${r.author ? `<div class="review-author">— ${esc(r.author)}</div>` : ""}
+            </article>
+          `).join("")
+        : `
+            <div class="no-review-note">
+              <strong>November 2026 Chart Entrant (#${item.rank}):</strong> Ranked in the extended Top 40 by Doom Charts contributors worldwide. Stream the complete release via Bandcamp below or explore its tracklist to the right.
+            </div>
+          `;
+
+      const tracksHtml = (item.tracks || []).map((t, i) => `
+        <li class="track-li">
+          <span class="track-num">${String(i + 1).padStart(2, "0")}</span>
+          <span class="track-name" title="${esc(t[0])}">${esc(t[0])}</span>
+          <span class="track-dur">${t[1] ? fmtDur(t[1]) : "—"}</span>
+        </li>
+      `).join("");
+
+      const recentItems = state.recent
+        .map(rk => CHART.find(x => x.rank === rk))
+        .filter(Boolean)
+        .slice(0, 6);
+
+      els.detail.innerHTML = `
+        <article class="specimen-plate">
+          <div class="plate-kicker-bar">
+            <div class="plate-kicker-left">
+              <span><b>PLATE ${String(item.rank).padStart(2, "0")} / 40</b></span>
+              <span aria-hidden="true">·</span>
+              <span>DOOM CHARTS NOVEMBER 2026</span>
+              <span aria-hidden="true">·</span>
+              <span>${item.isNew ? "NEW ENTRY" : "RETURNING"}</span>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="btn sm" id="prevRankBtn" ${item.rank <= 1 ? "disabled" : ""}>← Prev</button>
+              <button type="button" class="btn sm" id="nextRankBtn" ${item.rank >= CHART.length ? "disabled" : ""}>Next →</button>
+            </div>
+          </div>
+
+          <div class="plate-hero">
+            <div class="cover-stage">
+              <div class="detail-cover" id="coverZoomBtn" role="button" tabindex="0" title="Click to inspect full high-resolution artwork">
+                <span class="crop-mark crop-tl" aria-hidden="true"></span>
+                <span class="crop-mark crop-tr" aria-hidden="true"></span>
+                <span class="crop-mark crop-bl" aria-hidden="true"></span>
+                <span class="crop-mark crop-br" aria-hidden="true"></span>
+                <img src="${artUrl(item.artId, 10)}" alt="${esc(item.artist)} — ${esc(item.album)} cover artwork" referrerpolicy="no-referrer" />
+              </div>
+              <div class="cover-caption">
+                <span>FIG. ${String(item.rank).padStart(2, "0")} · 1200PX PLATE</span>
+                <span>ENLARGE ↗</span>
+              </div>
+            </div>
+
+            <div class="plate-meta-col">
+              <div class="rank-lockup">
+                <div class="big-rank-wrap">
+                  ${renderSpecimenNumber(item.rank, "big-rank-svg")}
+                  <div class="points-readout">
+                    ${item.points ? `${item.points.toLocaleString()} POINTS` : `RANK #${item.rank} · EXTENDED TOP 40`}
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <h1 class="hero-title">${esc(item.album)}</h1>
+                <div class="hero-artist">${esc(item.artist)}</div>
+              </div>
+
+              <dl class="accession-grid">
+                <div class="acc-cell">
+                  <dt class="acc-label">GENRE TAGS</dt>
+                  <dd class="acc-val" title="${esc(item.genres)}">${esc(item.genres || "Doom / Stoner")}</dd>
+                </div>
+                <div class="acc-cell">
+                  <dt class="acc-label">ORIGIN</dt>
+                  <dd class="acc-val" title="${esc(item.location)}">${esc(item.location || item.country || "International")}</dd>
+                </div>
+                <div class="acc-cell">
+                  <dt class="acc-label">IMPRINT / LABEL</dt>
+                  <dd class="acc-val" title="${esc(item.label)}">${esc(item.label || "Self-released")}</dd>
+                </div>
+                <div class="acc-cell">
+                  <dt class="acc-label">TRACKS &amp; RUNTIME</dt>
+                  <dd class="acc-val mono">${(item.tracks || []).length} tracks${totalTime ? ` · ${totalTime}` : ""}</dd>
+                </div>
+              </dl>
+
+              <div class="plate-actions">
+                <button type="button" class="btn${stamped ? " stamped" : ""}" id="stampBtn">
+                  ${stamped ? "✓ Stamped Listened" : "○ Stamp Listened"}
+                </button>
+                <button type="button" class="btn${saved ? " active" : ""}" id="detailFavBtn">
+                  ${saved ? "★ Saved" : "☆ Save"}
+                </button>
+                <a class="btn" href="${esc(item.url)}" target="_blank" rel="noopener">Bandcamp ↗</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="embed-slot">
+            <iframe style="border:0;width:100%;height:120px;" src="${embedSrc}" seamless allow="autoplay" title="${esc(item.artist)} — ${esc(item.album)} Bandcamp Player"></iframe>
+          </div>
+
+          <div class="editorial-split">
+            <section aria-label="Contributor liner notes">
+              <div class="section-kicker">
+                <span>CONTRIBUTOR LINER NOTES</span>
+                <span>${item.reviews && item.reviews.length ? `${item.reviews.length} ${item.reviews.length === 1 ? "REVIEW" : "REVIEWS"}` : "ARCHIVE ENTRY"}</span>
+              </div>
+              ${reviewsHtml}
+            </section>
+
+            <section aria-label="Album tracklist">
+              <div class="section-kicker">
+                <span>TRACKLIST SPECIMEN</span>
+                <span>${totalTime || `${(item.tracks || []).length} TRACKS`}</span>
+              </div>
+              <ol class="tracklist-ol">${tracksHtml}</ol>
+            </section>
+          </div>
+
+          <section class="recent-section" aria-label="Recently inspected albums">
+            <div class="section-kicker">
+              <span>RECENTLY INSPECTED PLATES</span>
+              <span>${recentItems.length} IN SESSION</span>
+            </div>
+            <div class="recent-strip">
+              ${recentItems.map(r => `
+                <button type="button" class="recent-card" data-jump="${r.rank}">
+                  <img src="${artUrl(r.artId, 9)}" alt="" loading="lazy" referrerpolicy="no-referrer" />
+                  <div class="recent-card-title">${esc(r.artist)}</div>
+                  <div class="recent-card-sub">#${String(r.rank).padStart(2, "0")} · ${esc(r.album)}</div>
+                </button>
+              `).join("")}
+            </div>
+          </section>
+        </article>
+      `;
+
+      // Wire detail handlers
+      const prevBtn = $("prevRankBtn");
+      const nextBtn = $("nextRankBtn");
+      if (prevBtn) prevBtn.addEventListener("click", () => selectRank(item.rank - 1));
+      if (nextBtn) nextBtn.addEventListener("click", () => selectRank(item.rank + 1));
+
+      const zoomEl = $("coverZoomBtn");
+      const openZoom = () => {
+        els.lightboxImg.src = artUrl(item.artId, 10);
+        els.lightboxImg.alt = `${item.artist} — ${item.album}`;
+        els.lightboxCaption.textContent = `#${String(item.rank).padStart(2, "0")} · ${item.artist} — ${item.album} (${item.label})`;
+        els.lightbox.classList.add("open");
+      };
+      if (zoomEl) {
+        zoomEl.addEventListener("click", openZoom);
+        zoomEl.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openZoom(); } });
+      }
+
+      $("stampBtn").addEventListener("click", () => toggleStamp(item.rank));
+      $("detailFavBtn").addEventListener("click", () => toggleFav(item.rank));
+
+      els.detail.querySelectorAll("[data-jump]").forEach(b => {
+        b.addEventListener("click", () => selectRank(parseInt(b.dataset.jump, 10)));
+      });
+    }
+
+    function selectRank(rank) {
+      const clamped = Math.max(1, Math.min(CHART.length, rank));
+      state.activeRank = clamped;
+      state.recent = [clamped, ...state.recent.filter(r => r !== clamped)].slice(0, 8);
+      saveJson(STORE_RECENT, state.recent);
+      if (state.wallOpen) setWallOpen(false);
+      renderList();
+      renderDetail();
+      const activeRow = els.list.querySelector(`.row[data-rank="${clamped}"]`);
+      if (activeRow) activeRow.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    }
+
+    function toggleFav(rank) {
+      if (state.favs.has(rank)) {
+        state.favs.delete(rank);
+        showToast("Removed from Saved");
+      } else {
+        state.favs.add(rank);
+        showToast("Saved to your November ’26 list");
+      }
+      saveJson(STORE_FAV, [...state.favs]);
+      renderList();
+      if (rank === state.activeRank) renderDetail();
+    }
+
+    function toggleStamp(rank) {
+      if (state.stamps.has(rank)) {
+        state.stamps.delete(rank);
+        showToast("Listening stamp removed");
+      } else {
+        state.stamps.add(rank);
+        showToast(`Stamped #${String(rank).padStart(2, "0")} listened (${state.stamps.size}/40)`);
+      }
+      saveJson(STORE_STAMP, [...state.stamps]);
+      renderList();
+      if (rank === state.activeRank) renderDetail();
+    }
+
+    function renderWall() {
+      const rows = getFiltered();
+      els.wallGrid.innerHTML = rows.map(item => `
+        <button type="button" class="wall-card" data-wall-rank="${item.rank}">
+          <img src="${artUrl(item.artId, 16)}" alt="${esc(item.artist)} — ${esc(item.album)}" loading="lazy" referrerpolicy="no-referrer" />
+          <div class="wall-card-num">#${String(item.rank).padStart(2, "0")}${item.points ? ` · ${item.points.toLocaleString()} PTS` : ""}</div>
+          <div class="wall-card-artist">${esc(item.artist)}</div>
+          <div class="wall-card-album">${esc(item.album)}</div>
+        </button>
+      `).join("");
+    }
+
+    function setWallOpen(open) {
+      state.wallOpen = Boolean(open);
+      els.splitApp.style.display = state.wallOpen ? "none" : "";
+      els.wallView.classList.toggle("hidden", !state.wallOpen);
+      els.wallToggleBtn.classList.toggle("active", state.wallOpen);
+      if (state.wallOpen) renderWall();
+    }
+
+    function renderAtlasModal() {
+      updateCounters();
+      const countries = {};
+      CHART.forEach(item => {
+        countries[item.country] = (countries[item.country] || 0) + 1;
+      });
+      els.countryGrid.innerHTML = Object.entries(countries)
+        .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+        .map(([c, n]) => `
+          <button type="button" class="btn sm${state.country === c ? " active" : ""}" data-atlas-country="${esc(c)}">${esc(c)} (${n})</button>
+        `).join("") + (state.country ? `<button type="button" class="btn sm primary" data-atlas-country="">Clear Country</button>` : "");
+
+      const top25 = CHART.filter(x => x.points);
+      const maxLog = Math.log10(Math.max(...top25.map(x => x.points)));
+      const minLog = Math.log10(Math.min(...top25.map(x => x.points))) - 0.15;
+      els.pointsChart.innerHTML = top25.map(item => {
+        const pct = Math.max(8, Math.round(((Math.log10(item.points) - minLog) / (maxLog - minLog)) * 100));
+        return `
+          <div class="pt-bar-row" data-atlas-rank="${item.rank}">
+            <span class="mono" style="color:var(--ink-dim);">#${String(item.rank).padStart(2, "0")}</span>
+            <span style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(item.artist)}</span>
+            <div class="pt-track"><div class="pt-fill" style="width:${pct}%;"></div></div>
+            <span class="mono" style="text-align:right;">${item.points.toLocaleString()}</span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    /* =========================================================================
+     * EVENT BINDINGS
+     * ========================================================================= */
+    els.list.addEventListener("click", e => {
+      const favBtn = e.target.closest("[data-fav]");
+      if (favBtn) {
+        e.stopPropagation();
+        toggleFav(parseInt(favBtn.dataset.fav, 10));
+        return;
+      }
+      const row = e.target.closest(".row[data-rank]");
+      if (row) selectRank(parseInt(row.dataset.rank, 10));
+    });
+
+    els.searchInput.addEventListener("input", e => {
+      state.query = e.target.value;
+      renderList();
+      if (state.wallOpen) renderWall();
+    });
+
+    els.tierTabs.addEventListener("click", e => {
+      const btn = e.target.closest("[data-tier]");
+      if (!btn) return;
+      state.tier = btn.dataset.tier;
+      els.tierTabs.querySelectorAll(".tier-btn").forEach(b => {
+        const act = b === btn;
+        b.classList.toggle("active", act);
+        b.setAttribute("aria-selected", String(act));
+      });
+      renderList();
+      if (state.wallOpen) renderWall();
+    });
+
+    els.countrySelect.addEventListener("change", e => {
+      state.country = e.target.value;
+      renderList();
+      if (state.wallOpen) renderWall();
+    });
+
+    els.labelSelect.addEventListener("change", e => {
+      state.label = e.target.value;
+      renderList();
+      if (state.wallOpen) renderWall();
+    });
+
+    $("randomBtn").addEventListener("click", () => {
+      const pool = getFiltered();
+      const base = pool.length ? pool : CHART;
+      const pick = base[Math.floor(Math.random() * base.length)];
+      if (pick) {
+        selectRank(pick.rank);
+        showToast(`Random Plate: #${String(pick.rank).padStart(2, "0")} ${pick.artist}`);
+      }
+    });
+
+    els.wallToggleBtn.addEventListener("click", () => setWallOpen(!state.wallOpen));
+    els.closeWallBtn.addEventListener("click", () => setWallOpen(false));
+    els.wallGrid.addEventListener("click", e => {
+      const card = e.target.closest("[data-wall-rank]");
+      if (card) selectRank(parseInt(card.dataset.wallRank, 10));
+    });
+
+    $("atlasBtn").addEventListener("click", () => {
+      renderAtlasModal();
+      els.atlasModal.classList.add("open");
+    });
+    $("closeAtlasBtn").addEventListener("click", () => els.atlasModal.classList.remove("open"));
+    els.atlasModal.addEventListener("click", e => {
+      if (e.target === els.atlasModal) els.atlasModal.classList.remove("open");
+      const cBtn = e.target.closest("[data-atlas-country]");
+      if (cBtn) {
+        state.country = cBtn.dataset.atlasCountry;
+        els.countrySelect.value = state.country;
+        els.atlasModal.classList.remove("open");
+        renderList();
+        showToast(state.country ? `Filtered to ${state.country}` : "Cleared country filter");
+        return;
+      }
+      const rRow = e.target.closest("[data-atlas-rank]");
+      if (rRow) {
+        els.atlasModal.classList.remove("open");
+        selectRank(parseInt(rRow.dataset.atlasRank, 10));
+      }
+    });
+
+    $("closeLightboxBtn").addEventListener("click", () => els.lightbox.classList.remove("open"));
+    els.lightbox.addEventListener("click", e => {
+      if (e.target === els.lightbox) els.lightbox.classList.remove("open");
+    });
+
+    els.stockSwitch.addEventListener("click", e => {
+      const btn = e.target.closest("[data-stock]");
+      if (!btn) return;
+      applyPaperStock(btn.dataset.stock);
+    });
+
+    // Keyboard shortcuts
+    document.addEventListener("keydown", e => {
+      const tag = (document.activeElement && document.activeElement.tagName) || "";
+      const inInput = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
+      if (e.key === "Escape") {
+        els.lightbox.classList.remove("open");
+        els.atlasModal.classList.remove("open");
+        if (state.wallOpen) setWallOpen(false);
+        return;
+      }
+      if (inInput || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key === "/") { e.preventDefault(); els.searchInput.focus(); }
+      else if (e.key === "r" || e.key === "R") { $("randomBtn").click(); }
+      else if (e.key === "w" || e.key === "W") { setWallOpen(!state.wallOpen); }
+      else if (e.key === "ArrowDown" || e.key === "j") { e.preventDefault(); selectRank(state.activeRank + 1); }
+      else if (e.key === "ArrowUp" || e.key === "k") { e.preventDefault(); selectRank(state.activeRank - 1); }
+    });
+
+    // Init
+    applyPaperStock(state.stock);
+    populateDropdowns();
+    renderList();
+    renderDetail();
+  })();
+  </script>
+  <script src="./mobile-adapt.js" defer></script>
+  <script src="./now-playing-dock.js" defer></script>
+  <script src="./chrome-cast.js" defer></script>
+</body>
+</html>
