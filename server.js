@@ -110,7 +110,7 @@ app.get('/api/bc-cast-media', async (req, res) => {
       id: t.id,
       title: t.title,
       duration: t.duration,
-      streamUrl: `/api/bc-cast-audio?type=${encodeURIComponent(rawType)}&id=${encodeURIComponent(rawId)}&idx=${idx}`,
+      streamUrl: `./api/bc-cast-audio?type=${encodeURIComponent(rawType)}&id=${encodeURIComponent(rawId)}&idx=${idx}`,
     }));
     return res.json({
       ok: true,
@@ -210,6 +210,11 @@ app.use(
   express.static(__dirname, {
     index: 'index.html',
     dotfiles: 'deny',
+    setHeaders(res, filePath) {
+      if (/\.(html|js)$/i.test(filePath)) {
+        res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
+      }
+    },
   })
 );
 

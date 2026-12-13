@@ -322,9 +322,18 @@
   }
 
   async function fetchTracksForRelease(parsedKey) {
-    const url = "/api/bc-cast-media?type=" + encodeURIComponent(parsedKey.type) + "&id=" + encodeURIComponent(parsedKey.id);
-    const res = await fetch(url);
-    if (!res.ok) throw new Error("Could not load album tracks (" + res.status + ")");
+    const query = "?type=" + encodeURIComponent(parsedKey.type) + "&id=" + encodeURIComponent(parsedKey.id);
+    const relUrl = new URL("./api/bc-cast-media" + query, window.location.href).href;
+    let res = await fetch(relUrl, { cache: "no-store" });
+    if (res.status === 404 && relUrl !== window.location.origin + "/api/bc-cast-media" + query) {
+      res = await fetch("/api/bc-cast-media" + query, { cache: "no-store" });
+    }
+    if (!res.ok) {
+      if (res.status === 404) {
+        throw new Error("Volume audio endpoint not active on this host (404) — refresh or use the live app server.");
+      }
+      throw new Error("Could not load album tracks (" + res.status + ")");
+    }
     const data = await res.json();
     if (!data || !data.ok || !Array.isArray(data.tracks) || !data.tracks.length) {
       throw new Error("No streamable tracks found for this release.");
